@@ -2786,7 +2786,7 @@ window.M_nt=draw;
 <script>
 /* ===== Navigation, header and routing ===== */
 (function(){
-var hs=location.hash,inEdit=location.hash==="#intro",view="cont",sub="bn",gsub="widgets",sbEdit=hs==="#sidebar",mbEdit=hs==="#mobile",bwEdit=hs==="#bets",bnEdit=hs==="#banner",hdEdit=hs!=="#intro"&&hs!=="#widgets"&&hs!=="#sidebar"&&hs!=="#mobile"&&hs!=="#bets"&&hs!=="#banner";
+var hs=location.hash,inEdit=location.hash==="#intro",view="cont",sub="bn",gsub="widgets",sbEdit=hs==="#sidebar",mbEdit=hs==="#mobile",bwEdit=hs==="#bets",bnEdit=hs==="#banner",hdEdit=hs==="#header";
 var CT=[["bn","Banners"],["pr","Promotions"],["pu","Pop-Ups"],["gc","Game Categories"],["eb","Entry Banners"],["tr","Translations"]];
 var GT=[["widgets","Widgets"],["assets","Assets"],["pages","Pages"],["cat","Categories"],["br","Brand & Skinning"]];
 function nv(i,t,chev,on){return '<div class="nv'+(on?" on":"")+'">'+ic(i)+'<span class="tx">'+t+'</span>'+(chev?'<em>'+ic("chevr")+'</em>':'')+'</div>'}
