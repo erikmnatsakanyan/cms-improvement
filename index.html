@@ -2791,18 +2791,15 @@ var CT=[["bn","Banners"],["pr","Promotions"],["pu","Pop-Ups"],["gc","Game Catego
 var GT=[["widgets","Widgets"],["assets","Assets"],["pages","Pages"],["cat","Categories"],["br","Brand & Skinning"]];
 function nv(i,t,chev,on){return '<div class="nv'+(on?" on":"")+'">'+ic(i)+'<span class="tx">'+t+'</span>'+(chev?'<em>'+ic("chevr")+'</em>':'')+'</div>'}
 function side(){
-  var cw=view==="cw",cms=view==="cont"||view==="cfg"||view==="ph";
+  var cms=view==="cont"||view==="cfg"||view==="ph",cw=view==="cw",nt=view==="nt";
+  function n(i,t,ch,go,on,op){return '<div class="nv'+(on?" on":"")+'"'+(go?' data-go="'+go+'"':'')+'>'+ic(i)+'<span class="tx">'+t+'</span>'+(ch?'<em>'+ic(op?"chev":"chevr")+'</em>':'')+'</div>'}
+  function sb(a){return '<div class="sbs">'+a.map(function(x){return '<div class="sb'+(x[2]?" on":"")+'"'+(x[1]?' data-go="'+x[1]+'"':'')+'>'+x[0]+'</div>'}).join("")+'</div>'}
   var h='<div class="logo"><b>'+ic("logo")+'</b><span class="tx">RIVONYX</span><button class="cb" id="colB" aria-label="Collapse menu">'+ic("chevl")+'</button></div>';
-  if(cw){
-    [["dash","Dashboard"],["users","Users"],["user","Players",1],["card","Payment Gateway",1],["wallet","Financial",1],["chart","B2C Reports",1]].forEach(function(a){h+=nv(a[0],a[1],a[2])});
-    h+='<div class="nv on">'+ic("case")+'<span class="tx">Partnership</span><em>'+ic("chevr")+'</em></div><div class="sbs"><div class="sb">Partner Groups</div><div class="sb">Partners</div><div class="sb on">Websites</div><div class="sb">Restriction Reasons</div></div>';
-    [["box","Products",1],["act","Activity",1],["gift","Bonuses",1]].forEach(function(a){h+=nv(a[0],a[1],a[2])});
-    h+='<div class="nv" data-go="cont">'+ic("layout")+'<span class="tx">CMS</span><em>'+ic("chevr")+'</em></div>';
-    [["globe","Global",1],["exch","Exchanger",1],["chat","Transactional Notifications",1],["crm","CRM",1],["link","Affiliate",1]].forEach(function(a){h+=nv(a[0],a[1],a[2])});
-  }else{
-    h+=nv("chart","Index")+'<div class="nv'+(view==="nt"?" on":"")+'">'+ic("user")+'<span class="tx">Players</span><em>'+ic("chevr")+'</em></div><div class="sbs"><div class="sb">Player List</div><div class="sb'+(view==="nt"?" on":"")+'" data-go="nt">Notifications</div></div>'+nv("box","Products",1)+'<div class="nv'+(view==="nt"?"":" on")+'">'+ic("layout")+'<span class="tx">CMS</span><em>'+ic("chevr")+'</em></div><div class="sbs"><div class="sb'+(view==="cont"?" on":"")+'" data-go="cont">Website Content</div><div class="sb'+(view==="cfg"?" on":"")+'" data-go="cfg">Website Configuration</div><div class="sb'+(view==="ph"?" on":"")+'" data-go="ph1">Website SEO</div><div class="sb" data-go="ph2">User Account</div></div>'+nv("exch","Exchanger",1)+nv("chat","Transactional Notifications",1);
-    h+='<div class="proto sbs"><div class="sb" data-go="cw" style="padding-left:10px">'+ic("plus")+'Create Website · Copy (prototype)</div></div>';
-  }
+  h+=n("dash","Dashboard")+n("users","Users")+n("user","Players",1,"nt",nt,nt)+(nt?sb([["Player List"],["Notifications","nt",1]]):"")+n("card","Payment Gateway",1)+n("wallet","Financial",1)+n("chart","B2C Reports",1);
+  h+=n("case","Partnership",1,"cw",cw,cw)+(cw?sb([["Partner Groups"],["Partners"],["Websites","cw",1],["Restriction Reasons"]]):"");
+  h+=n("box","Products",1)+n("act","Activity",1)+n("gift","Bonuses",1);
+  h+=n("layout","CMS",1,"cont",cms,cms)+(cms?sb([["Website Content","cont",view==="cont"],["Website Configuration","cfg",view==="cfg"],["Website SEO","ph1",view==="ph"],["User Account","ph2"]]):"");
+  h+=n("globe","Global",1)+n("exch","Exchanger",1)+n("chat","Transactional Notifications",1)+n("crm","CRM",1)+n("link","Affiliate",1);
   $("side").innerHTML=h;
 }
 function bc(){
