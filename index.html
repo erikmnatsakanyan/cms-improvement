@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rivonyx CMS – Header widget, Bets & Winners widget, Sidebar widget, Widgets preview, Translations and Copy website</title>
-<meta name="claude:search" content="Now also includes Mobile Bottom Menu items, a Search visibility option in the Header widget, Players › Notifications (send, history, settings) and a Copy from website dialog. Interactive prototype of the Rivonyx casino back office CMS. Screens: Banner widget editor (Widget Size, Device Targeting, Navigation Direction, Banner Count per Slide, Slide Speed, Pagination, and an optional Expanded banner view where the current banner opens wide and the next banners show as compact cards; live desktop and mobile preview); Header widget editor (Left, Center and Right positions; Add Item with Logo, Icon, Button, Player Account, Player Balance, Language Selector and new logged-in Search, Bonuses and Notifications widgets with dropdown popups; logged-in/logged-out preview); Bets &amp; Winners widget editor (All, High Wins, Lucky Wins, My Wagers tabs; game, username with player tips, time, wager and payout fields), Website Content banners list, Translations with multi-language editing and import or export per language, Website Configuration widgets per page with a live desktop and mobile website preview and show or hide switches, and Create Website with a Copy tab. Website Intro widget editor (animated splash with logo icon, wordmark, show-once rule, desktop and mobile preview). Dark navy admin style.">
+<meta name="claude:search" content="Now also includes Mobile Bottom Menu items, a Search visibility option in the Header widget, Players › Custom Notifications (send, history, settings) and a Copy from website dialog. Interactive prototype of the Rivonyx casino back office CMS. Screens: Banner widget editor (Widget Size, Device Targeting, Navigation Direction, Banner Count per Slide, Slide Speed, Pagination, and an optional Expanded banner view where the current banner opens wide and the next banners show as compact cards; live desktop and mobile preview); Header widget editor (Left, Center and Right positions; Add Item with Logo, Icon, Button, Player Account, Player Balance, Language Selector and new logged-in Search, Bonuses and Notifications widgets with dropdown popups; logged-in/logged-out preview); Bets &amp; Winners widget editor (All, High Wins, Lucky Wins, My Wagers tabs; game, username with player tips, time, wager and payout fields), Website Content banners list, Translations with multi-language editing and import or export per language, Website Configuration widgets per page with a live desktop and mobile website preview and show or hide switches, and Create Website with a Copy tab. Website Intro widget editor (animated splash with logo icon, wordmark, show-once rule, desktop and mobile preview). Dark navy admin style.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#1b2033;--sd:#171c2c;--cd:#181e30;--rw:#1c2236;--fl:#12172a;--ln:#2a3250;--ln2:#363f62;--tx:#eef1fa;--mu:#8e99b8;--pr:#4a7de8;--bt:#5b9be8;--gr:#6be389;--er:#f4828f;--wn:#f5b942}
@@ -212,6 +212,10 @@ textarea.ta{width:100%;height:150px;background:var(--fl);border:1px solid var(--
 .pvmn{display:flex;justify-content:space-around;padding:11px 6px;background:#141010;font-size:11px;color:#e6dfdb}
 .pvl2{height:9px;border-radius:5px;background:#241d1b;margin-bottom:9px}
 .pvbx{margin:12px 16px;padding:16px;border:1px solid #2a2220;border-radius:12px;background:#161312;color:#cfc7c3}
+#wgFr .pvbk[data-nm]{position:relative}
+#wgFr .pvbk[data-nm]:hover::after{content:"";position:absolute;inset:0;border:4px dashed #4a7de8;pointer-events:none;z-index:50}
+#wgFr .pvbk.sel[data-nm]::after{content:attr(data-nm);position:absolute;inset:0;border:5px solid #4a7de8;color:#fff;font:700 18px/1.4 sans-serif;text-shadow:0 0 4px #000,0 0 4px #000;padding:4px 10px;pointer-events:none;z-index:50}
+#wgFr .pvbk.dtop::before,#wgFr .pvbk.dbot::before{content:"";position:absolute;left:0;right:0;height:10px;background:#4ade80;z-index:51}#wgFr .pvbk.dtop::before{top:0}#wgFr .pvbk.dbot::before{bottom:0}
 .pvbk.nw{outline:2px solid #4ade80;outline-offset:-2px}
 .pvbk.hv{outline:2px solid var(--pr);outline-offset:-2px;background:rgba(74,125,232,.14)}
 .pvc.fx .pvbk{opacity:.35}
@@ -406,6 +410,19 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 .bwoff{display:none;padding:12px;border:1px dashed #3a2d2a;border-radius:10px;color:#8a817d;font-size:11px;text-align:center}
 .mob .bw-od .bw,.pvc:not(.mob) .bw-om .bw{display:none}
 .mob .bw-od .bwoff,.pvc:not(.mob) .bw-om .bwoff{display:block}
+.bwbot{font-style:normal;font-size:10px;border:1px solid #8a7a74;color:#cfc4bf;border-radius:4px;padding:0 4px;margin-left:5px}
+.bwdot{width:10px;height:10px;border-radius:50%;background:#8fd14f;box-shadow:0 0 0 5px #8fd14f33;margin:0 6px}
+.bwcs{display:flex;gap:12px;overflow-x:auto;padding:8px 0}.bwc{flex:0 0 118px;text-align:center}.bwct{width:100%;height:90px;border:0;border-radius:8px;color:#fff;font-family:inherit;font-weight:800;font-size:14px;line-height:1.15;text-transform:uppercase;cursor:pointer}
+.bwcn{display:flex;justify-content:center;align-items:center;gap:5px;margin:7px 0 2px;font-weight:600;white-space:nowrap}.bwc strong{color:#f6c244}
+.bwrk{display:inline-block;flex:none;width:11px;height:11px;transform:rotate(45deg);background:var(--rk);border:2px solid #fff5;border-radius:2px}
+.pfov{position:fixed;inset:0;z-index:9999;background:#000b;display:flex;align-items:center;justify-content:center;padding:12px}
+.pf{width:100%;max-width:640px;max-height:100%;overflow:auto;background:#1e1e1e;color:#eee;border:1px solid #3a3a3a;border-radius:16px}
+.pfh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #383838;font-size:17px}.pfh button{background:none;border:0;color:#aaa;font-size:26px;cursor:pointer}
+.pfm{padding:20px}.pfm h4{margin:20px 0 10px;text-transform:uppercase;font-weight:500}.pfid{display:flex;gap:20px;align-items:center;margin-bottom:14px}.pfid .bwrk{width:40px;height:40px;margin:8px}.pfid div>b{font-size:22px;color:#a99bd0}.pfid span{display:block;color:#aaa}
+.pfxp{display:flex;gap:12px;align-items:center;color:#f6c244}.pfxp div{flex:1;height:9px;background:#333;border-radius:9px}.pfxp i{display:block;height:100%;background:#f6c244;border-radius:9px}.pfm small,.pfnote{color:#bbb}
+.pf3,.pf2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pf2{grid-template-columns:1fr 1fr;margin-top:10px}.pfb{border:1px solid #333;border-radius:10px;padding:12px;min-width:0}.pfb span{display:block;color:#aaa;font-size:12px}.pfb>b{font-size:20px}.pfb em{color:#f6c244;font-style:normal}
+.pfa{display:flex;flex:none;width:54px;height:54px;border-radius:8px;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#fff;margin-bottom:8px}.pfb.w{display:flex;gap:12px;align-items:center}.pfb.w .pfa{margin:0}.pfb.w b{font-size:24px}.lk b{color:#5ec269}.hi b{color:#f6c244}
+.pfm .bwsd{margin-top:16px}@media(max-width:560px){.pf3,.pf2{grid-template-columns:1fr}}
 .bw{position:relative;background:#120e0d;border:1px solid #2a2220;border-radius:14px;padding:12px 12px 8px;overflow:hidden;color:#e6dfdb}
 .bwh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .bwh>b{font-size:16px;font-weight:700;color:#fff}
@@ -792,6 +809,7 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 .iwsh{position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-15deg)}
 .iwsh.go{animation:iwsh .6s ease-out forwards}
 @keyframes iwsh{to{left:130%}}
+.iwx.solo .iwm{display:none}.iwx.solo .iwi img{width:auto;height:100%;max-width:280px}.iwx.solo .iwshw{-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .iwtx{display:flex;flex-direction:column;align-items:flex-start}
 .iwx[data-p=top] .iwtx{align-items:center}
 .iwm{display:flex;font:800 26px/1.3 Unbounded,Impact,sans-serif}
@@ -904,6 +922,7 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 </div></div>
 
 <div id="vnt" style="display:none"></div>
+<div id="vbw" style="display:none"></div>
 <div id="vph" style="display:none"><div class="cn"><div class="card mut" id="phmsg"></div></div></div>
 
 </div>
@@ -1285,7 +1304,7 @@ function drawTabsP(){
 }
 function row(x,fixed){
   var s=svItems().filter(function(y){return y.id===x.id})[0],ch=!s||s.on!==x.on;
-  return '<div class="wr'+(ch?" chg":"")+'" data-id="'+esc(x.id)+'"'+(fixed?"":' draggable="true"')+'>'+(fixed?"":'<span class="dg">'+ic("drag")+'</span>')+'<span class="ci">'+ic("cube")+'</span><span class="wn"><b>'+esc(x.n)+'</b><small>'+esc(TL[x.t]||x.t)+'</small></span>'+(ch?'<span class="pill w">'+(s?"changed":"new")+'</span>':'')+(x.t==="header"?'<button class="btn sm ed" data-ed="header" title="Edit header items, positions and the logged-in Search, Bonuses and Notifications dropdowns">'+ic("edit")+'Edit</button>':x.t==="intro"?'<button class="btn sm" data-rp="'+esc(x.id)+'" title="Play the intro on the page preview">'+ic("play")+'Replay</button><button class="btn sm ed" data-ed="intro" title="Edit the splash animation, logo and when it shows">'+ic("edit")+'Edit</button>':x.t==="sidebar"?'<button class="btn sm ed" data-ed="sidebar" title="Edit sidebar menus, icons and mobile behaviour">'+ic("edit")+'Edit</button>':x.t==="mobile"?'<button class="btn sm ed" data-ed="mobile" title="Edit the bottom menu items, the sidebar button and the direction the sidebar opens from">'+ic("edit")+'Edit</button>':x.t==="banner"?'<button class="btn sm ed" data-ed="banner" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" title="Edit slide settings and the optional Expanded banner view">'+ic("edit")+'Edit</button>':x.t==="bets"?'<button class="btn sm ed" data-ed="bets" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" title="Edit tabs, fields and player tips">'+ic("edit")+'Edit</button>':(x.t==="game"||x.t==="promotion"||x.t==="collection")?'<button class="btn sm ed" data-ed="cr" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" data-et="'+x.t+'" title="Edit the view, See All and slide buttons">'+ic("edit")+'Edit</button>':'')+'<button class="sw'+(x.on?" on":"")+'" role="switch" aria-checked="'+x.on+'" aria-label="'+esc(x.n)+'" data-sw="'+esc(x.id)+'"></button><button class="ib g sm" data-kb="'+esc(x.id)+'" aria-label="More">'+ic("dots")+'</button></div>';
+  return '<div class="wr'+(ch?" chg":"")+'" data-id="'+esc(x.id)+'"'+(fixed?"":' draggable="true"')+'>'+(fixed?"":'<span class="dg">'+ic("drag")+'</span>')+'<span class="ci">'+ic("cube")+'</span><span class="wn"><b>'+esc(x.n)+'</b><small>'+esc(TL[x.t]||x.t)+'</small></span>'+(ch?'<span class="pill w">'+(s?"changed":"new")+'</span>':'')+(x.t==="header"?'<button class="btn sm ed" data-ed="header" title="Edit header items, positions and the logged-in Search, Bonuses and Notifications dropdowns">'+ic("edit")+'Edit</button>':x.t==="intro"?'<button class="btn sm" data-rp="'+esc(x.id)+'" title="Play the intro on the page preview">'+ic("play")+'Replay</button><button class="btn sm ed" data-ed="intro" title="Edit the splash animation, logo and when it shows">'+ic("edit")+'Edit</button>':x.t==="sidebar"?'<button class="btn sm ed" data-ed="sidebar" title="Edit sidebar menus, icons and mobile behaviour">'+ic("edit")+'Edit</button>':x.t==="mobile"?'<button class="btn sm ed" data-ed="mobile" title="Edit the bottom menu items, the sidebar button and the direction the sidebar opens from">'+ic("edit")+'Edit</button>':x.t==="banner"?'<button class="btn sm ed" data-ed="banner" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" title="Edit slide settings and the optional Expanded banner view">'+ic("edit")+'Edit</button>':x.t==="bets"?'<button class="btn sm ed" data-ed="bets" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" title="Add items. Lists and fields are set in Partnership › Bets & Winners">'+ic("edit")+'Edit</button>':(x.t==="game"||x.t==="promotion"||x.t==="collection")?'<button class="btn sm ed" data-ed="cr" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" data-et="'+x.t+'" title="Edit the view, See All and slide buttons">'+ic("edit")+'Edit</button>':'')+'<button class="sw'+(x.on?" on":"")+'" role="switch" aria-checked="'+x.on+'" aria-label="'+esc(x.n)+'" data-sw="'+esc(x.id)+'"></button><button class="ib g sm" data-kb="'+esc(x.id)+'" aria-label="More">'+ic("dots")+'</button></div>';
 }
 function drawList(){
   var a=items(),h='<div class="sl">'+ic("layout")+'FIXED SECTIONS</div>';
@@ -1307,8 +1326,27 @@ function drawPrev(key){
   if(wmode!=="m")frames.push(PVM($("wgDk"),"d",SITE(Object.assign({mob:false},o)),true));
   if(wmode!=="d")frames.push(PVM($("wgMb"),"m",SITE(Object.assign({mob:true},o)),true));
   }finally{window.PV_LI=false}
-  frames.forEach(function(fb){jumpTo(fb,key)});
+  if(key)pvSel=key;
+  frames.forEach(function(fb){jumpTo(fb,key);fb.querySelectorAll(".pvbk[data-key]").forEach(function(b){var w=items().filter(function(x){return x.id===b.getAttribute("data-key")})[0];if(w)b.setAttribute("data-nm",w.n+(w.fx?" (fixed)":""))});pvMark();if(!cmp)fb.querySelectorAll(".pvbk[data-key]").forEach(function(b){
+    var it=items().filter(function(x){return x.id===b.getAttribute("data-key")})[0];
+    if(it&&!it.fx){b.draggable=true;b.style.cursor="grab";b.title="Drag to move "+it.n}
+  })});
 }
+var pvSel=null;
+function pvMark(){$("wgFr").querySelectorAll(".pvbk").forEach(function(b){b.classList.toggle("sel",b.getAttribute("data-key")===pvSel)})}
+$("wgFr").addEventListener("mousedown",function(e){var b=e.target.closest(".pvbk[data-key]");if(b){pvSel=b.getAttribute("data-key");pvMark()}});
+function pvTarget(e){var b=drag&&e.target.closest(".pvbk[draggable=true]");return b&&b.getAttribute("data-key")!==drag?b:null}
+function pvClear(){$("wgFr").querySelectorAll(".pvbk").forEach(function(b){b.classList.remove("dtop","dbot")})}
+$("wgFr").addEventListener("dragstart",function(e){var b=e.target.closest&&e.target.closest(".pvbk[draggable=true]");if(b){drag=b.getAttribute("data-key");e.dataTransfer.setData("text/plain",drag)}});
+$("wgFr").addEventListener("dragover",function(e){var b=pvTarget(e);if(!b)return;e.preventDefault();pvClear();var r=b.getBoundingClientRect();b.classList.add(e.clientY>r.top+r.height/2?"dbot":"dtop")});
+$("wgFr").addEventListener("drop",function(e){
+  var b=pvTarget(e);pvClear();if(!b)return;e.preventDefault();
+  var r=b.getBoundingClientRect(),after=e.clientY>r.top+r.height/2,a=items(),src=drag;drag=null;
+  var m=a.filter(function(x){return x.id===src})[0],d=a.filter(function(x){return x.id===b.getAttribute("data-key")})[0];
+  if(!m||!d||m.fx||d.fx)return;
+  a.splice(a.indexOf(m),1);a.splice(a.indexOf(d)+(after?1:0),0,m);all();drawPrev(src);
+});
+$("wgFr").addEventListener("dragend",function(){drag=null;pvClear()});
 function all(){drawLib();drawTabsP();drawList();drawPrev()}
 function hv(k){frames.forEach(function(fb){fb.querySelectorAll(".pvbk.hv").forEach(function(e){e.classList.remove("hv")});if(!k)return;var t=fb.querySelector('[data-key="'+k+'"]');if(t&&t.classList.contains("pvbk"))t.classList.add("hv")})}
 function setPv(on){pvOn=on;$("wgx").classList.toggle("on",on);$("wgw").classList.toggle("on",on);$("pvBtn").innerHTML=ic(on?"eyeoff":"eye")+(on?"Hide preview":"Preview");if(on)document.querySelector(".side").classList.add("col");drawPrev()}
@@ -1839,12 +1877,19 @@ function when(s,f){
   return f==="clock"&&s<86400?hm:dt+", "+hm;
 }
 function nm(u,c){if(c.cols.user.mask!=="mask")return u;return u.length<=4?u.charAt(0)+"***":u.slice(0,2)+"***"+u.slice(-2)}
-function DEF(){return {title:"bets_winners_title",device:"all",rows:"10",live:true,cur:"USD",def:"all",
+function OLD(){return {title:"bets_winners_title",device:"all",rows:"10",live:true,cur:"USD",def:"all",
   tabs:[{k:"all",on:true,label:"bets_tab_all"},{k:"high",on:true,label:"bets_tab_high_wins",min:"500",period:"24h"},{k:"lucky",on:true,label:"bets_tab_lucky_wins",min:"50",period:"24h"},{k:"mine",on:true,label:"bets_tab_my_wagers"}],
   cols:{game:{on:true,mob:true,label:"bets_col_game",thumb:true,click:"play"},user:{on:true,mob:true,label:"bets_col_username",mask:"mask",tip:true,tmin:"1",tmax:"500",chips:"5, 10, 25, 50"},time:{on:true,mob:false,label:"bets_col_time",fmt:"rel"},wager:{on:true,mob:true,label:"bets_col_wager"},pay:{on:true,mob:true,label:"bets_col_payout",mult:true}}}}
 var BWS={};
 function clone(o){return JSON.parse(JSON.stringify(o))}
-window.BWget=function(id){return BWS[id]||DEF()};
+var SITES=["tahminla.com","bahatispin.com"];
+function WDEF(){var o=OLD();return {rows:o.rows,cur:o.cur,live:o.live,cols:o.cols,lists:[{id:"l1",type:"all",name:"All bets"},{id:"l2",type:"high",name:"High wins",min:"500",period:"24h"},{id:"l3",type:"lucky",name:"Lucky wins",min:"50",period:"24h"},{id:"l4",type:"mine",name:"My wagers"}]}}
+var WCFG={"tahminla.com":WDEF(),"bahatispin.com":WDEF()};
+function DEF(){return {title:"bets_winners_title",view:"table",device:"all",def:"i1",items:[{id:"i1",on:true,label:"bets_tab_all",list:"l1"},{id:"i2",on:true,label:"bets_tab_high_wins",list:"l2"},{id:"i3",on:true,label:"bets_tab_lucky_wins",list:"l3"},{id:"i4",on:true,label:"bets_tab_my_wagers",list:"l4"}]}}
+function listOf(id){return WCFG["tahminla.com"].lists.filter(function(l){return l.id===id})[0]}
+function full(w){var W=WCFG["tahminla.com"];return {title:w.title,view:w.view||"table",device:w.device,def:w.def,rows:W.rows,cur:W.cur,live:W.live,cols:W.cols,tabs:w.items.filter(function(it){return listOf(it.list)}).map(function(it){var l=listOf(it.list);return Object.assign({},l,{k:it.id,type:l.type,on:it.on,label:it.label})})}}
+window.BWraw=function(id){return BWS[id]||DEF()};
+window.BWget=function(id){return full(BWraw(id))};
 /* ---------- site renderer (Widgets page preview, Add widget preview and editor preview) ---------- */
 function visTabs(c){return c.tabs.filter(function(t){return t.on})}
 function tmpl(c,mob){return COLS.filter(function(k){var o=c.cols[k];return o.on&&(!mob||o.mob)}).map(function(k){return "minmax(0,"+CW[k][mob?1:0]+"fr)"}).join(" ")||"1fr"}
@@ -1852,20 +1897,51 @@ function cell(c,k,h){var o=c.cols[k];return o.on?'<span class="bc-'+k+(o.mob?'':
 var LOCK='<svg viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function rowH(c,b,cls){
   var C=c.cols,g=b.g,u;
-  if(!b.u)u='<span class="bwme">You</span>';
-  else if(b.hid)u='<span class="bwhid" title="This player keeps their name private">'+LOCK+'Hidden</span>';
-  else{var n=nm(b.u,c);u=C.user.tip?'<button type="button" class="bwu" data-bwu="'+esc(n)+'" title="Send '+esc(n)+' a tip">'+esc(n)+'</button>':'<span class="bwun">'+esc(n)+'</span>'}
+  u=nameH(c,b);
   var pc=b.p<=0?"z":b.p>b.w?"w":"";
   return '<div class="bwr'+(cls?" "+cls:"")+'">'+cell(c,"game",'<button type="button" class="bwg" data-bwg="'+esc(g[0])+'" title="'+(C.game.click==="details"?"Open the game page for ":"Play ")+esc(g[0])+'">'+(C.game.thumb?'<span class="bwth" style="--g1:'+g[2]+';--g2:'+g[3]+'">'+g[1]+'</span>':'')+'<span class="bwgn">'+esc(g[0])+'</span></button>')+cell(c,"user",u)+cell(c,"time",esc(when(b.t,C.time.fmt)))+cell(c,"wager",esc(money(b.w,c.cur)))+cell(c,"pay",'<b class="'+pc+'">'+esc(money(b.p,c.cur))+'</b>'+(C.pay.mult?'<em>'+b.m.toFixed(2)+'×</em>':''))+'</div>';
 }
 function hdrRow(c){return '<div class="bwr hd">'+COLS.map(function(k){return cell(c,k,esc(lt(c.cols[k].label)))}).join("")+'</div>'}
+var BOTN=["coldbrew22","MtHokky","blorp","ola_nord","breadwinner0","nightfox7","mango_k","tumbleweed","pixelpete","zed_404"];
+function bots(tb){
+  if(!tb.bot||tb.type==="mine")return [];
+  var r=rng(String(tb.type+tb.min+tb.bn+tb.bmin+tb.bmax+tb.bx).split("").reduce(function(h,ch){return h*31+ch.charCodeAt(0)|0},7));
+  var n=Math.min(50,parseInt(tb.bn,10)||0),lo=+tb.bmin||1,hi=Math.max(lo,+tb.bmax||lo),top=+tb.bx||0,min=+tb.min||0,out=[],i;
+  function between(x,y){return x+r()*(Math.max(x,y)-x)}
+  for(i=0;i<n;i++){
+    var w=r2(between(lo,hi)),m,p;
+    if(tb.type==="high"){p=r2(between(min,top));m=r2(p/w)}else{m=r2(between(tb.type==="lucky"?min:0,top));p=r2(w*m)}
+    out.push({g:pk(GAMES,r),u:BOTN[i%BOTN.length]+(i<BOTN.length?"":i),bot:true,hid:false,t:Math.floor(r()*(tb.type==="all"?300:80000))+3,w:w,m:m,p:p});
+  }
+  return out;
+}
+function pool(c,tb){
+  var N=Math.max(1,parseInt(c.rows,10)||10),pr=PER[tb.period]||86400,min=parseFloat(tb.min)||0;
+  if(tb.type==="mine")return MINE.slice(0,N);
+  var key=tb.type==="high"?"p":tb.type==="lucky"?"m":null;
+  var a=(key?WINS.filter(function(b){return b.t<=pr&&b[key]>=min}):FEED).concat(bots(tb));
+  return a.sort(function(x,y){return key?y[key]-x[key]:x.t-y.t}).slice(0,N);
+}
 function list(c,k,logged){
-  var tb=c.tabs.filter(function(x){return x.k===k})[0]||{},N=Math.max(1,parseInt(c.rows,10)||10),a,em,pr=PER[tb.period]||86400,pn=PERN[tb.period]||PERN["24h"];
-  if(k==="all"){a=FEED.slice(0,N);em="No bets have been placed yet."}
-  else if(k==="high"){var mn=parseFloat(tb.min)||0;a=WINS.filter(function(b){return b.t<=pr&&b.p>=mn}).sort(function(x,y){return y.p-x.p}).slice(0,N);em="No wins of "+money(mn,c.cur)+" or more in the last "+pn+"."}
-  else if(k==="lucky"){var mm=parseFloat(tb.min)||0;a=WINS.filter(function(b){return b.t<=pr&&b.m>=mm}).sort(function(x,y){return y.m-x.m}).slice(0,N);em="No wins of "+mm+"× or more in the last "+pn+"."}
-  else{if(!logged)return '<div class="bwe"><b>Sign in to see your wagers</b><span>Your latest bets and payouts show here.</span><button type="button" class="pvp a" data-bwsign>Sign In</button></div>';a=MINE.slice(0,N);em="You haven't placed any bets yet."}
+  var tb=c.tabs.filter(function(x){return x.k===k})[0]||{},ty=tb.type,pn=PERN[tb.period]||PERN["24h"];
+  if(ty==="mine"&&!logged)return '<div class="bwe"><b>Sign in to see your wagers</b><span>Your latest bets and payouts show here.</span><button type="button" class="pvp a" data-bwsign>Sign In</button></div>';
+  var a=pool(c,tb),em=ty==="high"?"No wins of "+money(parseFloat(tb.min)||0,c.cur)+" or more in the last "+pn+".":ty==="lucky"?"No wins of "+(parseFloat(tb.min)||0)+"× or more in the last "+pn+".":ty==="mine"?"You haven't placed any bets yet.":"No bets have been placed yet.";
   return a.length?hdrRow(c)+a.map(function(b){return rowH(c,b)}).join(""):'<div class="bwe"><b>Nothing here yet</b><span>'+esc(em)+'</span></div>';
+}
+var TIER=["#b87545","#aeb4c2","#e0ac3c"],BOTB='<em class="bwbot">Bot</em>';
+function hs(n){return String(n).split("").reduce(function(h,ch){return h*31+ch.charCodeAt(0)>>>0},11)}
+function rank(n){return '<i class="bwrk" style="--rk:'+TIER[hs(n)%3]+'"></i>'}
+function nameH(c,b){
+  if(!b.u)return '<span class="bwme">You</span>';
+  if(b.hid)return '<span class="bwhid">'+LOCK+'Hidden</span>';
+  var u=c.cols.user,n=esc(nm(b.u,c)),click=u.profile!==false||u.tip;
+  return (click?'<button type="button" class="bwu" data-bwu="'+n+'"'+(b.bot?' data-bot="1"':'')+' data-pf="'+(u.profile!==false?1:0)+'" data-tp="'+(u.tip?1:0)+'">'+n+'</button>':'<span class="bwun">'+n+'</span>')+(b.bot?BOTB:'');
+}
+function cardH(c,b){var g=b.g;return '<div class="bwc"><button type="button" class="bwct" data-bwg="'+esc(g[0])+'" style="background:linear-gradient(160deg,'+g[2]+','+g[3]+')">'+esc(g[0])+'</button><div class="bwcn">'+(b.u?rank(b.u):'')+nameH(c,b)+'</div><strong>'+money(b.p,c.cur)+'</strong></div>'}
+function cardsH(c,tb,logged){
+  var a=tb?pool(c,tb).filter(function(b){return b.p>0&&(b.u||logged)}):[];
+  if(!a.length)return '<div class="bwe"><b>No wins yet</b><span>New wins show here.</span></div>';
+  return '<div class="bwcs" data-ty="'+tb.type+'">'+a.map(function(b){return cardH(c,b)}).join("")+'</div>';
 }
 var REG={};
 window.BWhtml=function(c,o){
@@ -1873,8 +1949,9 @@ window.BWhtml=function(c,o){
   var dv=c.device==="desktop"?" bw-od":c.device==="mobile"?" bw-om":"",u=c.cols.user,ttl=lt(c.title)||"Bets & Winners";
   var h='<div class="bwx'+dv+'">'+(dv?'<div class="bwoff">'+esc(ttl)+' is set to '+(c.device==="desktop"?"Desktop only":"Mobile only")+'</div>':'');
   h+='<div class="bw" style="--bwc:'+tmpl(c,0)+';--bwcm:'+tmpl(c,1)+'" data-cur="'+esc(CUR[c.cur]||"$")+'" data-tmin="'+esc(u.tmin)+'" data-tmax="'+esc(u.tmax)+'" data-chips="'+esc(u.chips)+'" data-in="'+(o.logged?1:0)+'" data-live="'+(c.live?1:0)+'" data-lk="'+esc(o.id||"x")+'" data-gc="'+esc(c.cols.game.click)+'">';
-  h+='<div class="bwh"><b>'+esc(ttl)+'</b>'+(c.live?'<span class="bwlv"><i></i>Live</span>':'')+(vt.length?'<div class="bwtabs" role="tablist">'+vt.map(function(t){return '<button type="button" role="tab" data-bwt="'+t.k+'" class="'+(t.k===cur?"on":"")+'" aria-selected="'+(t.k===cur)+'">'+esc(lt(t.label)||TABN[t.k])+'</button>'}).join("")+'</div>':'')+'</div>';
-  h+=vt.map(function(t){return '<div class="bwp'+(t.k===cur?" on":"")+'" data-bwp="'+t.k+'">'+list(c,t.k,o.logged)+'</div>'}).join("");
+  if(c.view==="cards"){var tb=vt.filter(function(t){return t.k===cur})[0];return h+'<div class="bwh"><i class="bwdot"></i><b>Recent Wins</b>'+(c.live?'<span class="bwlv"><i></i>Live</span>':'')+'</div>'+cardsH(c,tb,o.logged)+'</div></div>'}
+  h+='<div class="bwh"><b>'+esc(ttl)+'</b>'+(c.live?'<span class="bwlv"><i></i>Live</span>':'')+(vt.length?'<div class="bwtabs" role="tablist">'+vt.map(function(t){return '<button type="button" role="tab" data-bwt="'+t.k+'" class="'+(t.k===cur?"on":"")+'" aria-selected="'+(t.k===cur)+'">'+esc(lt(t.label)||TABN[t.type])+'</button>'}).join("")+'</div>':'')+'</div>';
+  h+=vt.map(function(t){return '<div class="bwp'+(t.k===cur?" on":"")+'" data-bwp="'+t.k+'" data-ty="'+t.type+'">'+list(c,t.k,o.logged)+'</div>'}).join("");
   if(!vt.length)h+='<div class="bwe"><b>No tabs are shown</b><span>Turn on at least one tab.</span></div>';
   return h+'</div></div>';
 };
@@ -1894,6 +1971,24 @@ function openTip(bw,name){
   else h+='<label>Tip amount</label><div class="bwam"><span>'+esc(bw.getAttribute("data-cur"))+'</span><input type="number" inputmode="decimal" step="0.01" min="'+mn+'" max="'+mx+'" value="'+(ch[0]||mn)+'" data-bwin aria-label="Tip amount"></div>'+(ch.length?'<div class="bwch">'+ch.map(function(n,j){return '<button type="button" data-bwc="'+n+'" class="'+(j?"":"on")+'">'+esc(fm(bw,n).replace(/\.00$/,""))+'</button>'}).join("")+'</div>':'<div style="height:8px"></div>')+'<p class="bwtn">Min '+fm(bw,mn)+' · Max '+fm(bw,mx)+' · Your balance '+fm(bw,BAL)+'</p><div class="bwte" data-bwerr></div><button type="button" class="bwsd" data-bwsend="'+esc(name)+'">Send tip</button>';
   o.innerHTML=h+'</div>';bw.appendChild(o);
 }
+function openProfile(bw,el){
+  var n=el.getAttribute("data-bwu"),bot=el.hasAttribute("data-bot"),r=rng(hs(n)),o=document.createElement("div");o.className="pfov";
+  function int(a,b){return Math.floor(a+r()*(b-a))}
+  function box(t,v){return '<div class="pfb"><span>'+t+'</span><b>'+v+'</b></div>'}
+  function art(g){return '<i class="pfa" style="background:linear-gradient(160deg,'+g[2]+','+g[3]+')">'+g[1]+'</i>'}
+  var body;
+  if(bot)body='<p class="pfnote">This is an automated bot player. It has no account, stats or real winnings, and it cannot be tipped.</p>';
+  else{
+    var lv=int(1,9),xp=int(20000,290000),next=Math.ceil((xp+1)/50000)*50000,pc=Math.floor(xp/next*100),tn=["Bronze","Silver","Gold"][hs(n)%3],off=int(0,GAMES.length);
+    body='<div class="pfxp"><div><i style="width:'+pc+'%"></i></div><b>'+pc+'%</b></div><small>'+xp.toLocaleString("en-US")+' XP · next level at '+next.toLocaleString("en-US")+' XP</small><h4>Favourite games</h4><div class="pf3">'+[0,1,2].map(function(i){var g=GAMES[(off+i)%GAMES.length];return '<div class="pfb g">'+art(g)+'<em>#'+(i+1)+'</em> <strong>'+esc(g[0])+'</strong><span>'+(4300-i*310-int(0,200)).toLocaleString("en-US")+' bets · '+fm(bw,int(9000,23000))+' wagered</span></div>'}).join("")+'</div><h4>Player stats</h4><div class="pf3">'+box("Total wagered",fm(bw,xp))+box("Win rate",(30+r()*14).toFixed(1)+"%")+box("Total bets",int(9000,82000).toLocaleString("en-US"))+'</div><div class="pf2">'+[["Luckiest win",.4,int(200,900),"lk"],["Highest win",10,int(60,430),"hi"]].map(function(x){var g=GAMES[int(0,GAMES.length)];return '<div class="pfb w '+x[3]+'">'+art(g)+'<div><span>'+x[0]+'</span><b>'+fm(bw,x[1]*x[2])+'</b><span>'+esc(g[0])+' · Bet '+fm(bw,x[1])+' · '+x[2]+'×</span></div></div>'}).join("")+'</div>';
+    o.dataset.sub=tn+" "+lv;
+  }
+  o.innerHTML='<div class="pf" role="dialog" aria-modal="true" aria-label="User profile"><div class="pfh"><b>User Profile</b><button type="button" data-pfx aria-label="Close">×</button></div><div class="pfm"><div class="pfid">'+rank(n)+'<div><b>'+esc(n)+'</b> '+(bot?BOTB:'<span>'+o.dataset.sub+' · Member since Jun 2026</span>')+'</div></div>'+body+(!bot&&el.getAttribute("data-tp")==="1"?'<button type="button" class="bwsd" data-pftip>Send tip</button>':'')+'</div></div>';
+  function close(){o.remove();document.removeEventListener("keydown",key);el.focus()}
+  function key(e){if(e.key==="Escape")close()}
+  o.addEventListener("click",function(e){if(e.target===o||e.target.closest("[data-pfx]"))close();else if(e.target.closest("[data-pftip]")){close();openTip(bw,n);bw.scrollIntoView({block:"nearest"})}});
+  document.addEventListener("keydown",key);document.body.appendChild(o);o.querySelector("[data-pfx]").focus();
+}
 function sendTip(bw,btn){
   var inp=bw.querySelector("[data-bwin]"),v=parseFloat(inp.value),mn=num(bw,"data-tmin"),mx=num(bw,"data-tmax"),er=bw.querySelector("[data-bwerr]"),e="";
   if(!(v>0))e="Enter a tip amount";else if(v<mn||v>mx)e="Enter an amount between "+fm(bw,mn)+" and "+fm(bw,mx);else if(v>BAL)e="That is more than your balance";
@@ -1902,9 +1997,9 @@ function sendTip(bw,btn){
 }
 document.addEventListener("click",function(e){
   var bw=e.target.closest&&e.target.closest(".bw");if(!bw)return;var c;
-  if(c=e.target.closest("[data-bwt]")){var k=c.getAttribute("data-bwt");bw.querySelectorAll("[data-bwt]").forEach(function(b){var on=b===c;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});bw.querySelectorAll("[data-bwp]").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-bwp")===k)});closeTip(bw);if(bw.closest("#bwPv"))ps.tab=k;refit(bw);return}
+  if(c=e.target.closest("[data-bwt]")){var k=c.getAttribute("data-bwt");bw.querySelectorAll("[data-bwt]").forEach(function(b){var on=b===c;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});bw.querySelectorAll("[data-bwp]").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-bwp")===k)});closeTip(bw);if(bw.closest("#bwPv"))ps.tab=k;else if(bw.closest("#bwPv2"))wps.tab=k;refit(bw);return}
   if(e.target.closest("[data-bwx]")||e.target.classList.contains("bwov")){closeTip(bw);return}
-  if(c=e.target.closest("[data-bwu]")){openTip(bw,c.getAttribute("data-bwu"));var f=bw.querySelector("[data-bwin]");if(f)f.focus();return}
+  if(c=e.target.closest("[data-bwu]")){if(c.getAttribute("data-pf")==="1")openProfile(bw,c);else openTip(bw,c.getAttribute("data-bwu"));return}
   if(c=e.target.closest("[data-bwg]")){msg(bw,(bw.getAttribute("data-gc")==="details"?"Opens the game page for ":"Launches ")+c.getAttribute("data-bwg"));return}
   if(e.target.closest("[data-bwsign]")){closeTip(bw);msg(bw,"Opens the Sign In form");return}
   if(c=e.target.closest("[data-bwc]")){bw.querySelector("[data-bwin]").value=c.getAttribute("data-bwc");bw.querySelectorAll("[data-bwc]").forEach(function(b){b.classList.toggle("on",b===c)});bw.querySelector("[data-bwerr]").textContent="";bw.querySelector(".bwam").classList.remove("bad");return}
@@ -1918,12 +2013,13 @@ document.addEventListener("keydown",function(e){
 document.addEventListener("input",function(e){if(e.target.hasAttribute&&e.target.hasAttribute("data-bwin")){var bw=e.target.closest(".bw");bw.querySelectorAll("[data-bwc]").forEach(function(b){b.classList.toggle("on",parseFloat(b.getAttribute("data-bwc"))===parseFloat(e.target.value))})}});
 
 /* ---------- editor ---------- */
-var ID="Home.Bets & Winners",NAME="Bets & Winners",D=DEF(),ui={gen:true,tabs:true,cols:true},errs={},ps={m:"d",li:true,tab:null},dk=null;
+var ID="Home.Bets & Winners",NAME="Bets & Winners",D=DEF(),ui={gen:true,items:true},errs={},ps={m:"d",li:true,tab:null},dk=null;
 window.BWname=function(){return NAME};
-window.BWopen=function(id,n){ID=id;NAME=n||"Bets & Winners";D=clone(BWget(id));errs={};ps.tab=null};
-function get(p){return p.split(".").reduce(function(o,k){return o==null?o:o[k]},D)}
-function set(p,v){var a=p.split("."),o=D;for(var j=0;j<a.length-1;j++)o=o[a[j]];o[a[a.length-1]]=v}
-function dirty(){return JSON.stringify(D)!==JSON.stringify(BWget(ID))}
+window.BWopen=function(id,n){ID=id;NAME=n||"Bets & Winners";D=clone(BWraw(id));D.view=D.view||"table";D.items.forEach(function(it){if(!listOf(it.list))it.list=""});errs={};ps.tab=null};
+var X=null;function root(){return X||D}
+function get(p){return p.split(".").reduce(function(o,k){return o==null?o:o[k]},root())}
+function set(p,v){var a=p.split("."),o=root();for(var j=0;j<a.length-1;j++)o=o[a[j]];o[a[a.length-1]]=v}
+function dirty(){return JSON.stringify(D)!==JSON.stringify(BWraw(ID))}
 function tip(tx){return '<span title="'+esc(tx)+'">'+ic("info")+'</span>'}
 function lab(tx,req,h){return '<label class="l">'+tx+(req?' <i>*</i>':' <span class="opt">Optional</span>')+(h?tip(h):'')+'</label>'}
 function er(p){return errs[p]?'<div class="er">'+esc(errs[p])+'</div>':''}
@@ -1934,39 +2030,31 @@ function keys(a){return a.map(function(k){return [k,k+"  ·  "+lt(k)]})}
 function cv(){return '<span class="cv">'+ic("chev")+'</span>'}
 var PERO=[["24h","Last 24 hours"],["7d","Last 7 days"],["30d","Last 30 days"]];
 function card(k,icon,tx,extra,body){var o=ui[k];return '<div class="sk"><div class="skh'+(o?" o":"")+'" data-tg="'+k+'"><span class="t" style="justify-content:flex-start">'+ic(icon)+'<b>'+tx+'</b>'+(extra||'')+'<span style="flex:1"></span>'+cv()+'</span></div>'+(o?'<div class="skb">'+body()+'</div>':'')+'</div>'}
+var TABK=["bets_tab_all","bets_tab_high_wins","bets_tab_lucky_wins","bets_tab_my_wagers"],NI=10;
 function genB(){
-  return '<div class="sgl">General settings</div><div class="g3">'+sel("title","Title",keys(["bets_winners_title"]),"Translation key shown as the widget heading")+sel("device","Device Targeting",[["all","All"],["desktop","Desktop only"],["mobile","Mobile only"]],"Devices that show the widget")+sel("rows","Rows per tab",[["5","5"],["8","8"],["10","10"],["15","15"],["20","20"]],"How many bets each tab lists")+sel("cur","Currency shown",[["USD","USD ($)"],["EUR","EUR (€)"],["INR","INR (₹)"],["TRY","TRY (₺)"]],"Currency for wagers, payouts and tips")+'</div>'+chk("live","Live updates","New bets appear at the top of the All tab as players place them.");
+  return '<div class="sgl">General settings</div><div class="g3">'+sel("title","Title",keys(["bets_winners_title"]),"Translation key shown as the widget heading")+sel("view","View",[["table","Table with tabs"],["cards","Recent wins cards"]],"Cards show the wins of the default tab as a scrolling row")+sel("device","Device Targeting",[["all","All"],["desktop","Desktop only"],["mobile","Mobile only"]],"Devices that show the widget")+'</div>';
 }
-function tabSum(t){
-  if(t.k==="high")return '<span class="pill">≥ '+esc(money(parseFloat(t.min)||0,D.cur))+' · '+esc(t.period)+'</span>';
-  if(t.k==="lucky")return '<span class="pill">≥ '+esc(t.min||"0")+'× · '+esc(t.period)+'</span>';
-  if(t.k==="mine")return '<span class="pill">Signed-in players</span>';return '';
-}
-function tabsB(){
-  var h='<p class="bwsec" style="margin-top:10px">Drag to reorder. The default tab is the one visitors see first.</p>'+(errs.tabs?'<div class="er" style="margin:0 0 6px">'+esc(errs.tabs)+'</div>':'');
-  D.tabs.forEach(function(t,j){
-    var b="tabs."+j+".",o=ui["t"+t.k],isDef=D.def===t.k;
-    h+='<div class="ss" data-tr="'+j+'"><div class="skh'+(o?" o":"")+'" data-tg="t'+t.k+'" draggable="true" data-dt="'+j+'"><span class="dg" title="Drag to reorder">'+ic("drag")+'</span><span class="t"><b>'+TABN[t.k]+'</b>'+tabSum(t)+(!t.on?'<span class="pill w">Hidden</span>':'')+cv()+'</span><label class="rd'+(t.on?"":" dis")+'" title="'+(t.on?"Open this tab first":"Show the tab to make it the default")+'"><input type="radio" name="bwdef" data-def="'+t.k+'"'+(isDef?" checked":"")+(t.on?"":" disabled")+'>Default</label><button class="sw'+(t.on?" on":"")+'" role="switch" aria-checked="'+t.on+'" aria-label="Show '+TABN[t.k]+' tab" data-sw="'+b+'on"></button></div>';
-    if(o){
-      h+='<div class="skb"><p class="bwsec" style="margin-top:8px">'+esc(TABH[t.k])+'</p><div class="g3">'+sel(b+"label","Tab label",keys(["bets_tab_all","bets_tab_high_wins","bets_tab_lucky_wins","bets_tab_my_wagers"]),"Translation key shown on the tab");
-      if(t.k==="high")h+=inp(b+"min","Minimum payout ("+(CUR[D.cur]||"$")+")",1,"Only wins with at least this payout are listed","500","n")+sel(b+"period","Period",PERO,"How far back wins are counted");
-      if(t.k==="lucky")h+=inp(b+"min","Minimum multiplier (×)",1,"Payout divided by wager. Only wins with at least this multiplier are listed","50","n")+sel(b+"period","Period",PERO,"How far back wins are counted");
-      h+='</div></div>';
-    }
+function itemsB(){
+  var W=WCFG["tahminla.com"],lo=W.lists.map(function(l){return [l.id,l.name+"  ·  "+TABN[l.type]]});
+  var h='<div class="sinfo" style="margin-top:10px">'+ic("info")+'<span>Add the lists you want to show as tabs. Types, amounts, periods and fields are set in Partnership › Bets & Winners. <a data-bwcfg style="cursor:pointer;color:var(--ac2,#6c9cff)">Open setup</a></span></div>'+(errs.items?'<div class="er" style="margin:8px 0 0">'+esc(errs.items)+'</div>':'');
+  D.items.forEach(function(t,j){
+    var b="items."+j+".",o=ui[t.id],isDef=D.def===t.id,l=listOf(t.list);
+    h+='<div class="ss" data-tr="'+j+'"><div class="skh'+(o?" o":"")+'" data-tg="'+t.id+'" draggable="true" data-dt="'+j+'"><span class="dg" title="Drag to reorder">'+ic("drag")+'</span><span class="t"><b>'+esc(lt(t.label)||"New item")+'</b>'+(l?'<span class="pill">'+esc(l.name)+'</span>':'<span class="pill w">Choose a list</span>')+(!t.on?'<span class="pill w">Hidden</span>':'')+cv()+'</span><label class="rd'+(t.on?"":" dis")+'" title="Open this tab first"><input type="radio" name="bwdef" data-def="'+t.id+'"'+(isDef?" checked":"")+(t.on?"":" disabled")+'>Default</label><button class="sw'+(t.on?" on":"")+'" role="switch" aria-checked="'+t.on+'" aria-label="Show item" data-sw="'+b+'on"></button><button class="ib g sm" data-del="'+j+'" aria-label="Delete item" title="Delete">'+ic("trash")+'</button></div>';
+    if(o)h+='<div class="skb"><div class="g3" style="margin-top:8px">'+sel(b+"label","Tab label",keys(TABK),"Translation key shown on the tab")+sel(b+"list","List",lo,"What the tab shows. Created in Partnership › Bets & Winners")+'</div></div>';
     h+='</div>';
   });
-  return h;
+  return h+'<button class="btn sm" id="bwAdd" style="margin-top:10px">'+ic("plus")+'Add Item</button>';
 }
 function colsB(){
   var h='<p class="bwsec" style="margin-top:10px">The columns every tab shows, in this order. Game and Payout are always shown.</p>';
   COLS.forEach(function(k){
-    var c=D.cols[k],b="cols."+k+".",o=ui["c"+k],lock=k==="game"||k==="pay",md=lock||!c.on;
+    var c=root().cols[k],b="cols."+k+".",o=ui["c"+k],lock=k==="game"||k==="pay",md=lock||!c.on;
     h+='<div class="ss"><div class="skh'+(o?" o":"")+'" data-tg="c'+k+'"><span class="t"><b>'+COLN[k]+'</b>'+(lt(c.label)!==COLN[k]?'<span class="mut">· '+esc(lt(c.label))+'</span>':'')+(c.on?'':'<span class="pill w">Hidden</span>')+cv()+'</span><label class="bwcl'+(md?" dis":"")+'" title="'+(lock?"Always shown on mobile":"Show this column on mobile")+'"><input type="checkbox" data-p="'+b+'mob"'+(c.mob||lock?" checked":"")+(md?" disabled":"")+'>'+ic("phone")+'Mobile</label>'+(lock?'<span class="bwlk">Always shown</span>':'<button class="sw'+(c.on?" on":"")+'" role="switch" aria-checked="'+c.on+'" aria-label="Show '+COLN[k]+' column" data-sw="'+b+'on"></button>')+'</div>';
     if(o){
       h+='<div class="skb"><div class="g3" style="margin-top:8px">';
       if(k==="game")h+=sel(b+"label","Column label",keys(["bets_col_game"]))+sel(b+"click","Clicking the game",[["play","Launches the game"],["details","Opens the game page"]],"The game name and thumbnail are clickable")+'</div>'+chk(b+"thumb","Show game thumbnail","The game's thumbnail image shows before its name.");
       else if(k==="user"){h+=sel(b+"label","Column label",keys(["bets_col_username","bets_col_player"]))+sel(b+"mask","Username display",[["mask","Masked (ra***08)"],["full","Full username"]],"How other players' usernames are shown")+'</div>'+chk(b+"tip","Click a username to tip the player","Opens a tip window for that player. Signed-out visitors are asked to sign in first.");
-        if(c.tip)h+='<div class="g3" style="margin-top:12px">'+inp(b+"tmin","Minimum tip ("+(CUR[D.cur]||"$")+")",1,null,"1","n")+inp(b+"tmax","Maximum tip ("+(CUR[D.cur]||"$")+")",1,null,"500","n")+inp(b+"chips","Quick amounts",0,"Buttons in the tip window, separated by commas","5, 10, 25, 50")+'</div>';
+        if(c.tip)h+='<div class="g3" style="margin-top:12px">'+inp(b+"tmin","Minimum tip ("+(CUR[root().cur]||"$")+")",1,null,"1","n")+inp(b+"tmax","Maximum tip ("+(CUR[root().cur]||"$")+")",1,null,"500","n")+inp(b+"chips","Quick amounts",0,"Buttons in the tip window, separated by commas","5, 10, 25, 50")+'</div>';
         h+='<p class="bwsec" style="margin:10px 0 0">Players who hide their name show as Hidden and cannot be tipped. In My Wagers the player sees their own bets as You.</p>'}
       else if(k==="time")h+=sel(b+"label","Column label",keys(["bets_col_time"]))+sel(b+"fmt","Format",[["rel","Relative (5m ago)"],["clock","Time (22:14), with the date for older bets"],["full","Date and time (19 Dec, 22:14)"]])+'</div>';
       else if(k==="wager")h+=sel(b+"label","Column label",keys(["bets_col_wager","bets_col_bet_amount"]),"Choose Wager or Bet Amount")+'</div>';
@@ -1979,9 +2067,9 @@ function colsB(){
 }
 function acts(){var dt=dirty();return (dt?'<span class="pill w">Unsaved changes</span>':'')+'<span style="flex:1"></span>'+(dt?'<button class="btn sm" id="bwDisc">Discard</button>':'')+'<button class="btn sm p" id="bwSave"'+(dt?'':' disabled')+'>Save</button>'}
 function draw(){
-  var nt=D.tabs.filter(function(t){return t.on}).length,nc=COLS.filter(function(k){return D.cols[k].on}).length;
+  var ni=D.items.filter(function(t){return t.on}).length;
   var h='<div class="sel2 bwed"><div><div class="seh"><button class="ib g" id="bwBack" aria-label="Back to widgets">'+ic("back")+'</button><b>Setup Bets & Winners Widget</b><span class="mut">'+esc(NAME)+' · '+esc(ID.split(".")[0])+' page</span><span id="bwAct" style="display:contents">'+acts()+'</span></div>';
-  h+=card("gen","cube","Widget",'',genB)+card("tabs","layout","Tabs",'<span class="pill">'+nt+' of 4 shown</span>',tabsB)+card("cols","cols","Fields",'<span class="pill">'+nc+' of 5 columns</span>',colsB);
+  h+=card("gen","cube","Widget",'',genB)+card("items","layout","Items",'<span class="pill">'+ni+' of '+D.items.length+' shown</span>',itemsB);
   h+='</div><aside class="spv bwpv" id="bwPv"></aside></div>';
   $("sbw").innerHTML=h;drawPv();
 }
@@ -1997,14 +2085,16 @@ function drawPv(keep){
   $("bwM").innerHTML='<button data-pv3="d" class="'+(mob?"":"on")+'">'+ic("desk")+'Desktop</button><button data-pv3="m" class="'+(mob?"on":"")+'">'+ic("phone")+'Mobile</button>';
   $("bwL").innerHTML='<button data-li="0" class="'+(ps.li?"":"on")+'">Logged out</button><button data-li="1" class="'+(ps.li?"on":"")+'">Logged in</button>';
   var hd=HDhtml(window.HD,{li:ps.li});
-  fit(fr,mob,'<div class="pvc'+(mob?" mob":"")+'" style="--ac:'+getAccent()+'">'+hd+'<div class="pvbn" style="min-height:90px">First time deposit bonus<small>1 / 3</small></div>'+BWhtml(D,{logged:ps.li,tab:ps.tab,id:"ed"})+'</div>',keep);
+  fit(fr,mob,'<div class="pvc'+(mob?" mob":"")+'" style="--ac:'+getAccent()+'">'+hd+'<div class="pvbn" style="min-height:90px">First time deposit bonus<small>1 / 3</small></div>'+BWhtml(full(D),{logged:ps.li,tab:ps.tab,id:"ed"})+'</div>',keep);
 }
 /* live updates: new bets slide in at the top of the All tab in every Bets & Winners widget on screen (page preview and editor) */
 setInterval(function(){
   document.querySelectorAll('.bw[data-live="1"]').forEach(function(bw){
     if(!bw.offsetParent||bw.querySelector(".bwov"))return;
     var c=REG[bw.getAttribute("data-lk")];if(!c||!c.live)return;
-    var p=bw.querySelector('.bwp.on[data-bwp="all"]');if(!p)return;
+    var cs=bw.querySelector('.bwcs[data-ty="all"]');
+    if(cs){var nb;do{nb=feedBet(Math.random,1)}while(!(nb.p>0));cs.insertAdjacentHTML("afterbegin",cardH(c,nb));if(cs.children.length>(parseInt(c.rows,10)||10))cs.lastElementChild.remove();return}
+    var p=bw.querySelector('.bwp.on[data-ty="all"]');if(!p)return;
     var rows=p.querySelectorAll(".bwr:not(.hd)");if(!rows.length)return;
     var tmp=document.createElement("div");tmp.innerHTML=rowH(c,feedBet(Math.random,1),"nw");
     p.insertBefore(tmp.firstChild,rows[0]);rows[rows.length-1].remove();
@@ -2012,25 +2102,26 @@ setInterval(function(){
   });
 },2800);
 /* validation + save */
+function vFields(R,bad){
+  COLS.forEach(function(k){if(!R.cols[k].label)bad("cols."+k+".label","Required","c"+k)});
+  var u=R.cols.user;
+  if(u.tip){
+    var a=parseFloat(u.tmin),m=parseFloat(u.tmax);
+    if(!(a>0))bad("cols.user.tmin","Enter an amount above 0","cuser");
+    if(!(m>0))bad("cols.user.tmax","Enter an amount above 0","cuser");else if(a>0&&m<=a)bad("cols.user.tmax","Must be more than the minimum tip","cuser");
+    var cs=String(u.chips||"").split(",").map(function(s){return s.trim()}).filter(Boolean);
+    if(cs.some(function(s){var n=parseFloat(s);return !/^\d+(\.\d+)?$/.test(s)||!(n>0)||(a>0&&n<a)||(m>0&&n>m)}))bad("cols.user.chips","Use numbers between the minimum and maximum tip, separated by commas","cuser");
+  }
+}
 function validate(){
   errs={};var first=null;
   function bad(p,m){errs[p]=m;for(var j=2;j<arguments.length;j++)ui[arguments[j]]=true;first=first||p}
   if(!D.title)bad("title","Required","gen");
-  if(!D.tabs.some(function(t){return t.on}))bad("tabs","Show at least one tab","tabs");
-  D.tabs.forEach(function(t,j){var b="tabs."+j+".";
-    if(!t.label)bad(b+"label","Required","tabs","t"+t.k);
-    if(t.k==="high"&&!(parseFloat(t.min)>0))bad(b+"min","Enter an amount above 0","tabs","t"+t.k);
-    if(t.k==="lucky"&&!(parseFloat(t.min)>1))bad(b+"min","Enter a multiplier above 1","tabs","t"+t.k);
+  if(!D.items.some(function(t){return t.on}))bad("items","Show at least one item","items");
+  D.items.forEach(function(t,j){var b="items."+j+".";
+    if(!t.label)bad(b+"label","Required","items",t.id);
+    if(!t.list)bad(b+"list","Choose a list","items",t.id);
   });
-  COLS.forEach(function(k){if(!D.cols[k].label)bad("cols."+k+".label","Required","cols","c"+k)});
-  var u=D.cols.user;
-  if(u.tip){
-    var a=parseFloat(u.tmin),m=parseFloat(u.tmax);
-    if(!(a>0))bad("cols.user.tmin","Enter an amount above 0","cols","cuser");
-    if(!(m>0))bad("cols.user.tmax","Enter an amount above 0","cols","cuser");else if(a>0&&m<=a)bad("cols.user.tmax","Must be more than the minimum tip","cols","cuser");
-    var cs=String(u.chips||"").split(",").map(function(s){return s.trim()}).filter(Boolean);
-    if(cs.some(function(s){var n=parseFloat(s);return !/^\d+(\.\d+)?$/.test(s)||!(n>0)||(a>0&&n<a)||(m>0&&n>m)}))bad("cols.user.chips","Use numbers between the minimum and maximum tip, separated by commas","cols","cuser");
-  }
   return first;
 }
 function save(){
@@ -2038,7 +2129,7 @@ function save(){
   if(f){toast("Fill in the highlighted fields to save");var e=$("sbw").querySelector(".bad,.er");if(e){e.scrollIntoView({block:"center",behavior:"smooth"});if(e.focus)e.focus()}return}
   BWS[ID]=clone(D);draw();toast(NAME+" saved. Press Publish to put it live.");
 }
-function fixDef(){var vt=D.tabs.filter(function(t){return t.on});if(vt.length&&!vt.some(function(t){return t.k===D.def}))D.def=vt[0].k;if(ps.tab&&!vt.some(function(t){return t.k===ps.tab}))ps.tab=null}
+function fixDef(){var vt=D.items.filter(function(t){return t.on});if(vt.length&&!vt.some(function(t){return t.id===D.def}))D.def=vt[0].id;if(ps.tab&&!vt.some(function(t){return t.id===ps.tab}))ps.tab=null}
 /* events */
 var E=$("sbw");
 E.addEventListener("click",function(e){
@@ -2046,8 +2137,11 @@ E.addEventListener("click",function(e){
   if(t.closest(".bw"))return;
   if(t.closest("#bwBack")){closeBw();return}
   if(t.closest("#bwSave")){save();return}
-  if(t.closest("#bwDisc")){D=clone(BWget(ID));errs={};ps.tab=null;draw();toast("Changes discarded");return}
-  if(c=t.closest("[data-sw]")){var p=c.getAttribute("data-sw");set(p,!get(p));if(/^tabs\./.test(p)){fixDef();delete errs.tabs}draw();return}
+  if(t.closest("#bwDisc")){D=clone(BWraw(ID));errs={};ps.tab=null;draw();toast("Changes discarded");return}
+  if(c=t.closest("[data-sw]")){var p=c.getAttribute("data-sw");set(p,!get(p));if(/^items\./.test(p)){fixDef();delete errs.items}draw();return}
+  if(t.closest("#bwAdd")){var it={id:"i"+(++NI),on:true,label:"",list:""};D.items.push(it);ui[it.id]=true;delete errs.items;draw();return}
+  if(c=t.closest("[data-del]")){D.items.splice(+c.getAttribute("data-del"),1);fixDef();draw();return}
+  if(t.closest("[data-bwcfg]")){window.GO("bw");return}
   if(c=t.closest("[data-pv3]")){ps.m=c.getAttribute("data-pv3");drawPv();return}
   if(c=t.closest("[data-li]")){ps.li=c.getAttribute("data-li")==="1";drawPv(true);return}
   if(c=t.closest("[data-tg]")){if(t.closest("button,input,select,label"))return;var id=c.getAttribute("data-tg");ui[id]=!ui[id];draw();return}
@@ -2057,22 +2151,100 @@ E.addEventListener("change",function(e){
   if(t.hasAttribute("data-def")){D.def=t.getAttribute("data-def");ps.tab=null;draw();return}
   var p=t.getAttribute("data-p");if(!p)return;
   if(t.type==="checkbox")set(p,t.checked);
-  else if(t.tagName==="SELECT"){set(p,t.value);if(p==="device"&&t.value!=="all")ps.m=t.value==="mobile"?"m":"d";if(/^tabs\.\d+\.period$/.test(p))ps.tab=D.tabs[+p.split(".")[1]].k}
+  else if(t.tagName==="SELECT"){set(p,t.value);if(p==="device"&&t.value!=="all")ps.m=t.value==="mobile"?"m":"d"}
   else return;
   delete errs[p];draw();
 });
 E.addEventListener("input",function(e){
   var t=e.target,p=t.getAttribute("data-p");if(!p||t.tagName!=="INPUT"||t.type==="checkbox")return;
   set(p,t.value);if(errs[p]){delete errs[p];t.classList.remove("bad");var n=t.nextElementSibling;if(n&&n.classList.contains("er"))n.remove()}
-  var m=/^tabs\.(\d+)\.min$/.exec(p);if(m)ps.tab=D.tabs[+m[1]].k;
+  
   $("bwAct").innerHTML=acts();drawPv();
 });
 function clr(){E.querySelectorAll(".drop").forEach(function(x){x.classList.remove("drop")})}
 E.addEventListener("dragstart",function(e){var h=e.target.closest&&e.target.closest("[data-dt]");if(!h)return;dk=+h.getAttribute("data-dt");try{e.dataTransfer.setData("text/plain","t"+dk);e.dataTransfer.effectAllowed="move"}catch(x){}});
 E.addEventListener("dragover",function(e){if(dk===null)return;var tg=e.target.closest("[data-tr]");if(tg){e.preventDefault();clr();tg.classList.add("drop")}});
-E.addEventListener("drop",function(e){if(dk===null)return;var tg=e.target.closest("[data-tr]");clr();if(tg){e.preventDefault();var b=+tg.getAttribute("data-tr");if(b!==dk){var x=D.tabs.splice(dk,1)[0];D.tabs.splice(b,0,x);draw()}}dk=null});
+E.addEventListener("drop",function(e){if(dk===null)return;var tg=e.target.closest("[data-tr]");clr();if(tg){e.preventDefault();var b=+tg.getAttribute("data-tr");if(b!==dk){var x=D.items.splice(dk,1)[0];D.items.splice(b,0,x);draw()}}dk=null});
 E.addEventListener("dragend",function(){dk=null;clr()});
 window.M_bw=draw;
+/* ---------- Partnership › Bets & Winners: step-by-step setup ---------- */
+var WS="tahminla.com",WD=clone(WCFG[WS]),wst=0,wmax=0,werrs={},wps={m:"d",li:true,tab:null},NL=10,WSTEP=["General","Lists","Fields","Review"],
+LTN={all:"All bets",high:"High wins",lucky:"Lucky wins",mine:"My wagers"},TYN=Object.keys(LTN).map(function(k){return [k,LTN[k]]}),LBK={all:"bets_tab_all",high:"bets_tab_high_wins",lucky:"bets_tab_lucky_wins",mine:"bets_tab_my_wagers"};
+function WX(f){var se=errs;X=WD;errs=werrs;try{return f()}finally{werrs=errs;errs=se;X=null}}
+function wdirty(){return JSON.stringify(WD)!==JSON.stringify(WCFG[WS])}
+function lsum(l){return (l.bot?'<span class="pill">Bots: '+esc(l.bn||5)+'</span>':"")+l.type==="high"?'<span class="pill">≥ '+esc(money(parseFloat(l.min)||0,WD.cur))+' · '+esc(l.period)+'</span>':l.type==="lucky"?'<span class="pill">≥ '+esc(l.min||"0")+'× · '+esc(l.period)+'</span>':''}
+function wGen(){return '<div class="sgl">General</div><p class="bwsec">Applies to every Bets & Winners widget on this website.</p><div class="g3">'+sel("rows","Rows per list",[["5","5"],["8","8"],["10","10"],["15","15"],["20","20"]],"How many bets each list shows")+sel("cur","Currency shown",[["USD","USD ($)"],["EUR","EUR (€)"],["INR","INR (₹)"],["TRY","TRY (₺)"]],"Currency for wagers, payouts and tips")+'</div>'+chk("live","Live updates","New bets appear at the top of lists as players place them.")}
+function wLists(){
+  var h='<div class="sgl">Lists</div><p class="bwsec">A list is a type of feed with its own rules. Operators add lists as items in the Bets & Winners widget.</p>'+(werrs.lists?'<div class="er" style="margin:0 0 6px">'+esc(werrs.lists)+'</div>':'');
+  WD.lists.forEach(function(l,j){var b="lists."+j+".",o=ui[l.id];
+    h+='<div class="ss"><div class="skh'+(o?" o":"")+'" data-tg="'+l.id+'"><span class="t"><b>'+esc(l.name||"New list")+'</b><span class="pill">'+LTN[l.type]+'</span>'+lsum(l)+cv()+'</span><button class="ib g sm" data-wdel="'+j+'" aria-label="Delete list" title="Delete">'+ic("trash")+'</button></div>';
+    if(o){h+='<div class="skb"><div class="g3" style="margin-top:8px">'+inp(b+"name","Name",1,"Shown to operators when they add the list","High wins")+sel(b+"type","Type",TYN,"What the list shows");
+      if(l.type==="high")h+=inp(b+"min","Minimum payout ("+(CUR[WD.cur]||"$")+")",1,"Only wins with at least this payout are listed","500","n")+sel(b+"period","Period",PERO,"How far back wins are counted");
+      if(l.type==="lucky")h+=inp(b+"min","Minimum multiplier (×)",1,"Payout divided by wager. Only wins with at least this multiplier are listed","50","n")+sel(b+"period","Period",PERO,"How far back wins are counted");
+      h+='</div><p class="bwsec" style="margin:10px 0 0">'+esc(TABH[l.type])+'</p>';
+      if(l.type!=="mine"){h+=chk(b+"bot","Add bot players","Generated inside the ranges below. Visitors see a Bot label next to each one");
+        if(l.bot){var bd={bn:"5",bmin:"1",bmax:"50",bx:l.type==="high"?"2000":l.type==="lucky"?"200":"10"};for(var q in bd)if(l[q]==null)l[q]=bd[q];
+          h+='<div class="g3" style="margin-top:12px">'+inp(b+"bn","Number of bots",1,"Up to 50","5","n")+inp(b+"bmin","Bot wager from",1,null,"1","n")+inp(b+"bmax","Bot wager to",1,null,"50","n")+inp(b+"bx",l.type==="high"?"Bot payout up to":"Bot multiplier up to (×)",1,l.type==="all"?"Lowest is 0":"Lowest is the list minimum above","","n")+'</div>'}}
+      h+='</div>'}
+    h+='</div>'});
+  return h+'<button class="btn sm" id="wAdd" style="margin-top:10px">'+ic("plus")+'Add list</button>';
+}
+function wRev(){
+  var on=COLS.filter(function(k){return WD.cols[k].on}).map(function(k){return COLN[k]}).join(", "),u=WD.cols.user;
+  function r(a,b){return '<div class="sml"><span>'+a+'</span><span style="text-align:right">'+b+'</span></div>'}
+  return '<div class="sgl">Review</div><p class="bwsec">Check the setup, then save. Operators add these lists in CMS › Website Configuration › Widgets › Bets & Winners.</p>'+r("Website",esc(WS))+r("Rows per list",esc(WD.rows))+r("Currency",esc(WD.cur))+r("Live updates",WD.live?"On":"Off")+r("Lists",WD.lists.map(function(l){return esc(l.name)}).join(", "))+r("Fields",esc(on))+r("Player tips",u.tip?"On · "+esc(money(u.tmin,WD.cur))+" to "+esc(money(u.tmax,WD.cur)):"Off");
+}
+function wval(st){return WX(function(){
+  errs={};var first=null;function bad(p,m){errs[p]=m;for(var j=2;j<arguments.length;j++)ui[arguments[j]]=true;first=first||p}
+  if(st===1||st===3){if(!WD.lists.length)bad("lists","Add at least one list");WD.lists.forEach(function(l,j){var b="lists."+j+".";if(!String(l.name||"").trim())bad(b+"name","Required",l.id);if(l.bot&&l.type!=="mine"){if(!(+l.bn>=1&&+l.bn<=50))bad(b+"bn","Enter 1 to 50",l.id);if(!(+l.bmin>0))bad(b+"bmin","Enter an amount above 0",l.id);if(!(+l.bmax>=+l.bmin))bad(b+"bmax","Must be at least the lower amount",l.id);if(!(+l.bx>(l.type==="all"?0:+l.min)))bad(b+"bx","Must be above the lower limit",l.id)}if(l.type==="high"&&!(parseFloat(l.min)>0))bad(b+"min","Enter an amount above 0",l.id);if(l.type==="lucky"&&!(parseFloat(l.min)>1))bad(b+"min","Enter a multiplier above 1",l.id)})}
+  if(st===2||st===3)vFields(WD,bad);
+  return first})}
+function wfull(){return {title:"bets_winners_title",device:"all",def:WD.lists[0]&&WD.lists[0].id,rows:WD.rows,cur:WD.cur,live:WD.live,cols:WD.cols,tabs:WD.lists.map(function(l){return Object.assign({},l,{k:l.id,on:true,label:LBK[l.type]})})}}
+function wpv(keep){
+  var el=$("bwPv2");if(!el)return;var mob=wps.m==="m",fr=el.querySelector("#bwF2");
+  if(!fr){el.innerHTML='<div class="spvh"><div class="seg" id="bwM2"></div><div class="seg" id="bwL2"></div></div><div id="bwF2"></div><p class="mut spn">Live preview of unsaved settings with every list shown as a tab.</p>';fr=$("bwF2")}
+  $("bwM2").innerHTML='<button data-wm="d" class="'+(mob?"":"on")+'">'+ic("desk")+'Desktop</button><button data-wm="m" class="'+(mob?"on":"")+'">'+ic("phone")+'Mobile</button>';
+  $("bwL2").innerHTML='<button data-wl="0" class="'+(wps.li?"":"on")+'">Logged out</button><button data-wl="1" class="'+(wps.li?"on":"")+'">Logged in</button>';
+  fit(fr,mob,'<div class="pvc'+(mob?" mob":"")+'" style="--ac:'+getAccent()+'">'+HDhtml(window.HD,{li:wps.li})+(WD.lists.length?BWhtml(wfull(),{logged:wps.li,tab:wps.tab,id:"wz"}):'')+'</div>',keep);
+}
+function wdraw(){WX(function(){
+  var h='<div class="cn" style="max-width:none"><div class="sel2 bwed"><div><div class="seh"><b>Bets & Winners</b><span class="mut">Partnership · step '+(wst+1)+' of 4</span><span style="flex:1"></span><select class="f" id="wSite" style="width:auto" aria-label="Website">'+SITES.map(function(x){return '<option'+(x===WS?" selected":"")+'>'+x+'</option>'}).join("")+'</select></div>';
+  h+='<div class="tabs" style="justify-content:flex-start;margin:10px 0">'+WSTEP.map(function(n,i){return '<button class="tab'+(i===wst?" on":"")+'" data-ws="'+i+'"'+(i>wmax?" disabled":"")+'>'+(i<wst?"✓ ":(i+1)+". ")+n+'</button>'}).join("")+'</div>';
+  h+='<div class="sk"><div class="skb">'+[wGen,wLists,colsB,wRev][wst]()+'</div></div>';
+  h+='<div class="foot" style="margin-top:12px"><button class="btn" id="wBack"'+(wst?"":" disabled")+'>Back</button>'+(wdirty()?'<span class="pill w">Unsaved changes</span>':'')+'<span style="flex:1"></span>'+(wst<3?'<button class="btn p" id="wNext">Next</button>':'<button class="btn p" id="wSave">Save configuration</button>')+'</div></div><aside class="spv bwpv" id="bwPv2"></aside></div></div>';
+  $("vbw").innerHTML=h;wpv();
+})}
+var V=$("vbw");
+V.addEventListener("click",function(e){
+  var t=e.target,c,f;if(t.closest(".bw"))return;
+  if(c=t.closest("[data-ws]")){wst=+c.getAttribute("data-ws");wdraw();return}
+  if(t.closest("#wBack")){wst=Math.max(0,wst-1);wdraw();return}
+  if(t.closest("#wNext")){f=wst===0?null:wval(wst);if(f){wdraw();toast("Fill in the highlighted fields to continue");return}werrs={};wst++;wmax=Math.max(wmax,wst);wdraw();scrollTo(0,0);return}
+  if(t.closest("#wSave")){f=wval(3);if(f){wst=/^lists/.test(f)?1:2;wdraw();toast("Fix the highlighted fields to save");return}WCFG[WS]=clone(WD);wmax=3;wdraw();toast("Bets & Winners saved for "+WS+". Press Publish to put it live.");return}
+  if(t.closest("#wAdd")){var l={id:"l"+(++NL),type:"high",name:"",min:"500",period:"24h"};WD.lists.push(l);ui[l.id]=true;delete werrs.lists;wdraw();return}
+  if(c=t.closest("[data-wdel]")){if(WD.lists.length<2){toast("Keep at least one list");return}WD.lists.splice(+c.getAttribute("data-wdel"),1);wdraw();return}
+  if(c=t.closest("[data-sw]")){WX(function(){var p=c.getAttribute("data-sw");set(p,!get(p))});wdraw();return}
+  if(c=t.closest("[data-wm]")){wps.m=c.getAttribute("data-wm");wpv();return}
+  if(c=t.closest("[data-wl]")){wps.li=c.getAttribute("data-wl")==="1";wpv(true);return}
+  if(c=t.closest("[data-tg]")){if(t.closest("button,input,select,label"))return;var id=c.getAttribute("data-tg");ui[id]=!ui[id];wdraw()}
+});
+V.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.id==="wSite"){WS=t.value;WD=clone(WCFG[WS]);wst=0;wmax=0;werrs={};wps.tab=null;wdraw();return}
+  var p=t.getAttribute("data-p");if(!p||(t.type!=="checkbox"&&t.tagName!=="SELECT"))return;
+  WX(function(){
+    if(t.type==="checkbox")set(p,t.checked);else{set(p,t.value);var m=/^lists\.(\d+)\.type$/.exec(p);
+      if(m){var l=WD.lists[+m[1]];if(t.value==="high"||t.value==="lucky"){l.min=t.value==="high"?"500":"50";l.period=l.period||"24h"}else{delete l.min;delete l.period}if(!l.name)l.name=LTN[t.value];wps.tab=null}}
+    delete errs[p]});
+  wdraw();
+});
+V.addEventListener("input",function(e){
+  var t=e.target,p=t.getAttribute("data-p");if(!p||t.tagName!=="INPUT"||t.type==="checkbox")return;
+  WX(function(){set(p,t.value);if(errs[p]){delete errs[p];t.classList.remove("bad");var n=t.nextElementSibling;if(n&&n.classList.contains("er"))n.remove()}});
+  wpv(true);
+});
+window.M_bwp=wdraw;
+
 })();
 </script>
 
@@ -2628,8 +2800,8 @@ function sec(k,i,t,body){var o=OP[k];return '<div style="margin-bottom:10px"><di
 function acts(){var d=dirty();return (d?'<span class="pill w">Unsaved changes</span>':"")+'<span style="flex:1"></span>'+(d?'<button class="btn sm" id="inDisc">Discard</button>':"")+'<button class="btn sm p" id="inSave"'+(d?"":" disabled")+'>Save</button>'}
 function form(){
   var ib=(D.logo?'<button type="button" class="btn sm" data-t="rl">Use default</button>':"")+'<label class="btn sm" style="cursor:pointer">Replace icon<input type="file" id="inUp" accept="image/*" hidden></label>';
-  return sec("c","cube","Content",inp("brand","Brand text","Letters shown in the intro","TAHMINLA")+inp("tag","Tagline (optional)","Small line under the brand text","")+sel("lpos","Logo position",[["left","Left of the text"],["top","Above the text"],["right","Right of the text"]],"Where the icon sits next to the brand text")+num("isz","Wolf icon size","px","Icon height in pixels on desktop",16,120)+ck("icon","Show wolf icon","Shows the Tahminla wolf logo with a soft glow.",ib))
-  +sec("a","layout","Animation",sel("anim","Letter animation",[["rise","Rise up (masked)"],["glitch","Glitch, letters resolve one by one"],["trace","Trace, logo drawn over a faint ghost"],["pulse","Pulse, steady logo that gently breathes"],["fade","Fade in"],["none","None"]])+num("dur","Total duration","ms","How long the intro plays before it exits",800,6000)+sel("exit","Exit effect",[["curtain","Curtain opens"],["fade","Fade out"],["slide","Slide up"]],"How the intro leaves to reveal the website")+ck("line","Loading line","A thin progress line fills under the logo while the intro plays.")+ck("shine","Shine on icon","A light sweep passes over the icon once."))
+  return sec("c","cube","Content",inp("brand","Brand text (optional)","Leave empty to show only your logo","TAHMINLA")+inp("tag","Tagline (optional)","Small line under the brand text","")+sel("lpos","Logo position",[["left","Left of the text"],["top","Above the text"],["right","Right of the text"]],"Where the icon sits next to the brand text")+num("isz","Logo size","px","Icon height in pixels on desktop",16,120)+ck("icon","Show logo","Always shown when brand text is empty.",ib))
+  +sec("a","layout","Animation",sel("anim","Animation",[["rise","Rise up (masked)"],["glitch","Glitch, letters resolve one by one"],["trace","Trace, logo drawn over a faint ghost"],["pulse","Pulse, steady logo that gently breathes"],["fade","Fade in"],["zoom","Zoom in"],["bounce","Drop and bounce"],["flip","3D flip"],["spin","Spin in"],["blur","Blur to sharp"],["pop","Elastic pop"],["swing","Swing"],["beat","Heartbeat"],["none","None"]])+num("dur","Total duration","ms","How long the intro plays before it exits",800,6000)+sel("exit","Exit effect",[["curtain","Curtain opens"],["fade","Fade out"],["slide","Slide up"]],"How the intro leaves to reveal the website")+ck("line","Loading line","A thin progress line fills under the logo while the intro plays.")+ck("shine","Shine on icon","A light sweep passes over the icon once."))
   +sec("k","star","Colors",clr("bg","Background")+clr("fg","Text color")+clr("ac","Accent / glow"))
   +sec("d","eye","Display",sel("freq","Show intro",[["session","Once per session"],["first","First visit only"],["every","Every page load"]],"Once per session: again after the visitor closes the browser. First visit only: never again after the first time.")+sel("device","Device Targeting",[["all","All"],["desktop","Desktop only"],["mobile","Mobile only"]],"Devices that play the intro")+ck("skip","Skip button","Lets visitors close the intro early."));
 }
@@ -2667,6 +2839,7 @@ function ready(cb){
   document.fonts.load("800 26px Unbounded").then(function(){ready.d=1;cb()},function(){ready.d=1;cb()});
 }
 function apply(root,o,mob,url){
+  var solo=!(o.brand||"").trim();
   var z=mob?.8:1,s=root.querySelector(".iws"),q=function(t){return root.querySelectorAll(t)};
   if(s){
     s.style.color=o.fg;s.classList.toggle("iwmob",!!mob);
@@ -2679,6 +2852,10 @@ function apply(root,o,mob,url){
   q(".iwl").forEach(function(i){i.src=url});
   q(".iwli").forEach(function(i){i.style.filter="drop-shadow(0 0 "+Math.round(o.isz/4)+"px "+o.ac+")"});
   q(".iwi").forEach(function(i){i.style.display=o.icon?"":"none";i.style.width=Math.round(o.isz*z)+"px";i.style.height=Math.round(o.isz*z*1.114)+"px"});
+  var x=root.querySelector(".iwx");if(x){x.classList.toggle("solo",solo);if(solo)x.setAttribute("data-p","top")}
+  if(solo)q(".iwi").forEach(function(i){i.style.display="";i.style.width="auto";i.style.height=Math.round(o.isz*z*2)+"px"});
+  q(".iwtx").forEach(function(e){e.style.display=solo&&!o.tag?"none":""});
+  q(".pvh .iwl").forEach(function(i){i.style.width=solo?"auto":"22px";i.style.maxWidth="120px"});
   q(".iwshw").forEach(function(i){var m='url("'+url+'")';i.style.webkitMaskImage=m;i.style.maskImage=m});
   q(".iww").forEach(function(e){e.textContent=o.brand;e.style.setProperty("--ac",o.ac)});
   q(".iwtg").forEach(function(e){e.textContent=o.tag});
@@ -2687,6 +2864,7 @@ function ease(r){r=Math.min(1,Math.max(0,r));return 1-Math.pow(1-r,3)}
 /* plays the intro inside root (an element that contains stage()). Returns a message when the device targeting skips it. */
 function run(root,o,mob,end){
   var s=root&&root.querySelector(".iws");if(!s)return "";
+  o=Object.assign({},o,{brand:(o.brand||"").trim()});
   clearInterval(root._tm);root._end=end;
   var why=(o.device==="desktop"&&mob)?"Intro is set to Desktop only, so mobile visitors skip it.":(o.device==="mobile"&&!mob)?"Intro is set to Mobile only, so desktop visitors skip it.":"";
   if(why){s.style.display="none";return why}
@@ -2706,7 +2884,7 @@ function run(root,o,mob,end){
     for(j=0;j<n;j++)ws.push(sp[j].offsetWidth);
     for(j=0;j<n;j++)sp[j].style.width=ws[j]+"px";
     gm.innerHTML="";for(j=0;j<n;j++){var gs=document.createElement("span");gs.textContent=o.brand[j];gs.style.width=ws[j]+"px";gm.appendChild(gs)}
-    g.style.display=o.anim==="trace"?"flex":"none";k.style.clipPath=o.anim==="trace"?"inset(0 100% 0 0)":"none";k.style.transform="none";
+    g.style.display=o.anim==="trace"?"flex":"none";k.style.clipPath=o.anim==="trace"?"inset(0 100% 0 0)":"none";k.style.transform="none";k.style.opacity=1;k.style.filter="none";
     if(sh)sh.className="iwsh";tg.style.opacity=0;
     wm.style.transition=o.anim==="fade"?"opacity .6s":"none";wm.style.opacity=o.anim==="fade"?0:1;
     void s.offsetWidth;s.style.transition=c1.style.transition=c2.style.transition=x.style.transition="";
@@ -2719,6 +2897,21 @@ function run(root,o,mob,end){
       for(i=0;i<n;i++){e=sp[i];at=.05+.45*(i/n);
         if(o.anim==="glitch"&&p<at){e.textContent=G[Math.floor(Math.random()*G.length)];e.style.clipPath="inset("+Math.floor(Math.random()*45)+"% 0 "+Math.floor(Math.random()*45)+"% 0)";e.style.transform="translateY("+(Math.random()*8-4).toFixed(1)+"px)"}
         else{e.textContent=o.brand[i];e.style.clipPath="none";e.style.transform=o.anim==="rise"?"translateY("+((1-ease((p-at)/.2))*115).toFixed(1)+"%)":"none"}}
+      if(!n){
+        if(o.anim==="rise"){var u=ease(p/.4);k.style.transform="translateY("+((1-u)*40).toFixed(1)+"px)";k.style.clipPath="inset(0 0 "+((1-u)*100).toFixed(1)+"% 0)"}
+        if(o.anim==="fade")k.style.opacity=ease(p/.45);
+        if(o.anim==="glitch"){var gl=p<.45;k.style.clipPath=gl?"inset("+Math.floor(Math.random()*40)+"% 0 "+Math.floor(Math.random()*40)+"% 0)":"none";k.style.transform=gl?"translateX("+(Math.random()*12-6).toFixed(1)+"px)":"none"}
+      }
+      var q=Math.min(1,Math.max(0,p/.5)),e3=ease(q),T=null;
+      if(o.anim==="zoom")T="scale("+(.2+.8*e3)+")";
+      if(o.anim==="bounce"){var z=q<.36?7.5625*q*q:q<.73?7.5625*(q-.545)*(q-.545)+.75:q<.91?7.5625*(q-.818)*(q-.818)+.9375:7.5625*(q-.955)*(q-.955)+.984;T="translateY("+((z-1)*180)+"px)"}
+      if(o.anim==="flip")T="perspective(600px) rotateY("+((1-e3)*540)+"deg)";
+      if(o.anim==="spin")T="rotate("+((e3-1)*360)+"deg) scale("+(.3+.7*e3)+")";
+      if(o.anim==="blur"){k.style.filter="blur("+((1-e3)*18).toFixed(1)+"px)";T="scale("+(1.4-.4*e3)+")"}
+      if(o.anim==="pop")T="scale("+(q<1?Math.max(0,1-Math.pow(2,-9*q)*Math.cos(q*14)):1)+")";
+      if(o.anim==="swing")T="rotate("+(35*(1-q)*Math.cos(q*16))+"deg)";
+      if(o.anim==="beat")T="scale("+(1+.22*Math.pow(Math.max(0,Math.sin(p*Math.PI*6)),3))+")";
+      if(T){k.style.transform=T;k.style.opacity=o.anim==="beat"?1:Math.min(1,q*3)}
       tg.style.opacity=o.anim==="none"?1:Math.min(1,Math.max(0,(p-.35)/.25))*.75;
       if(o.line)lf.style.width=Math.min(100,p/.8*100).toFixed(1)+"%";
       if(o.anim==="trace")k.style.clipPath="inset(0 "+((1-ease(p/.7))*100).toFixed(1)+"% 0 0)";
@@ -2769,7 +2962,7 @@ function draw(){
   drawPv();play();
 }
 function save(){
-  if(!D.brand.trim()){toast("Enter the brand text to save");return}
+  D.brand=D.brand.trim();
   SV=cp(D);window.INTRO=cp(D);draw();toast("Intro saved. Press Publish to put it live.");
 }
 function upload(f){
@@ -2844,7 +3037,7 @@ function hist(){return '<div class="card" style="padding:0;overflow:auto"><table
 function set(){
  var d=NSd,sw=function(k,on){return '<button class="sw'+(on?" on":"")+'" role="switch" aria-checked="'+on+'" data-cs="'+k+'"></button>'};
  return '<div class="stack" style="max-width:780px"><div class="card"><b style="font-size:14px">Categories</b><p class="mut" style="margin:6px 0 12px">Operators pick one when sending. Players see these as filters in the bell. Turn one off to hide it from both.</p>'+d.cats.map(function(c){return '<div class="bar"><input class="f" style="max-width:240px" data-cn="'+c.k+'" value="'+esc(c.n)+'"><span class="mut">key: '+c.k+'</span><span style="flex:1"></span>'+sw(c.k,c.on)+'</div>'}).join("")+'</div><div class="card"><b style="font-size:14px">Inbox rules</b><div class="g3" style="margin-top:12px">'+fl("Keep notifications for",'<select class="f" data-s="keep">'+op([["7","7 days"],["30","30 days"],["90","90 days"]],d.keep)+'</select>')+fl("Max per player",'<select class="f" data-s="max">'+op([["20","20"],["50","50"],["100","100"]],d.max)+'</select>')+fl("Default expiry",'<select class="f" data-s="exp">'+op([["0","Never"],["1","After 1 day"],["7","After 7 days"],["30","After 30 days"]],d.exp)+'</select>')+'</div><label class="sck" style="margin-top:14px"><input type="checkbox" data-s="del"'+(d.del?" checked":"")+'><div><b>Players can delete notifications</b><span>Adds a delete action to each item in the player inbox.</span></div></label></div><div class="card"><b style="font-size:14px">Bell in the header</b><p class="mut" style="margin:6px 0 12px">Icon, badge, items listed, mark all as read and mobile behaviour are set per website in the Header widget.</p><button class="btn sm" id="ntHd">Open Header widget settings</button></div><div class="foot" style="margin-top:0"><button class="btn" id="ntRs">Discard</button><button class="btn p" id="ntSv">Save settings</button></div></div>'}
-function draw(){$("vnt").innerHTML='<div class="cn"><div class="h1"><b>Players <span style="color:var(--mu)">/</span> Notifications</b></div><div class="tabs" style="justify-content:flex-start">'+[["send","Send notification"],["hist","History"],["set","Settings"]].map(function(t){return '<button class="tab'+(t[0]===tab?" on":"")+'" data-nt="'+t[0]+'">'+t[1]+(t[0]==="hist"?"<small>"+H.length+"</small>":"")+'</button>'}).join("")+'</div>'+(tab==="send"?send():tab==="hist"?hist():set())+'</div>'}
+function draw(){$("vnt").innerHTML='<div class="cn"><div class="h1"><b>Players <span style="color:var(--mu)">/</span> Custom Notifications</b></div><div class="tabs" style="justify-content:flex-start">'+[["send","Send notification"],["hist","History"],["set","Settings"]].map(function(t){return '<button class="tab'+(t[0]===tab?" on":"")+'" data-nt="'+t[0]+'">'+t[1]+(t[0]==="hist"?"<small>"+H.length+"</small>":"")+'</button>'}).join("")+'</div>'+(tab==="send"?send():tab==="hist"?hist():set())+'</div>'}
 var R=$("vnt");
 function val(){err={};if(F.aud==="player"&&!F.pl.trim())err.pl="Enter a username or player ID";if(!F.cat)err.cat="Turn on a category in Settings";if(!F.t.trim())err.t="Title is required";if(!F.m.trim())err.m="Message is required";if(F.when==="later"&&!F.at)err.at="Pick a date and time";return !Object.keys(err).length}
 R.addEventListener("click",function(e){var t=e.target,c;
@@ -3158,12 +3351,12 @@ var CT=[["bn","Banners"],["pr","Promotions"],["pu","Pop-Ups"],["gc","Game Catego
 var GT=[["widgets","Widgets"],["assets","Assets"],["pages","Pages"],["cat","Categories"],["br","Brand & Skinning"]];
 function nv(i,t,chev,on){return '<div class="nv'+(on?" on":"")+'">'+ic(i)+'<span class="tx">'+t+'</span>'+(chev?'<em>'+ic("chevr")+'</em>':'')+'</div>'}
 function side(){
-  var cms=view==="cont"||view==="cfg"||view==="ph",cw=view==="cw",nt=view==="nt";
+  var cms=view==="cont"||view==="cfg"||view==="ph",cw=view==="cw"||view==="bw",nt=view==="nt";
   function n(i,t,ch,go,on,op){return '<div class="nv'+(on?" on":"")+'"'+(go?' data-go="'+go+'"':'')+'>'+ic(i)+'<span class="tx">'+t+'</span>'+(ch?'<em>'+ic(op?"chev":"chevr")+'</em>':'')+'</div>'}
   function sb(a){return '<div class="sbs">'+a.map(function(x){return '<div class="sb'+(x[2]?" on":"")+'"'+(x[1]?' data-go="'+x[1]+'"':'')+'>'+x[0]+'</div>'}).join("")+'</div>'}
   var h='<div class="logo"><b>'+ic("logo")+'</b><span class="tx">RIVONYX</span><button class="cb" id="colB" aria-label="Collapse menu">'+ic("chevl")+'</button></div>';
-  h+=n("dash","Dashboard")+n("users","Users")+n("user","Players",1,"nt",nt,nt)+(nt?sb([["Player List"],["Notifications","nt",1]]):"")+n("card","Payment Gateway",1)+n("wallet","Financial",1)+n("chart","B2C Reports",1);
-  h+=n("case","Partnership",1,"cw",cw,cw)+(cw?sb([["Partner Groups"],["Partners"],["Websites","cw",1],["Restriction Reasons"]]):"");
+  h+=n("dash","Dashboard")+n("users","Users")+n("user","Players",1,"nt",nt,nt)+(nt?sb([["Player List"],["Custom Notifications","nt",1]]):"")+n("card","Payment Gateway",1)+n("wallet","Financial",1)+n("chart","B2C Reports",1);
+  h+=n("case","Partnership",1,"cw",cw,cw)+(cw?sb([["Partner Groups"],["Partners"],["Websites","cw",view==="cw"],["Bets & Winners","bw",view==="bw"],["Restriction Reasons"]]):"");
   h+=n("box","Products",1)+n("act","Activity",1)+n("gift","Bonuses",1);
   h+=n("layout","CMS",1,"cont",cms,cms)+(cms?sb([["Website Content","cont",view==="cont"],["Website Configuration","cfg",view==="cfg"],["Website SEO","ph1",view==="ph"],["User Account","ph2"]]):"");
   h+=n("globe","Global",1)+n("exch","Exchanger",1)+n("chat","Transactional Notifications",1)+n("crm","CRM",1)+n("link","Affiliate",1);
@@ -3179,14 +3372,15 @@ function bc(){
   else if(view==="cfg"&&gsub==="widgets"&&mbEdit)h="Cms / Configuration / tahminla.com / Widgets / Edit / <b>Mobile bottom menu</b>";
   else if(view==="cfg"&&gsub==="widgets"&&inEdit)h="Cms / Configuration / tahminla.com / Widgets / Edit / <b>Website Intro Widget</b>";
   else if(view==="cfg")h="Cms / Configuration / tahminla.com / <b>"+GT.filter(function(c){return c[0]===gsub})[0][1]+"</b>";
-  else if(view==="nt")h="Players / <b>Notifications</b>";
+  else if(view==="nt")h="Players / <b>Custom Notifications</b>";
+  else if(view==="bw")h="Partnership / <b>Bets & Winners</b>";
   else if(view==="cw")h="Websites / Create / <b>"+getCwTab()+"</b>";
   else h="Cms / <b>Website SEO</b>";
   $("bc").innerHTML=h.replace(/ \/ /g," <span>/</span> ");
 }
 window.setBc=bc;
 function hdr(){
-  var h=view==="cw"||view==="nt"?"":'<span>tahminla.com</span><span class="mut">'+ic("globe")+'</span><button class="btn sm" id="cpB" title="Copy widgets and settings from another website">'+ic("copy")+'Copy from website</button><button class="pub" id="pubB">Publish</button>';
+  var h=view==="cw"||view==="nt"||view==="bw"?"":'<span>tahminla.com</span><span class="mut">'+ic("globe")+'</span><button class="btn sm" id="cpB" title="Copy widgets and settings from another website">'+ic("copy")+'Copy from website</button><button class="pub" id="pubB">Publish</button>';
   $("hdr").innerHTML=h+'<button class="ib g" aria-label="Theme">'+ic("moon")+'</button><button class="ib g" aria-label="Profile">'+ic("userc")+'</button>';
 }
 function tabs(){
@@ -3221,8 +3415,8 @@ function cpChange(e){var t=e.target;
 function go(v,s){
   if(v==="ph1"||v==="ph2"){$("phmsg").textContent=(v==="ph1"?"Website SEO":"User Account")+" is not part of this prototype.";v="ph"}
   view=v;if(s)sub=s;
-  ["vcont","vcfg","vcw","vph","vnt"].forEach(function(i){$(i).style.display="none"});
-  $({cont:"vcont",cfg:"vcfg",cw:"vcw",ph:"vph",nt:"vnt"}[view]).style.display="";
+  ["vcont","vcfg","vcw","vph","vnt","vbw"].forEach(function(i){$(i).style.display="none"});
+  $({cont:"vcont",cfg:"vcfg",cw:"vcw",ph:"vph",nt:"vnt",bw:"vbw"}[view]).style.display="";
   side();hdr();tabs();bc();
   if(view==="cont"){
     $("sbn").style.display=sub==="bn"?"":"none";$("str").style.display=sub==="tr"?"":"none";$("scp").style.display=(sub==="bn"||sub==="tr")?"none":"";
@@ -3231,7 +3425,7 @@ function go(v,s){
     var he=gsub==="widgets"&&hdEdit,ne=gsub==="widgets"&&bnEdit&&!he,be=gsub==="widgets"&&bwEdit&&!he&&!ne,se=gsub==="widgets"&&sbEdit&&!be&&!he&&!ne,me=gsub==="widgets"&&mbEdit&&!se&&!be&&!he&&!ne,ie=gsub==="widgets"&&inEdit&&!se&&!me&&!be&&!he&&!ne;
     $("swg").style.display=gsub==="widgets"&&!se&&!me&&!be&&!he&&!ne&&!ie?"":"none";$("smb").style.display=me?"":"none";$("sin").style.display=ie?"":"none";$("shd").style.display=he?"":"none";$("ssb").style.display=se?"":"none";$("sbw").style.display=be?"":"none";$("sbnw").style.display=ne?"":"none";$("wgw").classList.toggle("se",se||me||be||he||ne||ie);$("sbr").style.display=gsub==="br"?"":"none";$("sgp").style.display=(gsub==="widgets"||gsub==="br")?"none":"";
     if(he)M_hd();else if(ne)M_bnw();else if(be)M_bw();else if(se)M_sb();else if(me)M_mb();else if(ie)M_in();else if(gsub==="widgets")wgDraw();else if(gsub==="br")M_br();else $("sgp").innerHTML='<div class="card mut">'+GT.filter(function(c){return c[0]===gsub})[0][1]+' is not part of this prototype.</div>';
-  }else if(view==="cw")M_cw();else if(view==="nt")M_nt();
+  }else if(view==="cw")M_cw();else if(view==="nt")M_nt();else if(view==="bw")M_bwp();
 }
 $("ctabs").onclick=function(e){var b=e.target.closest("[data-c]");if(b)go("cont",b.getAttribute("data-c"))};
 $("gtabs").onclick=function(e){var b=e.target.closest("[data-g]");if(b){gsub=b.getAttribute("data-g");inEdit=false;sbEdit=false;mbEdit=false;bwEdit=false;bnEdit=false;hdEdit=false;go("cfg")}};
