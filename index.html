@@ -212,9 +212,9 @@ textarea.ta{width:100%;height:150px;background:var(--fl);border:1px solid var(--
 .pvmn{display:flex;justify-content:space-around;padding:11px 6px;background:#141010;font-size:11px;color:#e6dfdb}
 .pvl2{height:9px;border-radius:5px;background:#241d1b;margin-bottom:9px}
 .pvbx{margin:12px 16px;padding:16px;border:1px solid #2a2220;border-radius:12px;background:#161312;color:#cfc7c3}
-#wgFr .pvbk[data-nm]{position:relative}
 #wgFr .pvbk[data-nm]:hover::after{content:"";position:absolute;inset:0;border:4px dashed #4a7de8;pointer-events:none;z-index:50}
-#wgFr .pvbk.sel[data-nm]::after{content:attr(data-nm);position:absolute;inset:0;border:5px solid #4a7de8;color:#fff;font:700 18px/1.4 sans-serif;text-shadow:0 0 4px #000,0 0 4px #000;padding:4px 10px;pointer-events:none;z-index:50}
+#wgFr .pvbk.pvsel[data-nm]::after{content:"";position:absolute;inset:0;border:5px solid #4a7de8;pointer-events:none;z-index:50}
+#wgFr .pvbk.pvsel[data-nm]::before{content:attr(data-nm);position:absolute;top:0;right:0;background:#4a7de8;color:#fff;font:600 14px/1.4 sans-serif;padding:2px 10px;border-radius:0 0 0 8px;white-space:nowrap;pointer-events:none;z-index:51}
 #wgFr .pvbk.dtop::before,#wgFr .pvbk.dbot::before{content:"";position:absolute;left:0;right:0;height:10px;background:#4ade80;z-index:51}#wgFr .pvbk.dtop::before{top:0}#wgFr .pvbk.dbot::before{bottom:0}
 .thi{display:flex;gap:10px;align-items:center;border:1px solid var(--pr);border-radius:10px;padding:12px 16px;margin-bottom:12px}.thi div{flex:1}.thi span{display:block;color:var(--mu)}
 .thw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;align-items:start}
@@ -227,6 +227,14 @@ textarea.ta{width:100%;height:150px;background:var(--fl);border:1px solid var(--
 .fdh,.fdr{display:grid;grid-template-columns:1fr 70px 70px;align-items:center;justify-items:center;padding:9px 12px;border-bottom:1px solid var(--ln)}.fdh>b,.fdr>b{justify-self:start}.fdh{color:var(--mu)}.fdh>input{grid-column:3}.fdr b{font-weight:500}.fdr small{color:var(--mu)}
 .fdh input,.fdr input,.fdc input{width:17px;height:17px;margin:0;accent-color:var(--pr);cursor:pointer}
 .fdc{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding:12px}.fdc label{display:flex;align-items:center;gap:9px;cursor:pointer}
+.sprow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.spx{height:36px;border:1px solid #3a3330;border-radius:8px;background:#1b1716;display:flex;justify-content:space-between;align-items:center;padding:0 12px;color:#e9e2df;font-size:13px;box-sizing:border-box}
+.ppg{display:grid;grid-template-columns:repeat(var(--dc),1fr);gap:10px;margin-top:8px}.mob .ppg{grid-template-columns:repeat(var(--mc),1fr)}.ppc{background:#1b1716;border:1px solid #2c2523;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;min-width:0}.ppc b{font-size:13px}.ppc span{font-size:11px;color:#a89f9b}.ppl{display:flex;align-items:center;gap:5px;color:#7ee08a!important}.ppl u{width:7px;height:7px;border-radius:50%;background:#55d44a}
+.spl,.spi{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--c),#0006);border-radius:6px;padding:0 10px;font-size:11px;white-space:nowrap}.spi{border-radius:50%;padding:0}
+.sfh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--ln);margin-bottom:14px}.sfcard{position:relative;border:1px solid var(--ln);border-radius:12px;margin:0 0 14px 28px;background:var(--cd,transparent)}.sfn{position:absolute;left:-24px;top:14px;color:var(--mu)}.sfth{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln)}.sfth b{margin-left:6px}.sfb{padding:16px}
+.sfg label{display:block;margin-bottom:6px}.rq{color:#e25563;font-style:normal;margin-left:2px}.f.er{border-color:#e25563}small.er{color:#e25563;display:block;margin-top:4px}.sck{display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer}.sck input{margin-top:3px;width:17px;height:17px;accent-color:var(--pr)}.sck small{display:block;color:var(--mu)}
+.sfpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}.sft{margin-top:6px}.dgh{cursor:grab;color:var(--mu);margin-right:6px}.sfadd{margin:0 0 14px 28px;display:flex;gap:8px;align-items:center}.dg2{display:flex;flex-direction:column;line-height:1}.dg2 .ib{height:14px;font-size:9px}
+.pgm{position:absolute;right:30px;top:30px;z-index:5;background:#1b2030;border:1px solid var(--ln);border-radius:8px;display:flex;flex-direction:column;min-width:150px}.pgm button{background:none;border:0;color:inherit;padding:9px 14px;text-align:left;cursor:pointer;font:inherit}.pgm button:hover{background:rgba(74,125,232,.16)}
+.ppb{font-style:normal;border:1px solid #8a7a74;color:#cfc4bf;border-radius:4px;padding:0 4px;margin-left:4px;font-size:10px}
 .pvbk.nw{outline:2px solid #4ade80;outline-offset:-2px}
 .pvbk.hv{outline:2px solid var(--pr);outline-offset:-2px;background:rgba(74,125,232,.14)}
 .pvc.fx .pvbk{opacity:.35}
@@ -933,7 +941,7 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 </div></div>
 
 <div id="vnt" style="display:none"></div>
-<div id="vbw" style="display:none"></div>
+<div id="vbw" style="display:none"></div><div id="vpv" style="display:none"></div>
 <div id="vph" style="display:none"><div class="cn"><div class="card mut" id="phmsg"></div></div></div>
 
 </div>
@@ -986,9 +994,9 @@ document.addEventListener("mousedown",function(e){if(popEl&&!popEl.contains(e.ta
 /* ===== Shared website data + renderer ===== */
 var LANGS=[{c:"en",n:"English",main:1},{c:"es",n:"Spanish"},{c:"hi",n:"Hindi"},{c:"tr",n:"Turkish"}];
 var SITES=["tahminla.com","bahatispin.com","your-site-3.com","your-site-4.com"];
-var PG=["Home","Live Casino","Casino","Crash Games","Bonuses","Contact Us","Cookies Policy","Responsible Gaming","About Company"];
-var TL={header:"Header widget",sidebar:"Sidebar widget",footer:"Footer widget",mobile:"Mobile Bottom widget",banner:"Banner widget",bannerinfo:"Banner Info widget",product:"Product widget",game:"Game widget",search:"Search Filter widget",provider:"Game Provider widget",heading:"Heading widget",collection:"Collection widget",promotion:"Promotion widget",gamecat:"Game Category widget",payment:"Payment Provider widget",text:"Text widget",sport:"Sport iFrame widget",info:"Info widget",topbar:"Top Bar widget",bonus:"Bonus widget",bets:"Bets & Winners widget",intro:"Website Intro widget"};
-var LIB=[["Header Widget",[["Header Widget","header"]]],["Sidebar Widget",[["Sidebar Menu","sidebar"]]],["Footer Widget",[["Footer Widget","footer"]]],["Heading Widget",[["Heading Widget","heading"]]],["Banner Widget",[["Banner Widget","banner"],["Banner Info Widget","bannerinfo"]]],["Mobile Bottom Widget",[["Mobile Bottom Widget","mobile"]]],["Collection Widget",[["Collection Widget","collection"]]],["Product Widget",[["Product Widget","product"]]],["Promotion Widget",[["Promotion Widget","promotion"],["Promotion & Blog Categories","promotion"]]],["Game Category Widget",[["Game Category Widget","gamecat"]]],["Game Widget",[["Game Widget","game"]]],["Game Provider Widget",[["Game Provider Widget","provider"]]],["Payment Provider Widget",[["Payment Provider Widget","payment"]]],["Text Widget",[["Text Content Widget","text"]]],["Search & Filter Widget",[["Search & Filter Widget","search"]]],["Sport iFrame Widget",[["Sport iFrame Widget","sport"]]],["Info Widget",[["Info Widget","info"]]],["Top Bar Widget",[["Top Bar","topbar"]]],["Bonus Widget",[["Bonus Category Widget","bonus"]]],["Bets & Winners Widget",[["Bets & Winners Widget","bets"]]]];
+var PG=["Home","Live Casino","Casino","Crash Games","Providers","Bonuses","Contact Us","Cookies Policy","Responsible Gaming","About Company"];
+var TL={header:"Header widget",sidebar:"Sidebar widget",footer:"Footer widget",mobile:"Mobile Bottom widget",banner:"Banner widget",bannerinfo:"Banner Info widget",product:"Product widget",game:"Game widget",search:"Search Filter widget",provpage:"Provider Showing Page widget",provider:"Game Provider widget",heading:"Heading widget",collection:"Collection widget",promotion:"Promotion widget",gamecat:"Game Category widget",payment:"Payment Provider widget",text:"Text widget",sport:"Sport iFrame widget",info:"Info widget",topbar:"Top Bar widget",bonus:"Bonus widget",bets:"Bets & Winners widget",intro:"Website Intro widget"};
+var LIB=[["Provider Showing Page Widget",[["Provider Showing Page","provpage"]]],["Header Widget",[["Header Widget","header"]]],["Sidebar Widget",[["Sidebar Menu","sidebar"]]],["Footer Widget",[["Footer Widget","footer"]]],["Heading Widget",[["Heading Widget","heading"]]],["Banner Widget",[["Banner Widget","banner"],["Banner Info Widget","bannerinfo"]]],["Mobile Bottom Widget",[["Mobile Bottom Widget","mobile"]]],["Collection Widget",[["Collection Widget","collection"]]],["Product Widget",[["Product Widget","product"]]],["Promotion Widget",[["Promotion Widget","promotion"],["Promotion & Blog Categories","promotion"]]],["Game Category Widget",[["Game Category Widget","gamecat"]]],["Game Widget",[["Game Widget","game"]]],["Game Provider Widget",[["Game Provider Widget","provider"]]],["Payment Provider Widget",[["Payment Provider Widget","payment"]]],["Text Widget",[["Text Content Widget","text"]]],["Search & Filter Widget",[["Search & Filter Widget","search"]]],["Sport iFrame Widget",[["Sport iFrame Widget","sport"]]],["Info Widget",[["Info Widget","info"]]],["Top Bar Widget",[["Top Bar","topbar"]]],["Bonus Widget",[["Bonus Category Widget","bonus"]]],["Bets & Winners Widget",[["Bets & Winners Widget","bets"]]]];
 function I(p,n,t,on,fx){return {id:p+"."+n,n:n,t:t,on:on!==0,fx:!!fx}}
 function FX(p){return [I(p,"Header Panel","header",1,1),I(p,"Menu","sidebar",1,1),I(p,"Footer","footer",1,1),I(p,"Mobile bottom menu","mobile",1,1)]}
 function mkPages(){
@@ -997,6 +1005,7 @@ function mkPages(){
   o["Live Casino"]=FX("Live Casino").concat([I("Live Casino","Banners","banner"),I("Live Casino","Live Casino","game"),I("Live Casino","Providers","provider")]);
   o["Casino"]=FX("Casino").concat([I("Casino","Banners","banner"),I("Casino","Search","search"),I("Casino","Casino","game"),I("Casino","Bets & Winners","bets"),I("Casino","Providers","provider")]);
   o["Crash Games"]=FX("Crash Games").concat([I("Crash Games","Banners","banner"),I("Crash Games","Crash Games","game"),I("Crash Games","Providers","provider")]);
+  o["Providers"]=FX("Providers").concat([I("Providers","Search","search"),I("Providers","Providers Page","provpage")]);
   o["Bonuses"]=FX("Bonuses").concat([I("Bonuses","Welcome Banner","heading"),I("Bonuses","Bonus Categories","bonus"),I("Bonuses","Promotions","promotion")]);
   ["Contact Us","Cookies Policy","Responsible Gaming","About Company"].forEach(function(p){o[p]=FX(p).concat([I(p,"Heading","heading"),I(p,"Text Content","text")])});
   return o;
@@ -1315,7 +1324,7 @@ function drawTabsP(){
 }
 function row(x,fixed){
   var s=svItems().filter(function(y){return y.id===x.id})[0],ch=!s||s.on!==x.on;
-  return '<div class="wr'+(ch?" chg":"")+'" data-id="'+esc(x.id)+'"'+(fixed?"":' draggable="true"')+'>'+(fixed?"":'<span class="dg">'+ic("drag")+'</span>')+'<span class="ci">'+ic("cube")+'</span><span class="wn"><b>'+esc(x.n)+'</b><small>'+esc(TL[x.t]||x.t)+'</small></span>'+(ch?'<span class="pill w">'+(s?"changed":"new")+'</span>':'')+(x.t==="header"?'<button class="btn sm ed" data-ed="header" title="Edit header items, positions and the logged-in Search, Bonuses and Notifications dropdowns">'+ic("edit")+'Edit</button>':x.t==="intro"?'<button class="btn sm" data-rp="'+esc(x.id)+'" title="Play the intro on the page preview">'+ic("play")+'Replay</button><button class="btn sm ed" data-ed="intro" title="Edit the splash animation, logo and when it shows">'+ic("edit")+'Edit</button>':x.t==="sidebar"?'<button class="btn sm ed" data-ed="sidebar" title="Edit sidebar menus, icons and mobile behaviour">'+ic("edit")+'Edit</button>':x.t==="mobile"?'<button class="btn sm ed" data-ed="mobile" title="Edit the bottom menu items, the sidebar button and the direction the sidebar opens from">'+ic("edit")+'Edit</button>':x.t==="banner"?'<button class="btn sm ed" data-ed="banner" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" title="Edit slide settings and the optional Expanded banner view">'+ic("edit")+'Edit</button>':x.t==="bets"?'<button class="btn sm ed" data-ed="bets" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" title="Add items. Lists and fields are set in Partnership › Bets & Winners">'+ic("edit")+'Edit</button>':(x.t==="game"||x.t==="promotion"||x.t==="collection")?'<button class="btn sm ed" data-ed="cr" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" data-et="'+x.t+'" title="Edit the view, See All and slide buttons">'+ic("edit")+'Edit</button>':'')+'<button class="sw'+(x.on?" on":"")+'" role="switch" aria-checked="'+x.on+'" aria-label="'+esc(x.n)+'" data-sw="'+esc(x.id)+'"></button><button class="ib g sm" data-kb="'+esc(x.id)+'" aria-label="More">'+ic("dots")+'</button></div>';
+  return '<div class="wr'+(ch?" chg":"")+'" data-id="'+esc(x.id)+'"'+(fixed?"":' draggable="true"')+'>'+(fixed?"":'<span class="dg">'+ic("drag")+'</span>')+'<span class="ci">'+ic("cube")+'</span><span class="wn"><b>'+esc(x.n)+'</b><small>'+esc(TL[x.t]||x.t)+'</small></span>'+(ch?'<span class="pill w">'+(s?"changed":"new")+'</span>':'')+(x.t==="header"?'<button class="btn sm ed" data-ed="header" title="Edit header items, positions and the logged-in Search, Bonuses and Notifications dropdowns">'+ic("edit")+'Edit</button>':x.t==="intro"?'<button class="btn sm" data-rp="'+esc(x.id)+'" title="Play the intro on the page preview">'+ic("play")+'Replay</button><button class="btn sm ed" data-ed="intro" title="Edit the splash animation, logo and when it shows">'+ic("edit")+'Edit</button>':x.t==="sidebar"?'<button class="btn sm ed" data-ed="sidebar" title="Edit sidebar menus, icons and mobile behaviour">'+ic("edit")+'Edit</button>':x.t==="mobile"?'<button class="btn sm ed" data-ed="mobile" title="Edit the bottom menu items, the sidebar button and the direction the sidebar opens from">'+ic("edit")+'Edit</button>':x.t==="banner"?'<button class="btn sm ed" data-ed="banner" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" title="Edit slide settings and the optional Expanded banner view">'+ic("edit")+'Edit</button>':x.t==="search"?'<button class="btn sm ed" data-ed="search" title="Edit this widget">'+ic("edit")+'Edit</button>':x.t==="provpage"?'<button class="btn sm" data-ed="provpage" title="Edit how the provider cards look">'+ic("edit")+'Edit</button>':x.t==="bets"?'<button class="btn sm ed" data-ed="bets" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" title="Add items. Lists and fields are set in Partnership › Bets & Winners">'+ic("edit")+'Edit</button>':(x.t==="game"||x.t==="promotion"||x.t==="collection")?'<button class="btn sm ed" data-ed="cr" data-eid="'+esc(x.id)+'" data-en="'+esc(x.n)+'" data-et="'+x.t+'" title="Edit the view, See All and slide buttons">'+ic("edit")+'Edit</button>':'')+'<button class="sw'+(x.on?" on":"")+'" role="switch" aria-checked="'+x.on+'" aria-label="'+esc(x.n)+'" data-sw="'+esc(x.id)+'"></button><button class="ib g sm" data-kb="'+esc(x.id)+'" aria-label="More">'+ic("dots")+'</button></div>';
 }
 function drawList(){
   var a=items(),h='<div class="sl">'+ic("layout")+'FIXED SECTIONS</div>';
@@ -1338,13 +1347,13 @@ function drawPrev(key){
   if(wmode!=="d")frames.push(PVM($("wgMb"),"m",SITE(Object.assign({mob:true},o)),true));
   }finally{window.PV_LI=false}
   if(key)pvSel=key;
-  frames.forEach(function(fb){jumpTo(fb,key);fb.querySelectorAll(".pvbk[data-key]").forEach(function(b){var w=items().filter(function(x){return x.id===b.getAttribute("data-key")})[0];if(w)b.setAttribute("data-nm",w.n+(w.fx?" (fixed)":""))});pvMark();if(!cmp)fb.querySelectorAll(".pvbk[data-key]").forEach(function(b){
+  frames.forEach(function(fb){jumpTo(fb,key);fb.querySelectorAll(".pvbk[data-key]").forEach(function(b){var w=items().filter(function(x){return x.id===b.getAttribute("data-key")})[0];if(w){b.setAttribute("data-nm",w.n+(w.fx?" (fixed)":""));if(getComputedStyle(b).position==="static")b.style.position="relative"}});pvMark();if(!cmp)fb.querySelectorAll(".pvbk[data-key]").forEach(function(b){
     var it=items().filter(function(x){return x.id===b.getAttribute("data-key")})[0];
     if(it&&!it.fx){b.draggable=true;b.style.cursor="grab";b.title="Drag to move "+it.n}
   })});
 }
 var pvSel=null;
-function pvMark(){$("wgFr").querySelectorAll(".pvbk").forEach(function(b){b.classList.toggle("sel",b.getAttribute("data-key")===pvSel)})}
+function pvMark(){$("wgFr").querySelectorAll(".pvbk").forEach(function(b){b.classList.toggle("pvsel",b.getAttribute("data-key")===pvSel)})}
 $("wgFr").addEventListener("mousedown",function(e){var b=e.target.closest(".pvbk[data-key]");if(b){pvSel=b.getAttribute("data-key");pvMark()}});
 function pvTarget(e){var b=drag&&e.target.closest(".pvbk[draggable=true]");return b&&b.getAttribute("data-key")!==drag?b:null}
 function pvClear(){$("wgFr").querySelectorAll(".pvbk").forEach(function(b){b.classList.remove("dtop","dbot")})}
@@ -1377,7 +1386,7 @@ $("pts").addEventListener("click",function(e){var b=e.target.closest("[data-pg]"
 $("pl").onclick=function(){$("pts").scrollLeft-=200};$("pr2").onclick=function(){$("pts").scrollLeft+=200};
 $("wl").addEventListener("click",function(e){
   var rp=e.target.closest("[data-rp]");if(rp){replayIntro(rp.getAttribute("data-rp"));return}
-  var ed=e.target.closest("[data-ed]");if(ed){if(ed.getAttribute("data-ed")==="cr"){openCr(ed.getAttribute("data-eid"),ed.getAttribute("data-en"),ed.getAttribute("data-et"));return}if(ed.getAttribute("data-ed")==="header")openHd();else if(ed.getAttribute("data-ed")==="banner")openBn(ed.getAttribute("data-eid"),ed.getAttribute("data-en"));else if(ed.getAttribute("data-ed")==="bets")openBw(ed.getAttribute("data-eid"),ed.getAttribute("data-en"));else if(ed.getAttribute("data-ed")==="intro")openIn();else if(ed.getAttribute("data-ed")==="mobile")openMb();else openSb();return}
+  var ed=e.target.closest("[data-ed]");if(ed){if(ed.getAttribute("data-ed")==="cr"){openCr(ed.getAttribute("data-eid"),ed.getAttribute("data-en"),ed.getAttribute("data-et"));return}if(ed.getAttribute("data-ed")==="header")openHd();else if(ed.getAttribute("data-ed")==="banner")openBn(ed.getAttribute("data-eid"),ed.getAttribute("data-en"));else if(ed.getAttribute("data-ed")==="bets")openBw(ed.getAttribute("data-eid"),ed.getAttribute("data-en"));else if(ed.getAttribute("data-ed")==="intro")openIn();else if(ed.getAttribute("data-ed")==="mobile")openMb();else if(ed.getAttribute("data-ed")==="search"||ed.getAttribute("data-ed")==="provpage")openEd2(ed.getAttribute("data-ed"));else openSb();return}
   var sw=e.target.closest("[data-sw]");
   if(sw){var id=sw.getAttribute("data-sw"),x=items().filter(function(y){return y.id===id})[0];x.on=!x.on;drawList();drawPrev(id);return}
   var kb=e.target.closest("[data-kb]");
@@ -1386,7 +1395,7 @@ $("wl").addEventListener("click",function(e){
     el.onclick=function(ev){var a=ev.target.closest("[data-a]");if(!a)return;closePop();var k=a.getAttribute("data-a");
       if(k==="pv"){if(!pvOn)setPv(true);drawPrev(id2);setTimeout(function(){hv(id2)},0)}
       else if(k==="rp")replayIntro(id2);
-      else if(k==="ed"){if(x2.t==="header")openHd();else if(x2.t==="sidebar")openSb();else if(x2.t==="mobile")openMb();else if(x2.t==="bets")openBw(x2.id,x2.n);else if(x2.t==="banner")openBn(x2.id,x2.n);else if(x2.t==="intro")openIn();else if(x2.t==="game"||x2.t==="promotion"||x2.t==="collection")openCr(x2.id,x2.n,x2.t);else toast("Edit widget (prototype)")}
+      else if(k==="ed"){if(x2.t==="header")openHd();else if(x2.t==="sidebar")openSb();else if(x2.t==="mobile")openMb();else if(x2.t==="bets")openBw(x2.id,x2.n);else if(x2.t==="banner")openBn(x2.id,x2.n);else if(x2.t==="intro")openIn();else if(x2.t==="search"||x2.t==="provpage")openEd2(x2.t);else if(x2.t==="game"||x2.t==="promotion"||x2.t==="collection")openCr(x2.id,x2.n,x2.t);else toast("Edit widget (prototype)")}
       else{ST.pages[cur]=items().filter(function(y){return y.id!==id2});all();toast("Removed (not published yet)")}};
   }
 });
@@ -1590,8 +1599,8 @@ $("pvx").onclick=function(){$("pv").classList.remove("on")};
 /* ===== Sidebar widget: settings, editor and live preview ===== */
 (function(){
 var SBL={slots:"M4 4h16v16H4zM8 9v6M12 9v6M16 9v6","live-casino":"M3 7h13v10H3zM16 10l5-3v10l-5-3",crash:"M3 17l6-6 4 4 8-8M15 7h6v6",gift:ICONS.gift,star:ICONS.star,popular:"M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z",new:"M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z",jackpot:"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4",roulette:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8M12 2v6M12 16v6M2 12h6M16 12h6",cards:"M3 5h11v15H3zM14 7l6 1.5-3.5 13.5-2.5-.6",sports:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 7l4 3-1.5 5h-5L8 10z",vip:"M3 18h18M4 8l4 4 4-7 4 7 4-4-2 10H6z",support:ICONS.chat,home:"M3 11l9-8 9 8M5 9v12h14V9",folder:"M3 6h6l2 2h10v11H3z","folder-open":"M3 19V6h6l2 2h8v3M3 19l3-8h16l-3 8z",menu:"M4 6h16M4 12h16M4 18h16",close:ICONS.x,"arrow-left":"M15 6l-6 6 6 6","arrow-right":"M9 6l6 6-6 6","arrow-down":"M6 9l6 6 6-6","arrow-up":"M18 15l-6-6-6 6",plus:ICONS.plus,minus:"M5 12h14"};
-var LBL={sidebar_casino_title:"Casino",sidebar_live_casino_title:"Live Casino",sidebar_crash_games_title:"Crash Games",sidebar_promotions_title:"Promotions",sidebar_bonuses_title:"Bonuses",sidebar_sports_title:"Sports",sidebar_vip_title:"VIP Club",sidebar_support_title:"Live Support",sidebar_dropdown_popular_title:"Popular",sidebar_dropdown_new_title:"New Games",sidebar_dropdown_slots_title:"Slots",sidebar_dropdown_jackpots_title:"Jackpots",sidebar_dropdown_table_title:"Table Games",sidebar_dropdown_roulette_title:"Roulette",sidebar_dropdown_blackjack_title:"Blackjack",sidebar_dropdown_game_shows_title:"Game Shows"};
-var PAGES=["Home","Casino","Live Casino","Crash Games","Promotions","Bonuses","Sports","VIP Club","Contact Us"];
+var LBL={sidebar_providers_title:"Providers",sidebar_casino_title:"Casino",sidebar_live_casino_title:"Live Casino",sidebar_crash_games_title:"Crash Games",sidebar_promotions_title:"Promotions",sidebar_bonuses_title:"Bonuses",sidebar_sports_title:"Sports",sidebar_vip_title:"VIP Club",sidebar_support_title:"Live Support",sidebar_dropdown_popular_title:"Popular",sidebar_dropdown_new_title:"New Games",sidebar_dropdown_slots_title:"Slots",sidebar_dropdown_jackpots_title:"Jackpots",sidebar_dropdown_table_title:"Table Games",sidebar_dropdown_roulette_title:"Roulette",sidebar_dropdown_blackjack_title:"Blackjack",sidebar_dropdown_game_shows_title:"Game Shows"};
+var PAGES=["Home","Casino","Live Casino","Crash Games","Providers","Promotions","Bonuses","Sports","VIP Club","Contact Us"];
 var VIS=[["always","Always"],["in","Logged-in players"],["out","Logged-out visitors"]];
 var ROUTE=[["same","Same Tab"],["new","New Tab"]];
 var TN={menu:"Menu",icon:"Icon",sep:"Separator",lang:"Language Selector",btn:"Custom Button"};
@@ -1607,6 +1616,7 @@ window.SB={device:"all",position:"top",tog:{o:null,c:null},mob:{btn:"left",from:
  menu("sidebar_casino_title","Casino",L("slots"),DEMO,true,[sub("sidebar_dropdown_popular_title",U+"/casino/popular",L("popular")),sub("sidebar_dropdown_new_title",U+"/casino/new",L("new"),L("star")),sub("sidebar_dropdown_slots_title",U+"/casino/slots"),sub("sidebar_dropdown_jackpots_title",U+"/casino/jackpots",L("jackpot")),sub("sidebar_dropdown_table_title",U+"/casino/table")]),
  menu("sidebar_live_casino_title","Live Casino",L("live-casino"),null,false,[sub("sidebar_dropdown_roulette_title",U+"/live-casino/roulette",L("roulette")),sub("sidebar_dropdown_blackjack_title",U+"/live-casino/blackjack",L("cards")),sub("sidebar_dropdown_game_shows_title",U+"/live-casino/game-shows")]),
  menu("sidebar_crash_games_title","Crash Games",L("crash")),
+ menu("sidebar_providers_title","Providers",L("slots")),
  menu("sidebar_promotions_title","Promotions"),
  menu("sidebar_bonuses_title","Bonuses",L("gift"),null,false,[],false),
  {id:nid("x"),k:"sep",on:true},
@@ -2102,8 +2112,8 @@ function fieldsB(){
   var W=WCFG["tahminla.com"],v=D.show,u=W.cols.user;
   function input(k,label,cls,def){var on=v[k]!==undefined?v[k]:def!==false;return '<input type="checkbox" class="'+cls+'" data-p="show.'+k+'" aria-label="'+label+'"'+(on?" checked":"")+'>'}
   var h='<div class="fdh"><b>Table columns</b><span>Desktop</span><span>Mobile</span></div>';
-  COLS.forEach(function(k){var o=W.cols[k];if(!o.on)return;var lock=k==="game"||k==="pay";
-    h+='<div class="fdr"><b>'+COLN[k]+'</b><span>'+(lock?'<small>Always</small>':input("c_"+k,COLN[k]+" on desktop","fsw"))+'</span><span>'+input("m_"+k,COLN[k]+" on mobile","fsw",o.mob)+'</span></div>'});
+  COLS.forEach(function(k){var o=W.cols[k];if(!o.on)return;
+    h+='<div class="fdr"><b>'+COLN[k]+'</b><span>'+input("c_"+k,COLN[k]+" on desktop","fsw")+'</span><span>'+input("m_"+k,COLN[k]+" on mobile","fsw",o.mob)+'</span></div>'});
   if(u.profile===false)return h+'<p class="bwsec">The profile popup is turned off in Partnership.</p>';
   var open=v.profile!==false;
   h+='<div class="fdh" style="margin-top:18px"><b>Profile popup</b>'+input("profile","Profile popup","fsw")+'</div>';
@@ -3093,7 +3103,7 @@ window.M_in=draw;
 (function(){
 window.NS={cats:[{k:"promo",n:"Promotions",on:true},{k:"acct",n:"Account",on:true},{k:"sys",n:"System",on:false}],keep:"30",max:"50",exp:"7",del:true};
 var NSd=JSON.parse(JSON.stringify(NS)),tab="send",err={},F,
-GRP=[["vip","VIP Silver and above",1240],["bal","Players with a balance",5310],["idle","Inactive for 30 days",2870],["new","New players (last 7 days)",416]],
+GRP=[["casino","Player category: Casino",7360],["sport","Player category: Sport",3920],["payment","Player category: Payment",1180],["vip","VIP Silver and above",1240],["bal","Players with a balance",5310],["idle","Inactive for 30 days",2870],["new","New players (last 7 days)",416]],
 SITES=["tahminla.com","bahatispin.com","All websites"],
 H=[{d:"20.12.2026 18:00",t:"Weekend Reload is live",c:"promo",a:"All players",s:"tahminla.com",st:"Sent",n:12480,r:41},
 {d:"19.12.2026 12:30",t:"Withdrawal approved",c:"acct",a:"rajesh_08",s:"tahminla.com",st:"Sent",n:1,r:100},
@@ -3109,7 +3119,7 @@ function op(a,v){return a.map(function(o){return '<option value="'+o[0]+'"'+(o[0
 function fl(l,h,e){return '<div class="fld"><label class="l">'+l+'</label>'+h+(err[e]?'<div class="er on">'+err[e]+'</div>':'')+'</div>'}
 function send(){
  var ac=NS.cats.filter(function(c){return c.on}).map(function(c){return [c.k,c.n]});if(!ac.some(function(c){return c[0]===F.cat}))F.cat=ac.length?ac[0][0]:"";
- var h='<div class="lay"><div class="stack"><div class="card"><b style="font-size:14px">1. Audience</b><div class="md" style="margin-top:12px;grid-template-columns:repeat(3,1fr)">'+[["all","All players","Everyone on the website"],["group","Player group","VIP level, activity or balance"],["player","Single player","One player by username or ID"]].map(function(o){return '<label class="mc'+(F.aud===o[0]?" on":"")+'"><input type="radio" name="nta" value="'+o[0]+'"'+(F.aud===o[0]?" checked":"")+'><div><b>'+o[1]+'</b><span>'+o[2]+'</span></div></label>'}).join("")+'</div><div class="g2">'+fl("Website",'<select class="f" data-f="site">'+op(SITES.map(function(x){return [x,x]}),F.site)+'</select>')+(F.aud==="group"?fl("Group",'<select class="f" data-f="grp">'+op(GRP.map(function(g){return [g[0],g[1]]}),F.grp)+'</select>'):F.aud==="player"?fl("Player",'<input class="f" data-f="pl" value="'+esc(F.pl)+'" placeholder="Username or player ID">',"pl"):"")+'</div></div>';
+ var h='<div class="lay"><div class="stack"><div class="card"><b style="font-size:14px">1. Audience</b><div class="md" style="margin-top:12px;grid-template-columns:repeat(3,1fr)">'+[["all","All players","Everyone on the website"],["group","Player group","Category, VIP level, activity or balance"],["player","Single player","One player by username or ID"]].map(function(o){return '<label class="mc'+(F.aud===o[0]?" on":"")+'"><input type="radio" name="nta" value="'+o[0]+'"'+(F.aud===o[0]?" checked":"")+'><div><b>'+o[1]+'</b><span>'+o[2]+'</span></div></label>'}).join("")+'</div><div class="g2">'+fl("Website",'<select class="f" data-f="site">'+op(SITES.map(function(x){return [x,x]}),F.site)+'</select>')+(F.aud==="group"?fl("Group",'<select class="f" data-f="grp">'+op(GRP.map(function(g){return [g[0],g[1]]}),F.grp)+'</select>'):F.aud==="player"?fl("Player",'<input class="f" data-f="pl" value="'+esc(F.pl)+'" placeholder="Username or player ID">',"pl"):"")+'</div></div>';
  h+='<div class="card"><b style="font-size:14px">2. Message</b><div class="g2">'+fl("Category",'<select class="f" data-f="cat">'+op(ac,F.cat)+'</select>',"cat")+fl("Link <span class=\"mut\">Optional</span>",'<input class="f" data-f="u" value="'+esc(F.u)+'" placeholder="/promotions">',"u")+'</div>'+fl("Title <span class=\"mut\">"+F.t.length+"/60</span>",'<input class="f" data-f="t" maxlength="60" value="'+esc(F.t)+'" placeholder="Weekend Reload is live">',"t")+fl("Message <span class=\"mut\">"+F.m.length+"/160</span>",'<textarea class="ta" data-f="m" maxlength="160" rows="3" style="height:84px;min-height:84px;font:inherit" placeholder="Get 50% up to $300 on your next deposit.">'+esc(F.m)+'</textarea>',"m")+'<p class="mut" style="margin:10px 0 0">Written in the main language (English). Players on other languages receive this text until it is translated.</p></div>';
  h+='<div class="card"><b style="font-size:14px">3. Delivery</b><div class="g2">'+fl("When",'<select class="f" data-f="when">'+op([["now","Send now"],["later","Schedule"]],F.when)+'</select>')+(F.when==="later"?fl("Date and time",'<input class="f" type="datetime-local" data-f="at" value="'+esc(F.at)+'">',"at"):fl("Expires",'<select class="f" data-f="exp">'+op([["0","Never"],["1","After 1 day"],["7","After 7 days"],["30","After 30 days"]],F.exp)+'</select>'))+'</div>'+(F.when==="later"?fl("Expires",'<select class="f" data-f="exp">'+op([["0","Never"],["1","After 1 day"],["7","After 7 days"],["30","After 30 days"]],F.exp)+'</select>'):'')+'</div></div>';
  h+='<div class="card sum"><h4>Preview</h4><div style="display:flex;gap:10px;padding:11px;border:1px solid var(--ln2);border-radius:10px;background:var(--fl)"><span style="width:30px;height:30px;border-radius:50%;background:#222c4a;display:flex;align-items:center;justify-content:center;flex:none">'+ic("chat")+'</span><div style="min-width:0"><b style="font-size:13px">'+esc(F.t||"Notification title")+'</b><div class="mut" style="font-size:12px;margin-top:2px">'+esc(F.m||"Your message shows here, under the bell in the header.")+'</div><div class="mut" style="font-size:11px;margin-top:4px">Just now · '+esc(cn(F.cat))+'</div></div></div>';
@@ -3433,12 +3443,12 @@ var CT=[["bn","Banners"],["pr","Promotions"],["pu","Pop-Ups"],["gc","Game Catego
 var GT=[["widgets","Widgets"],["assets","Assets"],["pages","Pages"],["cat","Categories"],["br","Brand & Skinning"]];
 function nv(i,t,chev,on){return '<div class="nv'+(on?" on":"")+'">'+ic(i)+'<span class="tx">'+t+'</span>'+(chev?'<em>'+ic("chevr")+'</em>':'')+'</div>'}
 function side(){
-  var cms=view==="cont"||view==="cfg"||view==="ph",cw=view==="cw"||view==="bw",nt=view==="nt";
+  var cms=view==="cont"||view==="cfg"||view==="ph",cw=view==="cw"||view==="bw"||view==="pv",nt=view==="nt";
   function n(i,t,ch,go,on,op){return '<div class="nv'+(on?" on":"")+'"'+(go?' data-go="'+go+'"':'')+'>'+ic(i)+'<span class="tx">'+t+'</span>'+(ch?'<em>'+ic(op?"chev":"chevr")+'</em>':'')+'</div>'}
   function sb(a){return '<div class="sbs">'+a.map(function(x){return '<div class="sb'+(x[2]?" on":"")+'"'+(x[1]?' data-go="'+x[1]+'"':'')+'>'+x[0]+'</div>'}).join("")+'</div>'}
   var h='<div class="logo"><b>'+ic("logo")+'</b><span class="tx">RIVONYX</span><button class="cb" id="colB" aria-label="Collapse menu">'+ic("chevl")+'</button></div>';
   h+=n("dash","Dashboard")+n("users","Users")+n("user","Players",1,"nt",nt,nt)+(nt?sb([["Player List"],["Custom Notifications","nt",1]]):"")+n("card","Payment Gateway",1)+n("wallet","Financial",1)+n("chart","B2C Reports",1);
-  h+=n("case","Partnership",1,"cw",cw,cw)+(cw?sb([["Partner Groups"],["Partners"],["Websites","cw",view==="cw"],["Bets & Winners","bw",view==="bw"],["Restriction Reasons"]]):"");
+  h+=n("case","Partnership",1,"cw",cw,cw)+(cw?sb([["Partner Groups"],["Partners"],["Websites","cw",view==="cw"],["Bets & Winners","bw",view==="bw"],["Providers page","pv",view==="pv"],["Restriction Reasons"]]):"");
   h+=n("box","Products",1)+n("act","Activity",1)+n("gift","Bonuses",1);
   h+=n("layout","CMS",1,"cont",cms,cms)+(cms?sb([["Website Content","cont",view==="cont"],["Website Configuration","cfg",view==="cfg"],["Website SEO","ph1",view==="ph"],["User Account","ph2"]]):"");
   h+=n("globe","Global",1)+n("exch","Exchanger",1)+n("chat","Transactional Notifications",1)+n("crm","CRM",1)+n("link","Affiliate",1);
@@ -3452,9 +3462,11 @@ function bc(){
   else if(view==="cfg"&&gsub==="widgets"&&bwEdit)h="Cms / Configuration / tahminla.com / Widgets / Edit / <b>"+esc(BWname())+"</b>";
   else if(view==="cfg"&&gsub==="widgets"&&sbEdit)h="Cms / Configuration / tahminla.com / Widgets / Edit / <b>Sidebar</b>";
   else if(view==="cfg"&&gsub==="widgets"&&mbEdit)h="Cms / Configuration / tahminla.com / Widgets / Edit / <b>Mobile bottom menu</b>";
+  else if(view==="cfg"&&gsub==="widgets"&&window.ED2)h="Cms / Configuration / tahminla.com / Widgets / Edit / <b>"+(window.ED2==="search"?"Search Filter Widget":"Provider Showing Page Widget")+"</b>";
   else if(view==="cfg"&&gsub==="widgets"&&inEdit)h="Cms / Configuration / tahminla.com / Widgets / Edit / <b>Website Intro Widget</b>";
   else if(view==="cfg")h="Cms / Configuration / tahminla.com / <b>"+GT.filter(function(c){return c[0]===gsub})[0][1]+"</b>";
   else if(view==="nt")h="Players / <b>Custom Notifications</b>";
+  else if(view==="pv")h="Partnership / <b>Providers page</b>";
   else if(view==="bw")h="Partnership / <b>Bets & Winners</b>";
   else if(view==="cw")h="Websites / Create / <b>"+getCwTab()+"</b>";
   else h="Cms / <b>Website SEO</b>";
@@ -3463,6 +3475,7 @@ function bc(){
 window.setBc=bc;
 function hdr(){
   var h=view==="cw"||view==="nt"||view==="bw"?"":'<span>tahminla.com</span><span class="mut">'+ic("globe")+'</span><button class="btn sm" id="cpB" title="Copy widgets and settings from another website">'+ic("copy")+'Copy from website</button><button class="pub" id="pubB">Publish</button>';
+  if(view==="pv")h=h.replace(/<button class="btn sm" id="cpB".*?<\/button>/,"");
   $("hdr").innerHTML=h+'<button class="ib g" aria-label="Theme">'+ic("moon")+'</button><button class="ib g" aria-label="Profile">'+ic("userc")+'</button>';
 }
 function tabs(){
@@ -3497,29 +3510,31 @@ function cpChange(e){var t=e.target;
 function go(v,s){
   if(v==="ph1"||v==="ph2"){$("phmsg").textContent=(v==="ph1"?"Website SEO":"User Account")+" is not part of this prototype.";v="ph"}
   view=v;if(s)sub=s;
-  ["vcont","vcfg","vcw","vph","vnt","vbw"].forEach(function(i){$(i).style.display="none"});
-  $({cont:"vcont",cfg:"vcfg",cw:"vcw",ph:"vph",nt:"vnt",bw:"vbw"}[view]).style.display="";
+  ["vcont","vcfg","vcw","vph","vnt","vbw","vpv"].forEach(function(i){$(i).style.display="none"});
+  $({cont:"vcont",cfg:"vcfg",cw:"vcw",ph:"vph",nt:"vnt",bw:"vbw",pv:"vpv"}[view]).style.display="";
   side();hdr();tabs();bc();
+  if(view==="pv"){$("vpv").innerHTML=PVui();return}
   if(view==="cont"){
     $("sbn").style.display=sub==="bn"?"":"none";$("str").style.display=sub==="tr"?"":"none";$("scp").style.display=(sub==="bn"||sub==="tr")?"none":"";
     if(sub==="bn")M_bn();else if(sub==="tr")M_tr();else $("scp").innerHTML='<div class="card mut">'+CT.filter(function(c){return c[0]===sub})[0][1]+' uses the same list pattern as Banners and is not part of this prototype.</div>';
   }else if(view==="cfg"){
-    var he=gsub==="widgets"&&hdEdit,ne=gsub==="widgets"&&bnEdit&&!he,be=gsub==="widgets"&&bwEdit&&!he&&!ne,se=gsub==="widgets"&&sbEdit&&!be&&!he&&!ne,me=gsub==="widgets"&&mbEdit&&!se&&!be&&!he&&!ne,ie=gsub==="br";
-    $("swg").style.display=gsub==="widgets"&&!se&&!me&&!be&&!he&&!ne?"":"none";$("smb").style.display=me?"":"none";$("sin").style.display=ie?"":"none";$("shd").style.display=he?"":"none";$("ssb").style.display=se?"":"none";$("sbw").style.display=be?"":"none";$("sbnw").style.display=ne?"":"none";$("wgw").classList.toggle("se",se||me||be||he||ne||ie);$("sbr").style.display=gsub==="br"?"":"none";$("sgp").style.display=(gsub==="widgets"||gsub==="br")?"none":"";
-    if(he)M_hd();else if(ne)M_bnw();else if(be)M_bw();else if(se)M_sb();else if(me)M_mb();else if(gsub==="widgets")wgDraw();else if(gsub==="br"){M_br();M_in()}else $("sgp").innerHTML='<div class="card mut">'+GT.filter(function(c){return c[0]===gsub})[0][1]+' is not part of this prototype.</div>';
+    var he=gsub==="widgets"&&hdEdit,ne=gsub==="widgets"&&bnEdit&&!he,be=gsub==="widgets"&&bwEdit&&!he&&!ne,se=gsub==="widgets"&&sbEdit&&!be&&!he&&!ne,me=gsub==="widgets"&&mbEdit&&!se&&!be&&!he&&!ne,ie=gsub==="br";if(gsub!=="widgets")window.ED2=null;var ee=!!window.ED2&&!he&&!ne&&!be&&!se&&!me;
+    $("swg").style.display=gsub==="widgets"&&!se&&!me&&!be&&!he&&!ne&&!ee?"":"none";$("smb").style.display=me?"":"none";$("sin").style.display=ie?"":"none";$("shd").style.display=he?"":"none";$("ssb").style.display=se?"":"none";$("sbw").style.display=be?"":"none";$("sbnw").style.display=ne?"":"none";$("wgw").classList.toggle("se",se||me||be||he||ne||ie||ee);$("sbr").style.display=gsub==="br"?"":"none";$("sgp").style.display=((gsub==="widgets"&&!ee)||gsub==="br")?"none":"";
+    if(he)M_hd();else if(ne)M_bnw();else if(be)M_bw();else if(se)M_sb();else if(me)M_mb();else if(ee)$("sgp").innerHTML=window.ED2==="search"?SFui():PPui();else if(gsub==="widgets")wgDraw();else if(gsub==="pages")$("sgp").innerHTML=PAGESui();else if(gsub==="br"){M_br();M_in()}else $("sgp").innerHTML='<div class="card mut">'+GT.filter(function(c){return c[0]===gsub})[0][1]+' is not part of this prototype.</div>';
   }else if(view==="cw")M_cw();else if(view==="nt")M_nt();else if(view==="bw")M_bwp();
 }
 $("ctabs").onclick=function(e){var b=e.target.closest("[data-c]");if(b)go("cont",b.getAttribute("data-c"))};
 $("gtabs").onclick=function(e){var b=e.target.closest("[data-g]");if(b){gsub=b.getAttribute("data-g");inEdit=false;sbEdit=false;mbEdit=false;bwEdit=false;bnEdit=false;hdEdit=false;go("cfg")}};
-window.openHd=function(){inEdit=false;hdEdit=true;sbEdit=false;mbEdit=false;bwEdit=false;bnEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
+window.openHd=function(){window.ED2=null;inEdit=false;hdEdit=true;sbEdit=false;mbEdit=false;bwEdit=false;bnEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
 window.closeHd=function(){inEdit=false;hdEdit=false;go("cfg");scrollTo(0,0)};
-window.openSb=function(){inEdit=false;mbEdit=false;sbEdit=true;bwEdit=false;bnEdit=false;hdEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
-window.openBw=function(id,n){inEdit=false;BWopen(id,n);bwEdit=true;sbEdit=false;mbEdit=false;bnEdit=false;hdEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
+window.openEd2=function(k){inEdit=false;mbEdit=false;sbEdit=false;bwEdit=false;bnEdit=false;hdEdit=false;window.ED2=k;gsub="widgets";go("cfg");scrollTo(0,0)};window.closeEd=function(){window.ED2=null;go("cfg")};
+window.openSb=function(){window.ED2=null;inEdit=false;mbEdit=false;sbEdit=true;bwEdit=false;bnEdit=false;hdEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
+window.openBw=function(id,n){window.ED2=null;inEdit=false;BWopen(id,n);bwEdit=true;sbEdit=false;mbEdit=false;bnEdit=false;hdEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
 window.closeBw=function(){inEdit=false;bwEdit=false;go("cfg");scrollTo(0,0)};
-window.openBn=function(id,n){inEdit=false;BNopen(id,n);bnEdit=true;bwEdit=false;sbEdit=false;mbEdit=false;hdEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
+window.openBn=function(id,n){window.ED2=null;inEdit=false;BNopen(id,n);bnEdit=true;bwEdit=false;sbEdit=false;mbEdit=false;hdEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
 window.closeBn=function(){inEdit=false;bnEdit=false;go("cfg");scrollTo(0,0)};
-window.openIn=function(){gsub="br";go("cfg");scrollTo(0,0)};window.closeIn=function(){go("cfg")};
-window.openMb=function(){inEdit=false;mbEdit=true;sbEdit=false;bwEdit=false;bnEdit=false;hdEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
+window.openIn=function(){window.ED2=null;gsub="br";go("cfg");scrollTo(0,0)};window.closeIn=function(){go("cfg")};
+window.openMb=function(){window.ED2=null;inEdit=false;mbEdit=true;sbEdit=false;bwEdit=false;bnEdit=false;hdEdit=false;gsub="widgets";go("cfg");scrollTo(0,0)};
 window.closeMb=function(){inEdit=false;mbEdit=false;go("cfg");scrollTo(0,0)};
 window.closeSb=function(){inEdit=false;sbEdit=false;mbEdit=false;bwEdit=false;bnEdit=false;hdEdit=false;go("cfg");scrollTo(0,0)};
 $("side").onclick=function(e){
@@ -3530,6 +3545,156 @@ $("hdr").onclick=function(e){if(e.target.closest("#cpB")){cpOpen();return}if(e.t
 if(bwEdit)BWopen("Home.Bets & Winners","Bets & Winners");
 if(bnEdit)BNopen("Home.Banners","Banners");
 window.GO=go;go("cfg");
+})();
+</script>
+<script>
+/* ===== Providers page, Search Filter widget, Provider Showing Page widget, Pages tab ===== */
+(function(){
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var PROV=[["Amusnet","Timeless Tech",312,1840,"#8fd14f"],["Pragmatic Play","Timeless Tech",1240,6215,"#e8452c"],["Pragmatic Live","Timeless Tech",96,2480,"#e8452c"],["Hacksaw Gaming","Direct",148,1320,"#f6c244"],["BGaming","Timeless Tech",126,905,"#7a4fd6"],["PG Soft","Direct",118,1760,"#1f9aa8"],["Spinomenal","Timeless Tech",356,640,"#d9822b"],["Betsoft","Direct",224,415,"#2e8b57"],["Evolution","Direct",132,5130,"#3b7bd0"],["Playtech","Direct",410,980,"#b5267a"]];
+var PK=function(n){return PROV.filter(function(p){return p[0]===n})[0]};
+var TK=[["all_providers","All providers"],["select_provider","Select provider"],["search_providers","Search providers"],["search","search"]],ICONS=[["search_icon","Search icon"],["filter_icon","Filter icon"],["provider_icon","Provider icon"]],SIZES=["100%","75%","50%","33%","25%"];
+var uid=0,nid=function(){return "i"+(++uid)};
+window.SFD={items:[
+ {id:nid(),k:"filter",ph:"all_providers",size:"100%",disp:"logo",search:true,provs:["Amusnet","Pragmatic Play","Pragmatic Live"]},
+ {id:nid(),k:"search",pt:"both",size:"100%",txt:"search_providers",icon:"search_icon"}]};
+window.PPD={bots:{on:false,sel:{}},title:"Providers",disp:"logo",games:true,players:true,live:true,sort:"name",dc:"4",mc:"2",click:"games"};
+function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2).toUpperCase()}
+function mark(p,mode,z){z=z||34;var c=p[4];return mode==="icon"?'<i class="spi" style="--c:'+c+';width:'+z+'px;height:'+z+'px">'+ini(p[0])+'</i>':'<i class="spl" style="--c:'+c+';height:'+z+'px">'+esc(p[0].split(" ")[0])+'</i>'}
+/* site preview */
+function sfRow(){
+  var d=window.SFD,h="";
+  d.items.forEach(function(it){var w=it.size||"100%";
+    if(it.k==="filter")h+='<div class="spx" style="width:calc('+w+' - 8px)"><span>'+esc((TK.filter(function(t){return t[0]===it.ph})[0]||["","Select"])[1])+'</span><em>⌄</em></div>';
+    else h+='<div class="spx" style="width:calc('+w+' - 8px)"><span style="opacity:.6">'+(it.pt!=="label"?'⌕ ':'')+(it.pt!=="icon"?esc((TK.filter(function(t){return t[0]===it.txt})[0]||["","Search"])[1]):'')+'</span></div>'});
+  return '<div class="sprow">'+h+'</div>';
+}
+function botN(n){var b=window.PPD.bots,c=b.on&&b.sel[n];if(!c)return"";var lo=Math.max(0,+c.min||0),hi=Math.max(lo,+c.max||0),h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;var v=lo+h%(hi-lo+1);return v?' <em class="ppb">+'+v+' bots</em>':""}
+RT.search=function(){return sfRow()};
+RT.provpage=function(){
+  var p=window.PPD,a=PROV.slice();
+  if(p.sort==="games")a.sort(function(x,y){return y[2]-x[2]});if(p.sort==="players")a.sort(function(x,y){return y[3]-x[3]});if(p.sort==="name")a.sort(function(x,y){return x[0]<y[0]?-1:1});
+  return tt(p.title||"Providers")+'<div class="ppg" style="--dc:'+p.dc+';--mc:'+p.mc+'">'+a.map(function(x){
+    return '<div class="ppc">'+mark(x,p.disp,p.disp==="icon"?40:30)+'<b>'+esc(x[0])+'</b>'+(p.games?'<span>'+x[2].toLocaleString("en-US")+' games</span>':'')+(p.players?'<span class="ppl"><u></u>'+x[3].toLocaleString("en-US")+' playing'+botN(x[0])+'</span>':'')+'</div>'}).join("")+'</div>';
+};
+/* shared editor helpers */
+function sel(path,label,opts,v,req,hint){return '<div class="sfg"><label>'+label+(req?'<i class="rq">*</i>':'')+'</label><select class="f'+(req&&!v?" er":"")+'" data-sp="'+path+'"><option value="">Select</option>'+opts.map(function(o){o=[].concat(o);return '<option value="'+esc(o[0])+'"'+(o[0]===v?" selected":"")+'>'+esc(o[1]||o[0])+'</option>'}).join("")+'</select>'+(req&&!v?'<small class="er">Required</small>':'')+'</div>'}
+function cb(path,label,hint,on){return '<label class="sck"><input type="checkbox" data-sp="'+path+'"'+(on?" checked":"")+'><span><b>'+label+'</b>'+(hint?'<small>'+hint+'</small>':'')+'</span></label>'}
+function head(t,right){return '<div class="sfh"><button class="ib g" data-sb aria-label="Back">←</button><b>'+t+'</b><span style="flex:1"></span>'+right+'</div>'}
+var sfPick=false,sfSel={},sfAdd=false,sfErr=false;
+window.SFui=function(){
+  var d=window.SFD,h='<div data-v="sf">'+head("Setup Search Filter Widget",'<button class="btn sm" data-sa>＋ Add Item</button><button class="btn sm p" data-ss>Save</button>');
+  if(sfAdd)h+='<div class="card sfadd">Add an item: <button class="btn sm" data-sn="filter">Filter</button><button class="btn sm" data-sn="search">Search</button><button class="btn sm" data-sx>Cancel</button></div>';
+  d.items.forEach(function(it,i){
+    h+='<div class="sfcard"><div class="sfn">'+(i+1)+'</div><div class="sfth"><span class="dg2"><button class="ib g" data-sm="'+i+':-1" aria-label="Move up">▲</button><button class="ib g" data-sm="'+i+':1" aria-label="Move down">▼</button></span><b>'+(it.k==="filter"?"Filter":"Search")+'</b><span style="flex:1"></span><button class="ib g" data-sd="'+i+'" aria-label="Delete item">🗑</button></div><div class="sfb">';
+    var P="items."+i+".";
+    if(it.k==="filter"){
+      h+='<div class="g3">'+sel(P+"ph","Placeholder",TK,it.ph,1)+sel(P+"size","Item Size",SIZES,it.size,1)+sel(P+"disp","Provider Display",[["name","Provider Name"],["logo","Provider Logo"],["icon","Provider Icon"]],it.disp,1)+'</div>'
+        +cb(P+"search","Search","Allow search in dropdown",it.search)
+        +'<button class="btn p" data-pa="'+i+'" style="margin:10px 0">＋ Add</button>';
+      if(sfPick===i){var rest=PROV.filter(function(p){return it.provs.indexOf(p[0])<0});h+='<div class="sfpick">'+(rest.length?rest.map(function(p){return '<button class="btn sm" data-pp="'+i+':'+esc(p[0])+'">'+esc(p[0])+'</button>'}).join(""):'<span class="mut">All providers are added.</span>')+'<button class="btn sm" data-sx>Close</button></div>'}
+      var ck=sfSel[i]||[];
+      h+='<table class="tb sft"><thead><tr><th style="width:60px"><input type="checkbox" data-sall="'+i+'" aria-label="Select all"'+(it.provs.length&&ck.length===it.provs.length?" checked":"")+'></th><th>Logo</th><th>Integration Name</th><th>Provider Name</th><th style="text-align:right">'+(ck.length?'<button class="btn sm" data-sbd="'+i+'">Delete '+ck.length+'</button>':'')+'</th></tr></thead><tbody>'
+        +(it.provs.length?it.provs.map(function(n,j){var p=PK(n);return '<tr draggable="true" data-row="'+i+':'+j+'"><td><span class="dgh">≡</span> <input type="checkbox" data-srow="'+i+':'+j+'"'+(ck.indexOf(j)>-1?" checked":"")+' aria-label="Select '+esc(n)+'"></td><td>'+mark(p,"logo",20)+'</td><td>'+esc(p[1])+'</td><td>'+esc(n)+'</td><td style="text-align:right"><button class="ib g" data-sr="'+i+':'+j+'" aria-label="Remove '+esc(n)+'">🗑</button></td></tr>'}).join(""):'<tr><td colspan="5" class="mut" style="padding:18px">No providers yet. Press Add.</td></tr>')+'</tbody></table>';
+    }else{
+      h+='<div class="g3">'+sel(P+"pt","Placeholder Type",[["both","Label & Icon"],["label","Label"],["icon","Icon"]],it.pt,1)+sel(P+"size","Item Size",SIZES,it.size,1)+(it.pt!=="icon"?sel(P+"txt","Placeholder Text",TK,it.txt,1):'<div></div>')+'</div>'
+        +(it.pt!=="label"?'<div class="g3" style="margin-top:12px">'+sel(P+"icon","Icon",ICONS,it.icon,1)+'</div>':'');
+    }
+    h+='</div></div>';
+  });
+  return h+'</div>';
+};
+window.PPui=function(){
+  var p=window.PPD,e=function(k){return p[k]};
+  return '<div data-v="pp">'+head("Setup Provider Showing Page Widget",'<button class="btn sm p" data-ps>Save</button>')
+   +'<div class="card sfcard" style="padding:18px"><p class="mut" style="margin:0 0 14px">Shows every provider as a card on the Providers page. Put a Search Filter widget above it for search and filtering.</p><div class="g3">'
+   +sel("title","Page heading",[["Providers","Providers"],["All providers","All providers"]],e("title"),1)+sel("disp","Provider Display",[["logo","Provider Logo"],["icon","Provider Icon"]],e("disp"),1)+sel("sort","Sort providers by",[["name","Name"],["games","Most games"],["players","Most players now"]],e("sort"),1)
+   +sel("dc","Cards per row on desktop",["3","4","5","6"],e("dc"),1)+sel("mc","Cards per row on mobile",["1","2","3"],e("mc"),1)+sel("click","When a card is clicked",[["games","Show that provider's games"],["none","Do nothing"]],e("click"),1)+'</div>'
+   +'<div class="sgl" style="margin-top:18px">On each card</div>'+cb("games","Games count","How many games the provider has",p.games)+cb("players","Players now","How many players are playing that provider right now",p.players)+(p.players?cb("live","Live updates","The players number refreshes on its own",p.live):'')+'</div><div class="sinfo" style="margin:0 18px"><span>Bot live players are set in Partnership › Providers page. <a data-pvgo style="cursor:pointer;color:var(--ac2,#6c9cff)">Open setup</a></span></div></div>';
+};
+/* ===== Partnership > Providers page ===== */
+var pvq="";
+window.PVui=function(){
+  var p=window.PPD,b=p.bots,names=PROV.map(function(x){return x[0]}),vis=names.filter(function(n){return !pvq||n.toLowerCase().indexOf(pvq.toLowerCase())>-1}),sl=Object.keys(b.sel),
+  h='<div data-v="pv"><div class="cn"><div class="h1"><b>Partnership <span style="color:var(--mu)">/</span> Providers page</b></div><p class="mut" style="margin:6px 0 16px">Bot players apply to every website. How the provider cards look is set on the widget in CMS › Website Configuration › Widgets.</p>'
+   +'<div class="card sfcard" style="margin-left:0;padding:18px"><b style="font-size:14px">Bot live players</b><p class="mut" style="margin:6px 0 0">Add bot players to the live count of the providers you choose. Cards show them separately, as “+N bots”, next to the real players.</p>'
+   +cb("bots.on","Add bot live players","Turn on to choose providers",b.on)+(p.players?"":'<p class="bwsec">“Players now” is off on the CMS widget, so visitors don’t see these numbers.</p>');
+  if(b.on){
+    h+='<div style="display:flex;gap:10px;align-items:center;margin:14px 0 8px"><input class="f" id="pvq" placeholder="Search providers" value="'+esc(pvq)+'" style="max-width:260px"><label class="sck" style="margin:0"><input type="checkbox" data-pvall'+(vis.length&&vis.every(function(n){return b.sel[n]})?" checked":"")+'><span><b>Select all'+(pvq?" shown":"")+'</b></span></label><span class="mut">'+sl.length+' of '+names.length+' selected</span></div><div class="fdc">'
+     +vis.map(function(n){return '<label><input type="checkbox" data-pvp="'+esc(n)+'"'+(b.sel[n]?" checked":"")+'><span>'+esc(n)+'</span></label>'}).join("")+'</div>';
+    if(sl.length)h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><span>Same range for selected</span><input class="f" type="number" min="0" id="pvbmin" placeholder="From" aria-label="Bots from" style="max-width:100px"><input class="f" type="number" min="0" id="pvbmax" placeholder="To" aria-label="Bots to" style="max-width:100px"><button class="btn sm" data-pvbulk>Apply to '+sl.length+'</button></div>';
+    if(sl.length)h+='<table class="tb sft" style="margin-top:12px"><thead><tr><th>Provider</th><th>Real players now</th><th>Bots from</th><th>Bots to</th></tr></thead><tbody>'+names.filter(function(n){return b.sel[n]}).map(function(n){var c=b.sel[n],bad=!(+c.min>=0)||!(+c.max>=+c.min);return '<tr><td>'+esc(n)+'</td><td>'+PK(n)[3].toLocaleString("en-US")+'</td><td><input class="f'+(bad?" er":"")+'" type="number" min="0" data-pvr="'+esc(n)+':min" value="'+esc(c.min)+'" style="max-width:110px"></td><td><input class="f'+(bad?" er":"")+'" type="number" min="0" data-pvr="'+esc(n)+':max" value="'+esc(c.max)+'" style="max-width:110px">'+(bad?'<small class="er">Must be at least the first number</small>':'')+'</td></tr>'}).join("")+'</tbody></table>';
+  }
+  return h+'</div><div class="tha" style="margin-top:14px"><span class="mut">Bots always show with a label. They are never mixed into the real count.</span><span style="flex:1"></span><button class="btn p" data-pvs>Save</button></div></div></div>';
+};
+/* ===== Pages tab ===== */
+var PGS=[["Home","/","Same Tab","23/11/2026 13:52:33",1,1],["Live Casino","/live-casino","Same Tab","11/12/2026 11:46:37",1],["Casino","/casino","Same Tab","11/12/2026 11:46:50",1],["Crash Games","/crash-games","Same Tab","11/12/2026 11:47:05",1],["Providers","/providers","Same Tab","22/12/2026 10:05:12",1],["Login","/login","Modal","11/12/2026 11:54:49",1],["Registration","/registration","Modal","11/12/2026 11:56:31",1],["Promotions","/promotions","Same Tab","11/12/2026 11:59:51",1],["About Company","/about-tahminla","Same Tab","15/12/2026 09:43:31",1],["Responsible Gaming","/responsible-gaming","Same Tab","15/12/2026 09:43:35",1],["Cookies Policy","/cookies-policy","Same Tab","15/12/2026 09:43:39",1],["Contact Us","/contact-us","Same Tab","15/12/2026 09:43:47",1],["Privacy Policy","/privacy-policy","Same Tab","15/12/2026 09:43:27",1],["Rules","/rules","Same Tab","15/12/2026 09:43:50",1],["Terms And Conditions","/terms-and-conditions","Same Tab","15/12/2026 09:43:54",1]].map(function(r){return {t:r[0],r:r[1],m:r[2],u:r[3],on:r[4]!==0,home:!!r[5]}});
+var pq="",psk="",pdir=1,pcr=false,pmenu=null;
+function ptable(){
+  var a=PGS.filter(function(x){return !pq||(x.t+x.r).toLowerCase().indexOf(pq.toLowerCase())>-1});
+  if(psk)a.sort(function(x,y){var p=psk==="on"?(x.on?"Active":"Inactive"):x[psk]||"",q=psk==="on"?(y.on?"Active":"Inactive"):y[psk]||"";return p<q?-pdir:p>q?pdir:0});
+  return a.map(function(x){var i=PGS.indexOf(x);return '<tr><td>'+esc(x.t)+(x.home?' <span style="color:#4a7de8">★</span>':'')+(x.t==="Providers"?' <span class="pill w">new</span>':'')+'</td><td>'+esc(x.r)+'</td><td>'+x.m+'</td><td>'+x.u+'</td><td><span class="pill'+(x.on?"":" w")+'">'+(x.on?"Active":"Inactive")+'</span></td><td style="position:relative;text-align:center"><button class="ib g" data-pm="'+i+'" aria-label="Actions for '+esc(x.t)+'">⋮</button>'+(pmenu===i?'<div class="pgm"><button data-pt="'+i+'">'+(x.on?"Deactivate":"Activate")+'</button><button data-pe="'+i+'">Edit widgets</button></div>':'')+'</td></tr>'}).join("")||'<tr><td colspan="6" class="mut" style="padding:24px;text-align:center">No pages match your search.</td></tr>';
+}
+window.PAGESui=function(){
+  var th=function(k,t){return '<th data-pk="'+k+'" style="cursor:pointer">'+t+' <span style="opacity:.6">'+(psk===k?(pdir>0?"▲":"▼"):"⇅")+'</span></th>'};
+  return '<div data-v="pg" class="card" style="padding:0"><div style="display:flex;gap:10px;padding:14px"><input class="f" id="pgq" placeholder="Search by Title or Route" value="'+esc(pq)+'" style="max-width:360px"><span style="flex:1"></span><button class="btn p" data-pc>＋ Create Page</button></div>'
+   +(pcr?'<div style="display:flex;gap:10px;padding:0 14px 14px;align-items:flex-start"><input class="f" id="pgt" placeholder="Title" style="max-width:240px"><input class="f" id="pgr" placeholder="/route" style="max-width:240px"><button class="btn p" data-pcs>Create</button><button class="btn" data-pcx>Cancel</button><small class="er" id="pge"></small></div>':'')
+   +'<div style="overflow:auto"><table class="tb"><thead><tr>'+th("t","Title")+th("r","Route")+th("m","Open Mode")+th("u","Updated At")+th("on","Status")+'<th style="text-align:center">Actions</th></tr></thead><tbody id="pgb">'+ptable()+'</tbody></table></div><div style="padding:12px 14px;color:var(--mu);text-align:right">'+PGS.length+' pages · 30 per page</div></div>';
+};
+/* ===== Providers page events ===== */
+var pvr=document.getElementById("vpv");
+function pvd(){pvr.innerHTML=PVui()}
+pvr.addEventListener("change",function(e){var t=e.target,p=t.getAttribute("data-sp"),b=window.PPD.bots;
+  if(p){var o=window.PPD,k=p.split(".");if(k.length>1)o[k[0]][k[1]]=t.checked;else o[p]=t.type==="checkbox"?t.checked:t.value;pvd();return}
+  if(t.hasAttribute("data-pvall")){PROV.map(function(x){return x[0]}).filter(function(n){return !pvq||n.toLowerCase().indexOf(pvq.toLowerCase())>-1}).forEach(function(n){if(t.checked){if(!b.sel[n])b.sel[n]={min:"20",max:"80"}}else delete b.sel[n]});pvd();return}
+  var n=t.getAttribute("data-pvp");if(n!==null){if(t.checked)b.sel[n]=b.sel[n]||{min:"20",max:"80"};else delete b.sel[n];pvd();return}
+  n=t.getAttribute("data-pvr");if(n){var q=n.split(":");b.sel[q[0]][q[1]]=t.value;pvd()}
+});
+pvr.addEventListener("input",function(e){if(e.target.id==="pvq"){pvq=e.target.value;var x=e.target,st=x.selectionStart;pvd();var y=document.getElementById("pvq");y.focus();y.setSelectionRange(st,st)}});
+pvr.addEventListener("click",function(e){if(e.target.closest("[data-pvbulk]")){var lo=document.getElementById("pvbmin").value,hi=document.getElementById("pvbmax").value;if(lo===""||hi===""||+lo<0||+hi<+lo){toast("Enter From and To, with To at least From");return}Object.keys(PPD.bots.sel).forEach(function(n){PPD.bots.sel[n]={min:lo,max:hi}});pvd();return}if(e.target.closest("[data-pvs]")){var bad=Object.keys(PPD.bots.sel).some(function(n){var c=PPD.bots.sel[n];return !(+c.min>=0)||!(+c.max>=+c.min)});if(PPD.bots.on&&!Object.keys(PPD.bots.sel).length){toast("Choose at least one provider for the bot players");return}if(bad){toast("Fix the bot ranges to save");return}toast("Saved. It reaches the website with the next Publish.")}});
+/* ===== events ===== */
+var root=document.getElementById("sgp"); 
+function redraw(){var v=root.firstElementChild&&root.firstElementChild.dataset.v;root.innerHTML=v==="sf"?SFui():v==="pp"?PPui():PAGESui();if(window.PVrefresh)window.PVrefresh()}
+function setp(o,path,v){var k=path.split(".");for(var i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
+root.addEventListener("change",function(e){var t=e.target,p=t.getAttribute("data-sp");
+  if(p){var d=root.querySelector('[data-v="pp"]')?window.PPD:window.SFD;setp(d,p,t.type==="checkbox"?t.checked:t.value);
+    if(/pt$/.test(p)){}redraw();return}
+  var a=t.getAttribute("data-sall");if(a!==null){var it=SFD.items[a];sfSel[a]=t.checked?it.provs.map(function(x,i){return i}):[];redraw();return}
+  a=t.getAttribute("data-srow");if(a){var q=a.split(":"),s=sfSel[q[0]]||(sfSel[q[0]]=[]),j=+q[1];if(t.checked){if(s.indexOf(j)<0)s.push(j)}else s.splice(s.indexOf(j),1);redraw()}
+});
+root.addEventListener("input",function(e){if(e.target.id==="pgq"){pq=e.target.value;document.getElementById("pgb").innerHTML=ptable()}});
+var drag=null;
+root.addEventListener("dragstart",function(e){var r=e.target.closest&&e.target.closest("[data-row]");if(r)drag=r.getAttribute("data-row")});
+root.addEventListener("dragover",function(e){if(drag&&e.target.closest("[data-row]"))e.preventDefault()});
+root.addEventListener("drop",function(e){var r=e.target.closest("[data-row]");if(!drag||!r)return;e.preventDefault();var a=drag.split(":"),b=r.getAttribute("data-row").split(":");drag=null;if(a[0]!==b[0])return;var l=SFD.items[a[0]].provs,m=l.splice(+a[1],1)[0];l.splice(+b[1],0,m);sfSel={};redraw()});
+function toast(m){var f=window.toast;if(f)f(m);else alert(m)}
+root.addEventListener("click",function(e){
+  var t=e.target,c=function(s){return t.closest("["+s+"]")},x;
+  if(x=c("data-sb")){window.ED2=null;sfPick=false;sfAdd=false;if(window.closeEd)window.closeEd();return}
+  if(c("data-sa")){sfAdd=true;redraw();return}
+  if(c("data-sx")){sfAdd=false;sfPick=false;redraw();return}
+  if(x=c("data-sn")){var k=x.getAttribute("data-sn");SFD.items.push(k==="filter"?{id:nid(),k:k,ph:"",size:"100%",disp:"",search:false,provs:[]}:{id:nid(),k:k,pt:"",size:"100%",txt:"",icon:""});sfAdd=false;redraw();return}
+  if(x=c("data-sd")){SFD.items.splice(+x.getAttribute("data-sd"),1);sfSel={};redraw();return}
+  if(x=c("data-sm")){var q=x.getAttribute("data-sm").split(":"),i=+q[0],j=i+ +q[1],a=SFD.items;if(j>=0&&j<a.length){var m=a.splice(i,1)[0];a.splice(j,0,m)}redraw();return}
+  if(x=c("data-pa")){sfPick=+x.getAttribute("data-pa");redraw();return}
+  if(x=c("data-pp")){var q=x.getAttribute("data-pp").split(/:(.+)/);SFD.items[q[0]].provs.push(q[1]);redraw();return}
+  if(x=c("data-sr")){var q=x.getAttribute("data-sr").split(":");SFD.items[q[0]].provs.splice(+q[1],1);sfSel={};redraw();return}
+  if(x=c("data-sbd")){var i=+x.getAttribute("data-sbd"),s=sfSel[i]||[];SFD.items[i].provs=SFD.items[i].provs.filter(function(_,j){return s.indexOf(j)<0});sfSel={};redraw();return}
+  if(c("data-ps")){toast("Saved. It reaches the website with the next Publish.");return}
+  if(c("data-pvgo")){window.ED2=null;GO("pv");return}
+  if(c("data-ss")){var bad=SFD.items.some(function(it){return it.k==="filter"?!(it.ph&&it.size&&it.disp):!(it.pt&&it.size&&it.icon!==undefined&&(it.pt==="icon"||it.txt)&&(it.pt==="label"||it.icon))});if(bad){toast("Fill in the required fields to save");return}toast("Saved. It reaches the website with the next Publish.");return}
+  if(x=c("data-pk")){var k=x.getAttribute("data-pk");if(psk===k)pdir=-pdir;else{psk=k;pdir=1}redraw();return}
+  if(c("data-pc")){pcr=true;redraw();return}
+  if(c("data-pcx")){pcr=false;redraw();return}
+  if(c("data-pcs")){var ti=document.getElementById("pgt").value.trim(),ro=document.getElementById("pgr").value.trim();
+    if(!ti||!/^\/[a-z0-9\-\/]+$/.test(ro)){document.getElementById("pge").textContent=!ti?"Title is required":"Route must start with / and use lowercase letters, numbers and dashes";return}
+    if(PGS.some(function(p){return p.r===ro})){document.getElementById("pge").textContent="That route is already used";return}
+    PGS.push({t:ti,r:ro,m:"Same Tab",u:"22/12/2026 12:00:00",on:true});pcr=false;redraw();return}
+  if(x=c("data-pm")){var i=+x.getAttribute("data-pm");pmenu=pmenu===i?null:i;redraw();return}
+  if(x=c("data-pt")){var p=PGS[+x.getAttribute("data-pt")];if(p.home&&p.on){toast("The home page can't be deactivated");return}p.on=!p.on;pmenu=null;redraw();return}
+  if(c("data-pe")){pmenu=null;toast("Open Widgets and pick this page in the tabs to edit its widgets");redraw();return}
+  if(pmenu!==null&&!t.closest(".pgm")){pmenu=null;redraw()}
+});
 })();
 </script>
 </body>
