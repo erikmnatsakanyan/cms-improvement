@@ -945,6 +945,7 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 <section class="prv" id="prv">
 <div class="pvb">
 <div class="seg" id="wgMode"><button class="on" data-m="both"><svg class="ic"><use href="#i-cols"/></svg>Both</button><button data-m="d"><svg class="ic"><use href="#i-desk"/></svg>Desktop</button><button data-m="m"><svg class="ic"><use href="#i-phone"/></svg>Mobile</button></div>
+<button class="btn sm" id="pvRf" title="Reload the preview and play the website intro again"><svg class="ic" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M20 11a8 8 0 1 0-.6 4M20 4v7h-7"/></svg>Refresh</button>
 <button class="btn sm" id="pvFs" title="View the website preview in full screen"><svg class="ic" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
 <div class="seg" id="wgLi"><button class="on" data-li="0">Logged out</button><button data-li="1">Logged in</button></div>
 <label class="tg"><button class="sw on" id="wgHl" role="switch" aria-checked="true"></button>Highlight changes</label>
@@ -1446,6 +1447,15 @@ function replayIntro(id){
 }
 $("pvBtn").onclick=function(){setPv(!pvOn)};
 $("pvFs").onclick=function(){window.openSite()};
+/* reload the preview like a new visit: back to the top, then the intro if this page has it on */
+$("pvRf").onclick=function(){
+  drawPrev();
+  setTimeout(function(){
+    var why="",played=0;
+    frames.forEach(function(fb){fb.scrollTop=0;var w=INplay(fb,!!fb.closest(".phn"));if(w)why=w;else played++});
+    if(!played&&why)toast(why);
+  },60);
+};
 function provOpen(e){
   var back=e.target.closest("[data-pback]"),c=e.target.closest("[data-prov]");if(!back&&!c)return;
   e.preventDefault();e.stopPropagation();
