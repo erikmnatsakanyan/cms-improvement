@@ -80,7 +80,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--pr);width:15px;height:
 label.l{display:block;margin:0 0 6px;font-weight:500}
 label.l i{font-style:normal;color:var(--er)}
 .er{color:var(--er);font-size:12px;margin-top:4px}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1e2c4c;border:1px solid var(--pr);padding:10px 16px;border-radius:10px;display:none;z-index:80;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1e2c4c;border:1px solid var(--pr);padding:10px 16px;border-radius:10px;display:none;z-index:90;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .pop{position:fixed;z-index:70;background:#1a2240;border:1px solid var(--ln2);border-radius:10px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.5);min-width:200px;max-height:70vh;overflow:auto}
 .pop .mi{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;cursor:pointer;white-space:nowrap}
 .pop .mi:hover{background:#26304f}
@@ -1503,7 +1503,7 @@ window.openSite=function(){
   document.body.appendChild(el);document.body.style.overflow="hidden";
   function btn(a,v,t,on){return '<button class="btn sm'+(on?' on':'')+'" data-'+a+'="'+v+'">'+t+'</button>'}
   function draw(){
-    el.innerHTML='<div class="fsbar"><div class="fsg">'+Object.keys(ST.pages).map(function(n){return btn("pg",n,n,n===pg)}).join("")+'</div><div class="fsg">'+btn("dv","d","Desktop",!mob)+btn("dv","m","Mobile",mob)+btn("li","0","Logged out",!li)+btn("li","1","Logged in",li)+btn("x","1","Close",false)+'</div></div><div class="fsb'+(mob?' mob':'')+'"><div class="fsh"></div></div>';
+    el.innerHTML='<div class="fsbar"><div class="fsg">'+Object.keys(ST.pages).map(function(n){return btn("pg",n,n,n===pg)}).join("")+'</div><div class="fsg">'+btn("dv","d","Desktop",!mob)+btn("dv","m","Mobile",mob)+btn("li","0","Logged out",!li)+btn("li","1","Logged in",li)+btn("rf","1","Refresh",false)+btn("x","1","Close",false)+'</div></div><div class="fsb'+(mob?' mob':'')+'"><div class="fsh"></div></div>';
     var h=el.querySelector(".fsh"),was=window.PV_LI;window.PV_LI=li;
     try{var fb=PVM(h,mob?"m":"d",SITE({mob:mob,items:ST.pages[pg],sv:SV.pages[pg],hl:false,accent:ST.accent}));
       if(!mob){var si=fb.querySelector(".si"),w=Math.max(960,fb.clientWidth);si.style.width=w+"px";si.style.transform="none";fb.querySelector(".sc").style.height=si.offsetHeight+"px"}
@@ -1512,7 +1512,13 @@ window.openSite=function(){
   function close(){el.remove();document.body.style.overflow="";document.removeEventListener("keydown",key);window.removeEventListener("resize",size)}
   var vw=window.innerWidth;function size(){if(window.innerWidth!==vw){vw=window.innerWidth;draw()}}
   function key(e){if(e.key==="Escape")close()}
-  el.onclick=function(e){var b=e.target.closest(".fsbar button");if(!b)return;var d=b.dataset;if(d.x){close();return}if(d.pg)pg=d.pg;if(d.dv)mob=d.dv==="m";if(d.li)li=d.li==="1";draw()};
+  /* like a new visit: header closed and reset, back to the top, then the saved intro */
+  function refresh(){
+    el._hx=null;draw();
+    var fb=el.querySelector(".fsh .fb"),why=INplay(fb,mob);
+    if(why)toast(why)
+  }
+  el.onclick=function(e){var b=e.target.closest(".fsbar button");if(!b)return;var d=b.dataset;if(d.x){close();return}if(d.rf){refresh();return}if(d.pg)pg=d.pg;if(d.dv)mob=d.dv==="m";if(d.li)li=d.li==="1";draw()};
   document.addEventListener("keydown",key);window.addEventListener("resize",size);draw();
 };
 $("addW").onclick=function(){
