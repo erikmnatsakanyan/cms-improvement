@@ -337,6 +337,8 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 .so.on .sdg{border-color:#8fb2ff}
 .sdg i{position:absolute;background:#4a5687}
 .so.on .sdg i{background:#6c9cf5}
+.sdg em.c{justify-content:center}
+@media(max-width:1000px){.g3>[style*="span 2"]{grid-column:auto!important}}
 .sdg i.l{left:0;top:0;bottom:7px;width:62%}
 .sdg i.r{right:0;top:0;bottom:7px;width:62%}
 .sdg i.t{left:0;right:0;top:0;height:55%}
@@ -1785,13 +1787,13 @@ document.addEventListener("click",function(e){
   d.setAttribute("data-from",MB.from);d.setAttribute("data-view",MB.view||"drawer");
   d.style.cssText="left:"+fb.offsetLeft+"px;top:"+fb.offsetTop+"px;width:"+fb.offsetWidth+"px;height:"+fb.offsetHeight+"px;--ac:"+getAccent();
   var k='<button class="sppk" data-pk aria-label="Close sidebar"><b>'+togI(SB,true,true)+'</b>'+esc(MB.label||"")+'</button>',li=!!f.querySelector('[data-li="1"].on'),
-    t=MB.items.filter(function(x){return x.on&&(x.vis==="always"||(x.vis==="in"?li:!li))}).map(function(x){var g=icv(x.ic.c);return '<span class="sppt">'+(g?'<span class="spi">'+g+'</span>':'<i></i>')+esc(lt(x.label)||x.page)+'</span>'}).join("");
-  d.innerHTML='<div class="sppo" data-pk></div><div class="sppd"><span class="spgh"></span>'+(MB.view==="full"?sppH(MB):'')+'<div class="sps mob">'+SBlist(SB,d._st)+'</div></div><div class="sppb">'+(MB.btn==="left"?k+t:t+k)+'</div>';
+    t=MB.items.filter(function(x){return x.on&&(x.vis==="always"||(x.vis==="in"?li:!li))}).map(function(x){var g=icv(x.ic.c);return '<span class="sppt">'+(g?'<span class="spi">'+g+'</span>':'<i></i>')+esc(lt(x.label)||x.page)+'</span>'});
+  d.innerHTML='<div class="sppo" data-pk></div><div class="sppd"><span class="spgh"></span>'+(MB.view==="full"?sppH(MB):'')+'<div class="sps mob">'+SBlist(SB,d._st)+'</div></div><div class="sppb">'+mbBar(MB.btn,k,t)+'</div>';
   host.appendChild(d);d.offsetWidth;d.classList.add("op");
 });
 /* page preview (Widgets tab) uses the saved sidebar */
 RT.sidebar=function(){var c=SB;if(c.device==="mobile")return '<div class="pvside" style="color:#8a817d;font-size:11px">Sidebar shows on mobile only</div>';if(c.position==="header")return '<div class="sps hz">'+SBlist(c,{open:{},act:null})+'</div>';return '<div class="sps" style="min-height:100%"><span class="spt">'+togI(c,true,false)+'</span>'+SBlist(c,{open:{},act:null})+'</div>'};
-RT.mobile=function(){var c=SB,b=c.device!=="desktop"?'<span class="pvmb">'+togI(c,false,true)+'</span>':'',li=!!window.PV_LI,s=MB.items.filter(function(x){return x.on&&(x.vis==="always"||(x.vis==="in"?li:!li))}).map(function(x){return '<span>'+esc(lt(x.label)||x.page)+'</span>'}).join("");return '<div class="pvmn" style="align-items:center">'+(MB.btn==="left"?b+s:s+b)+'</div>'};
+RT.mobile=function(){var c=SB,b=c.device!=="desktop"?'<span class="pvmb">'+togI(c,false,true)+'</span>':'',li=!!window.PV_LI,s=MB.items.filter(function(x){return x.on&&(x.vis==="always"||(x.vis==="in"?li:!li))}).map(function(x){return '<span>'+esc(lt(x.label)||x.page)+'</span>'});return '<div class="pvmn" style="align-items:center">'+mbBar(MB.btn,b,s)+'</div>'};
 
 /* ---------- editor ---------- */
 var D=clone(SB),ui={gen:true},errs={},pmode="d",pst,dk=null;
@@ -1869,12 +1871,13 @@ function desk(){
   var bd=D.position==="top"?'<div class="spr">'+side+'<div class="spc">'+hd+mn+'</div></div>':hd+'<div class="spr">'+side+'<div class="spc">'+mn+'</div></div>';
   return '<div class="br spd"><div class="bt"><i></i><i></i><i></i><span>tahminla.com/casino</span></div><div class="pvc spdb" style="--ac:'+getAccent()+'">'+bd+'</div></div>';
 }
+function mbBar(pos,b,a){a=a.slice();a.splice(pos==="left"?0:pos==="center"?Math.ceil(a.length/2):a.length,0,b);return a.join("")}
 function sppH(m){return '<div class="spfh"><b>'+esc(m.label||"Menu")+'</b><button type="button" data-pk aria-label="Close sidebar">×</button></div>'}
 function mobl(cfg,m,st,pid){
   var show=cfg.device!=="desktop";
   var b=show?'<button class="sppk" data-pk aria-label="'+(st.mop?"Close sidebar":"Open sidebar")+'"><b>'+togI(cfg,st.mop,true)+'</b>'+(m.label?esc(m.label):'')+'</button>':'';
-  var li=st.li!==false,t=(m.items||[]).filter(function(x){return x.on&&(x.vis==="always"||(x.vis==="in"?li:!li))}).map(function(x){var g=icv(x.ic.c);return '<span class="sppt">'+(g?'<span class="spi">'+g+'</span>':'<i></i>')+esc(lt(x.label)||"")+'</span>'}).join("");
-  return '<div class="spp'+(st.mop?" op":"")+'" id="'+pid+'" data-from="'+m.from+'" data-view="'+(m.view||"drawer")+'" style="--ac:'+getAccent()+'"><div class="sppc pvc"><div class="sph">'+logo(13)+'<span style="flex:1"></span>'+pill("Sign Up",1)+'</div>'+filler()+'</div>'+(show?'<div class="sppo" data-pk></div><div class="sppd" style="display:flex;flex-direction:column"><span class="spgh"></span>'+(m.view==="full"?sppH(m):'')+'<div class="sps mob">'+SBlist(cfg,{open:st.open,act:st.act,dcol:false})+'</div></div>':'<div class="spoff">Sidebar is set to Desktop only, so mobile has no sidebar button.</div>')+'<div class="sppb">'+(m.btn==="left"?b+t:t+b)+'</div></div>';
+  var li=st.li!==false,t=(m.items||[]).filter(function(x){return x.on&&(x.vis==="always"||(x.vis==="in"?li:!li))}).map(function(x){var g=icv(x.ic.c);return '<span class="sppt">'+(g?'<span class="spi">'+g+'</span>':'<i></i>')+esc(lt(x.label)||"")+'</span>'});
+  return '<div class="spp'+(st.mop?" op":"")+'" id="'+pid+'" data-from="'+m.from+'" data-view="'+(m.view||"drawer")+'" style="--ac:'+getAccent()+'"><div class="sppc pvc"><div class="sph">'+logo(13)+'<span style="flex:1"></span>'+pill("Sign Up",1)+'</div>'+filler()+'</div>'+(show?'<div class="sppo" data-pk></div><div class="sppd" style="display:flex;flex-direction:column"><span class="spgh"></span>'+(m.view==="full"?sppH(m):'')+'<div class="sps mob">'+SBlist(cfg,{open:st.open,act:st.act,dcol:false})+'</div></div>':'<div class="spoff">Sidebar is set to Desktop only, so mobile has no sidebar button.</div>')+'<div class="sppb">'+mbBar(m.btn,b,t)+'</div></div>';
 }
 function drawPv(){
   var h='<div class="spvh"><div class="seg" id="spMode"><button data-pv2="d" class="'+(pmode==="d"?"on":"")+'">'+ic("desk")+'Desktop</button><button data-pv2="m" class="'+(pmode==="m"?"on":"")+'">'+ic("phone")+'Mobile</button></div><button class="btn sm" id="spRst" title="Reset the preview to what visitors see when the website opens">'+ic("act")+'Replay page load</button></div>';
@@ -2005,8 +2008,8 @@ function mdraw0(){
   var m=DM,h='<div class="sel2"><div><div class="seh"><button class="ib g" id="mbBack" aria-label="Back to widgets">'+ic("back")+'</button><b>Setup Mobile Bottom Menu Widget</b><span id="mbAct" style="display:contents">'+macts()+'</span></div>';
   h+='<div class="skr"><span class="skn"></span><div class="sk"><div class="skh o" style="cursor:default"><span class="t">'+ic("phone")+'<b>Sidebar button</b></span></div><div class="skb">';
   if(SB.device==="desktop")h+='<div class="sinfo">'+ic("info")+'<span>The Sidebar widget is set to Desktop only, so mobile visitors do not see this button. Change Device Targeting in the Sidebar widget to show it.</span></div>';
-  h+='<div class="sgl">Mobile</div><div class="g3"><div>'+lab("Opening button",1,"Where the sidebar button sits in the mobile bottom menu")+'<div class="soc">'+opt3("mb","left",m.btn,"Left of bottom menu",'<span class="sdg"><em><u></u></em></span>')+opt3("mb","right",m.btn,"Right of bottom menu",'<span class="sdg"><em class="r"><u></u></em></span>')+'</div></div><div>'+lab("Button label",0,"Text under the button. Leave empty for icon only.")+'<input class="f" data-mp="label" value="'+esc(m.label||"")+'" placeholder="Menu"></div></div>';
-  h+='<div style="margin-top:12px">'+lab("Sidebar opens from",1,"Direction the sidebar slides in from on mobile")+'<div class="soc" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+[["left","Left","l"],["right","Right","r"],["bottom","Bottom","b"],["top","Top","t"]].map(function(x){return opt3("mf",x[0],m.from,x[1],'<span class="sdg"><i class="'+x[2]+'"></i><em'+(m.btn==="right"?' class="r"':'')+'><u></u></em></span>')}).join("")+'</div></div>';
+  h+='<div class="sgl">Mobile</div><div class="g3"><div style="grid-column:span 2">'+lab("Opening button",1,"Where the sidebar button sits in the mobile bottom menu")+'<div class="soc" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+opt3("mb","left",m.btn,"Left of bottom menu",'<span class="sdg"><em><u></u></em></span>')+opt3("mb","center",m.btn,"Center of bottom menu",'<span class="sdg"><em class="c"><u></u></em></span>')+opt3("mb","right",m.btn,"Right of bottom menu",'<span class="sdg"><em class="r"><u></u></em></span>')+'</div></div><div>'+lab("Button label",0,"Text under the button. Leave empty for icon only.")+'<input class="f" data-mp="label" value="'+esc(m.label||"")+'" placeholder="Menu"></div></div>';
+  h+='<div style="margin-top:12px">'+lab("Sidebar opens from",1,"Direction the sidebar slides in from on mobile")+'<div class="soc" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+[["left","Left","l"],["right","Right","r"],["bottom","Bottom","b"],["top","Top","t"]].map(function(x){return opt3("mf",x[0],m.from,x[1],'<span class="sdg"><i class="'+x[2]+'"></i><em'+(m.btn==="left"?'':' class="'+m.btn.charAt(0)+'"')+'><u></u></em></span>')}).join("")+'</div></div>';
   h+='<div style="margin-top:12px">'+lab("Sidebar view",1,"Side panel covers part of the screen. Full page covers the whole display.")+'<div class="soc">'+opt3("mv","drawer",m.view,"Side panel (part of the screen)",'<span class="sdg"><i class="l"></i></span>')+opt3("mv","full",m.view,"Full page",'<span class="sdg"><i class="a"></i></span>')+'</div></div>';
   h+='</div></div></div>'+DM.items.map(function(it,i){return '<div class="skr" data-mir="'+i+'"><span class="skn">'+(i+1)+'</span><div class="sk'+(it.on?"":" off")+'">'+mhead(it,i)+(ui[it.id]?mbody(it,i):'')+'</div></div>'}).join('')+(DM.items.length?'':'<div class="card mut" style="text-align:center">No items yet. Use Add Item.</div>')+'</div><aside class="spv" id="mbPv"></aside></div>';
   $("smb").innerHTML=h;mdrawPv();
