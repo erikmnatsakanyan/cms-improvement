@@ -414,7 +414,12 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 .spp[data-from=right] .sppd{right:0;top:0;bottom:50px;width:80%;transform:translateX(102%)}
 .spp[data-from=top] .sppd{left:0;right:0;top:0;height:72%;transform:translateY(-102%);border-radius:0 0 16px 16px}
 .spp[data-from=bottom] .sppd{left:0;right:0;bottom:50px;height:72%;transform:translateY(calc(100% + 52px));border-radius:16px 16px 0 0}
+.spp[data-view=full] .sppd{left:0;right:0;top:0;bottom:0;width:auto;height:auto;border-radius:0;box-shadow:none;z-index:4}
+@media(max-width:600px){.spp.fsd[data-view=full]{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:100%!important;z-index:90}.spp.fsd[data-view=full] .sppd{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
 .spp.op .sppd{transform:none}
+.spfh{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 10px;margin-bottom:8px;border-bottom:1px solid #2a2220;flex:none}.spfh b{font-size:15px;color:#fff}.spfh button{background:none;border:0;color:#cfc7c3;font-size:22px;line-height:1;cursor:pointer}
+.spp[data-view=full][data-from] .spgh{display:none}.sdg i.a{inset:0;width:auto;height:auto}
+.spp.fsd{position:absolute;margin:0;border:0;border-radius:0;background:none;overflow:hidden;z-index:35}
 .spp.op .sppo{opacity:1;pointer-events:auto}
 .spgh{width:36px;height:4px;border-radius:2px;background:#3a2d2a;margin:-4px auto 10px;display:none}
 .spp[data-from=bottom] .spgh,.spp[data-from=top] .spgh{display:block}
@@ -1737,7 +1742,7 @@ window.SB={device:"all",position:"top",tog:{o:null,c:null},mob:{btn:"left",from:
 ]};
 /* Mobile bottom menu widget settings (where the sidebar button sits, its label, and the direction the sidebar opens from) */
 function mi(l,p,c){return {id:nid("mb"),on:true,label:l,page:p,route:"same",vis:"always",ic:{c:c?L(c):null}}}
-window.MB={btn:"left",from:"left",label:"Menu",items:[mi("sidebar_casino_title","Casino","slots"),mi("sidebar_live_casino_title","Live Casino","live-casino"),mi("sidebar_crash_games_title","Crash Games","crash"),mi("sidebar_promotions_title","Promotions","gift")]};
+window.MB={btn:"left",from:"left",view:"drawer",label:"Menu",items:[mi("sidebar_casino_title","Casino","slots"),mi("sidebar_live_casino_title","Live Casino","live-casino"),mi("sidebar_crash_games_title","Crash Games","crash"),mi("sidebar_promotions_title","Promotions","gift")]};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function lt(k){return LBL[k]||k||""}
 function svgp(d){return '<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'}
@@ -1763,6 +1768,25 @@ function SBlist(c,st){
   });
   return h;
 }
+/* full-screen website on mobile: the bottom menu button opens the saved sidebar */
+document.addEventListener("click",function(e){
+  var f=e.target.closest("#fsw");if(!f)return;
+  var d=f.querySelector(".fsd"),btn=e.target.closest(".pvmb");
+  if(d){
+    if(e.target.closest("[data-pk]")){d.classList.remove("op");setTimeout(function(){d.remove()},300);return}
+    var pm=e.target.closest("[data-pm]");if(pm){var id=pm.getAttribute("data-pm"),it=SB.items.filter(function(x){return x.id===id})[0];d._st.open[id]=!(d._st.open[id]!==undefined?d._st.open[id]:it.exp);d.querySelector(".sps").innerHTML=SBlist(SB,d._st)}
+    return;
+  }
+  if(!btn)return;
+  var fb=btn.closest(".fb");if(!fb)return;var host=fb.parentNode;host.style.position="relative";
+  d=document.createElement("div");d.className="spp fsd";d._st={open:{},act:null};
+  d.setAttribute("data-from",MB.from);d.setAttribute("data-view",MB.view||"drawer");
+  d.style.cssText="left:"+fb.offsetLeft+"px;top:"+fb.offsetTop+"px;width:"+fb.offsetWidth+"px;height:"+fb.offsetHeight+"px;--ac:"+getAccent();
+  var k='<button class="sppk" data-pk aria-label="Close sidebar"><b>'+togI(SB,true,true)+'</b>'+esc(MB.label||"")+'</button>',li=!!f.querySelector('[data-li="1"].on'),
+    t=MB.items.filter(function(x){return x.on&&(x.vis==="always"||(x.vis==="in"?li:!li))}).map(function(x){var g=icv(x.ic.c);return '<span class="sppt">'+(g?'<span class="spi">'+g+'</span>':'<i></i>')+esc(lt(x.label)||x.page)+'</span>'}).join("");
+  d.innerHTML='<div class="sppo" data-pk></div><div class="sppd"><span class="spgh"></span>'+(MB.view==="full"?sppH(MB):'')+'<div class="sps mob">'+SBlist(SB,d._st)+'</div></div><div class="sppb">'+(MB.btn==="left"?k+t:t+k)+'</div>';
+  host.appendChild(d);d.offsetWidth;d.classList.add("op");
+});
 /* page preview (Widgets tab) uses the saved sidebar */
 RT.sidebar=function(){var c=SB;if(c.device==="mobile")return '<div class="pvside" style="color:#8a817d;font-size:11px">Sidebar shows on mobile only</div>';if(c.position==="header")return '<div class="sps hz">'+SBlist(c,{open:{},act:null})+'</div>';return '<div class="sps" style="min-height:100%"><span class="spt">'+togI(c,true,false)+'</span>'+SBlist(c,{open:{},act:null})+'</div>'};
 RT.mobile=function(){var c=SB,b=c.device!=="desktop"?'<span class="pvmb">'+togI(c,false,true)+'</span>':'',li=!!window.PV_LI,s=MB.items.filter(function(x){return x.on&&(x.vis==="always"||(x.vis==="in"?li:!li))}).map(function(x){return '<span>'+esc(lt(x.label)||x.page)+'</span>'}).join("");return '<div class="pvmn" style="align-items:center">'+(MB.btn==="left"?b+s:s+b)+'</div>'};
@@ -1843,19 +1867,20 @@ function desk(){
   var bd=D.position==="top"?'<div class="spr">'+side+'<div class="spc">'+hd+mn+'</div></div>':hd+'<div class="spr">'+side+'<div class="spc">'+mn+'</div></div>';
   return '<div class="br spd"><div class="bt"><i></i><i></i><i></i><span>tahminla.com/casino</span></div><div class="pvc spdb" style="--ac:'+getAccent()+'">'+bd+'</div></div>';
 }
+function sppH(m){return '<div class="spfh"><b>'+esc(m.label||"Menu")+'</b><button type="button" data-pk aria-label="Close sidebar">×</button></div>'}
 function mobl(cfg,m,st,pid){
   var show=cfg.device!=="desktop";
   var b=show?'<button class="sppk" data-pk aria-label="'+(st.mop?"Close sidebar":"Open sidebar")+'"><b>'+togI(cfg,st.mop,true)+'</b>'+(m.label?esc(m.label):'')+'</button>':'';
   var li=st.li!==false,t=(m.items||[]).filter(function(x){return x.on&&(x.vis==="always"||(x.vis==="in"?li:!li))}).map(function(x){var g=icv(x.ic.c);return '<span class="sppt">'+(g?'<span class="spi">'+g+'</span>':'<i></i>')+esc(lt(x.label)||"")+'</span>'}).join("");
-  return '<div class="spp'+(st.mop?" op":"")+'" id="'+pid+'" data-from="'+m.from+'" style="--ac:'+getAccent()+'"><div class="sppc pvc"><div class="sph">'+logo(13)+'<span style="flex:1"></span>'+pill("Sign Up",1)+'</div>'+filler()+'</div>'+(show?'<div class="sppo" data-pk></div><div class="sppd" style="display:flex;flex-direction:column"><span class="spgh"></span><div class="sps mob">'+SBlist(cfg,{open:st.open,act:st.act,dcol:false})+'</div></div>':'<div class="spoff">Sidebar is set to Desktop only, so mobile has no sidebar button.</div>')+'<div class="sppb">'+(m.btn==="left"?b+t:t+b)+'</div></div>';
+  return '<div class="spp'+(st.mop?" op":"")+'" id="'+pid+'" data-from="'+m.from+'" data-view="'+(m.view||"drawer")+'" style="--ac:'+getAccent()+'"><div class="sppc pvc"><div class="sph">'+logo(13)+'<span style="flex:1"></span>'+pill("Sign Up",1)+'</div>'+filler()+'</div>'+(show?'<div class="sppo" data-pk></div><div class="sppd" style="display:flex;flex-direction:column"><span class="spgh"></span>'+(m.view==="full"?sppH(m):'')+'<div class="sps mob">'+SBlist(cfg,{open:st.open,act:st.act,dcol:false})+'</div></div>':'<div class="spoff">Sidebar is set to Desktop only, so mobile has no sidebar button.</div>')+'<div class="sppb">'+(m.btn==="left"?b+t:t+b)+'</div></div>';
 }
 function drawPv(){
   var h='<div class="spvh"><div class="seg" id="spMode"><button data-pv2="d" class="'+(pmode==="d"?"on":"")+'">'+ic("desk")+'Desktop</button><button data-pv2="m" class="'+(pmode==="m"?"on":"")+'">'+ic("phone")+'Mobile</button></div><button class="btn sm" id="spRst" title="Reset the preview to what visitors see when the website opens">'+ic("act")+'Replay page load</button></div>';
-  h+=pmode==="d"?desk():mobl();
+  h+=pmode==="d"?desk():mobl(D,window.MB,pst,"spP");
   h+='<p class="mut spn">Live preview of unsaved settings. '+(pmode==="d"?"Click menus to open dropdowns and the top button to close the sidebar.":"Tap the sidebar button in the bottom menu to open it.")+'</p>';
   $("sePv").innerHTML=h;
 }
-function mobOpen(on){var f=$("spP");if(!f)return;pst.mop=on;f.classList.toggle("op",on);var k=f.querySelector(".sppb [data-pk]");if(k){k.querySelector("b").innerHTML=togI(D,on,true);k.setAttribute("aria-label",on?"Close sidebar":"Open sidebar")}}
+function mobOpen(on,cfg,st,pid){cfg=cfg||D;st=st||pst;var f=$(pid||"spP");if(!f)return;st.mop=on;f.classList.toggle("op",on);var k=f.querySelector(".sppb [data-pk]");if(k){k.querySelector("b").innerHTML=togI(cfg,on,true);k.setAttribute("aria-label",on?"Close sidebar":"Open sidebar")}}
 function demoMob(){pmode="m";pst.mop=false;draw();setTimeout(function(){mobOpen(true)},80)}
 /* ---------- validation + save ---------- */
 function validate(){
@@ -1980,18 +2005,20 @@ function mdraw0(){
   if(SB.device==="desktop")h+='<div class="sinfo">'+ic("info")+'<span>The Sidebar widget is set to Desktop only, so mobile visitors do not see this button. Change Device Targeting in the Sidebar widget to show it.</span></div>';
   h+='<div class="sgl">Mobile</div><div class="g3"><div>'+lab("Opening button",1,"Where the sidebar button sits in the mobile bottom menu")+'<div class="soc">'+opt3("mb","left",m.btn,"Left of bottom menu",'<span class="sdg"><em><u></u></em></span>')+opt3("mb","right",m.btn,"Right of bottom menu",'<span class="sdg"><em class="r"><u></u></em></span>')+'</div></div><div>'+lab("Button label",0,"Text under the button. Leave empty for icon only.")+'<input class="f" data-mp="label" value="'+esc(m.label||"")+'" placeholder="Menu"></div></div>';
   h+='<div style="margin-top:12px">'+lab("Sidebar opens from",1,"Direction the sidebar slides in from on mobile")+'<div class="soc" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+[["left","Left","l"],["right","Right","r"],["bottom","Bottom","b"],["top","Top","t"]].map(function(x){return opt3("mf",x[0],m.from,x[1],'<span class="sdg"><i class="'+x[2]+'"></i><em'+(m.btn==="right"?' class="r"':'')+'><u></u></em></span>')}).join("")+'</div></div>';
+  h+='<div style="margin-top:12px">'+lab("Sidebar view",1,"Side panel covers part of the screen. Full page covers the whole display.")+'<div class="soc">'+opt3("mv","drawer",m.view,"Side panel (part of the screen)",'<span class="sdg"><i class="l"></i></span>')+opt3("mv","full",m.view,"Full page",'<span class="sdg"><i class="a"></i></span>')+'</div></div>';
   h+='</div></div></div>'+DM.items.map(function(it,i){return '<div class="skr" data-mir="'+i+'"><span class="skn">'+(i+1)+'</span><div class="sk'+(it.on?"":" off")+'">'+mhead(it,i)+(ui[it.id]?mbody(it,i):'')+'</div></div>'}).join('')+(DM.items.length?'':'<div class="card mut" style="text-align:center">No items yet. Use Add Item.</div>')+'</div><aside class="spv" id="mbPv"></aside></div>';
   $("smb").innerHTML=h;mdrawPv();
 }
-function mbDemo(){mst.mop=false;mdraw();setTimeout(function(){mobOpen(true,SB,mst,"mpP")},80)}
+function mbDemo(show){mst.mop=false;mdraw();var far=show&&window.matchMedia("(max-width:1180px)").matches;if(far&&$("mpP"))$("mpP").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){mobOpen(true,SB,mst,"mpP")},far?500:80)}
 var RM=$("smb");
 RM.addEventListener("click",function(e){
   var t=e.target,c;
   if(t.closest("#mbBack")){closeMb();return}
   if(t.closest("#mbSave")){if(mval()){mdraw();toast("Fill in the highlighted fields to save");return}window.MB=MB=clone(DM);mdraw();toast("Mobile bottom menu saved. Press Publish to put it live.");return}
   if(t.closest("#mbDisc")){DM=clone(MB);merrs={};mst=mnew();mdraw();toast("Changes discarded");return}
-  if(c=t.closest("[data-mb]")){DM.btn=c.getAttribute("data-mb");mbDemo();return}
-  if(c=t.closest("[data-mf]")){DM.from=c.getAttribute("data-mf");mbDemo();return}
+  if(c=t.closest("[data-mb]")){DM.btn=c.getAttribute("data-mb");mbDemo(true);return}
+  if(c=t.closest("[data-mf]")){DM.from=c.getAttribute("data-mf");mbDemo(true);return}
+  if(c=t.closest("[data-mv]")){DM.view=c.getAttribute("data-mv");mbDemo(true);return}
   if(t.closest("#mbRst")){mst=mnew();mdrawPv();return}
   if(t.closest("[data-pk]")){mobOpen(!mst.mop,SB,mst,"mpP");return}
   if(c=t.closest("[data-pm]")){var mid=c.getAttribute("data-pm"),mi=SB.items.filter(function(x){return x.id===mid})[0];if(mi&&mi.subs.length){var now=mst.open[mid]!==undefined?mst.open[mid]:mi.exp;mst.open[mid]=!now}mdrawPv();return}
