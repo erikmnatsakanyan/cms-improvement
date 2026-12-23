@@ -665,8 +665,9 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 .hdadd:hover{background:#1f2a48}
 .hdnt{color:var(--gr)!important;font-weight:600}
 .pill.hdnw{background:#17351f;color:var(--gr)}
-.hdpv.st{position:sticky;top:50px;z-index:6}
-.hdpv{padding:12px;margin-bottom:6px;box-shadow:0 10px 24px rgba(10,14,28,.55)}
+.sel2.hded{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+.hded .spv{max-height:calc(100vh - 66px);overflow:auto}
+.hdpv{padding:12px;margin:0}
 .hdpv .spn{margin:8px 0 0;font-size:12px}
 .hdfw .phn{width:362px}
 .hdsc{position:relative;overflow:hidden}
@@ -925,7 +926,11 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 .ppgm{aspect-ratio:3/4;border-radius:10px;background:linear-gradient(150deg,#46345e,#1a1a28);display:flex;align-items:flex-end;padding:10px;color:#fff}</style>
 <style>.wgw:has([data-v=pp]){max-width:1280px}.ppsplit{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:14px;align-items:start}
 .ppsplit .g3{grid-template-columns:1fr 1fr}.ppsplit .sfcard{margin-left:0}.ppside{position:sticky;top:70px;min-width:0}.ppbar{display:flex;gap:6px;align-items:center;margin-bottom:8px}.ppbar .btn.on{background:#3f6fd8;color:#fff}
-#ppPrev.m1{max-width:390px;margin:0 auto}@media(max-width:1100px){.ppsplit{grid-template-columns:1fr}.ppside{position:static}}</style>
+#ppPrev.m1{max-width:390px;margin:0 auto}@media(max-width:1100px){.ppsplit{grid-template-columns:1fr}.ppside{position:static}}
+@media(max-width:1180px){.sel2.hded{grid-template-columns:minmax(0,1fr) minmax(0,42%)}.hded .spv{position:sticky}}
+@media(max-width:980px){.sel2.hded{grid-template-columns:1fr}.hded .spv{position:static;max-height:none}}</style>
+<style>.hxov{position:absolute;top:0;left:0;right:0;height:100vh;min-height:620px;background:rgba(0,0,0,.65);z-index:30}
+.hxp.pop{top:52px;left:50%;right:auto;translate:-50% 0;width:620px;max-width:calc(100% - 24px);max-height:480px;z-index:31}.hxp.pop.pm{top:56px}.hxp.pop .hxpb{flex:1;min-height:0;overflow:auto}.hxp.pop{max-height:310px}#fsw .hxp.pop{max-height:520px}.hxp.pop .hxgg{grid-template-columns:repeat(6,minmax(0,1fr))}.hxp.pop .hxgt{aspect-ratio:3/4;height:auto;font-size:10px}.hxp.pop.pm .hxgg{grid-template-columns:repeat(3,minmax(0,1fr))}</style>
 <div id="vcfg" style="display:none"><div class="wgw" id="wgw">
 <div class="tabs" id="gtabs"></div>
 <div id="swg">
@@ -2649,7 +2654,7 @@ var DEFS={
  acct:{show:"avatar",menu:{profile:true,wallet:true,history:true,bonuses:true}},
  bal:{cur:"USD",bonus:true,hide:true,multi:true,wal:{USD:true,EUR:true,INR:true,TRY:true}},
  lang:{show:"both"},
- search:{ic:{c:L("search"),o:null},ph:"header_search_placeholder",scope:"all",recent:true,popular:true,minc:"2",max:"6",mob:"full"},
+ search:{view:"drop",ic:{c:L("search"),o:null},ph:"header_search_placeholder",scope:"all",recent:true,popular:true,minc:"2",max:"6",mob:"full"},
  bonus:{ic:{c:L("gift"),o:null},badge:"count",tabs:{active:true,avail:true},prog:true,max:"5",all:"/bonuses",mob:"drop"},
  notif:{ic:{c:L("bell"),o:null},badge:"count",markall:true,cats:true,max:"5",all:"/notifications",mob:"drop"}};
 function mk(k,o){var x={id:nid(),k:k,on:true,dev:"all",vis:LOGIN[k]?"in":"always"},d=clone(DEFS[k]),p;for(p in d)x[p]=d[p];for(p in o||{})x[p]=o[p];return x}
@@ -2700,8 +2705,8 @@ function sres(it,q){
 function foot(it){return it.all?'<div class="hxpf"><button type="button" class="hxlk" data-hxgo="Opens '+esc(it.all)+'">'+esc(lt("header_view_all"))+'</button></div>':''}
 function popH(it,o){
   var k=it.k,h="";
-  if(k==="search"){var fs=o.mob&&it.mob==="full";
-    return (fs?ph(lt("header_search_title"),"",o):'')+'<div class="hxsi">'+svgp(ICONS.search)+'<input data-hxq="'+it.id+'" placeholder="'+esc(lt(it.ph))+'" value="'+esc(o.q)+'" aria-label="Search" autocomplete="off">'+(o.mob&&!fs?xb():'')+'</div><div class="hxpb" data-hxres>'+sres(it,o.q)+'</div>'}
+  if(k==="search"){var pp=it.view==="pop",fs=!pp&&o.mob&&it.mob==="full";
+    return (pp?'<div class="hxph"><b>'+esc(lt("header_search_title"))+'</b>'+xb()+'</div>':'')+(fs?ph(lt("header_search_title"),"",o):'')+'<div class="hxsi">'+svgp(ICONS.search)+'<input data-hxq="'+it.id+'" placeholder="'+esc(lt(it.ph))+'" value="'+esc(o.q)+'" aria-label="Search" autocomplete="off">'+(o.mob&&!fs&&!pp?xb():'')+'</div><div class="hxpb" data-hxres>'+sres(it,o.q)+'</div>'}
   if(k==="bonus"){
     var tabs=[];if(it.tabs.active)tabs.push("active");if(it.tabs.avail)tabs.push("avail");
     var cur=tabs.indexOf(o.btab)>-1?o.btab:tabs[0],av=avail(o),N=+it.max||5;
@@ -2735,12 +2740,25 @@ window.HDhtml=function(c,o){
     c.items[p].forEach(function(it){
       if(!shows(it,o))return;
       var off=(o.mob&&it.dev==="desktop")||(!o.mob&&it.dev==="mobile"),op=o.ed&&!off&&o.open===it.id,pp="";
-      if(op){var b=popH(it,o);if(b){var cl="hxp hxp-"+it.k+(o.anim?" an":"");if(o.mob)mp='<div class="'+cl+(it.mob==="full"?" fs":" mb")+'" role="dialog" aria-label="'+TN[it.k]+'">'+b+'</div>';else pp='<div class="'+cl+(p==="left"?" al":p==="center"?" ac":"")+'" role="dialog" aria-label="'+TN[it.k]+'">'+b+'</div>'}}
+      if(op){var b=popH(it,o);if(b){var cl="hxp hxp-"+it.k+(o.anim?" an":"");if(it.k==="search"&&it.view==="pop")mp='<div class="hxov" data-hxx></div><div class="'+cl+' pop'+(o.mob?' pm':'')+'" role="dialog" aria-modal="true" aria-label="Search">'+b+'</div>';else if(o.mob)mp='<div class="'+cl+(it.mob==="full"?" fs":" mb")+'" role="dialog" aria-label="'+TN[it.k]+'">'+b+'</div>';else pp='<div class="'+cl+(p==="left"?" al":p==="center"?" ac":"")+'" role="dialog" aria-label="'+TN[it.k]+'">'+b+'</div>'}}
       h+='<div class="hxw'+dc(it)+'">'+trig(it,o,op)+pp+'</div>';
     });
     h+='</div>'});
   return h+mp+'</div>';
 };
+/* pop-up search in the full-screen website preview */
+document.addEventListener("click",function(e){
+  var f=e.target.closest("#fsw");if(!f)return;
+  var hx=e.target.closest(".hx");if(!hx)return;
+  var li=!!f.querySelector('[data-li="1"].on'),mob=!!f.querySelector('[data-dv="m"].on');
+  function put(o){var d=document.createElement("div");d.innerHTML=HDhtml(window.HD,o);hx.replaceWith(d.firstChild)}
+  if(e.target.closest("[data-hxx]")){put({li:li,mob:mob});return}
+  var c=e.target.closest("[data-hxo]");if(!c)return;
+  var id=c.getAttribute("data-hxo"),it=[].concat(window.HD.items.left,window.HD.items.center,window.HD.items.right).filter(function(x){return x.id===id})[0];
+  if(!it||it.k!=="search"||it.view!=="pop")return;
+  put({li:li,mob:mob,ed:true,open:id,anim:true});
+  var q=f.querySelector("[data-hxq]");if(q){q.focus();q.oninput=function(){f.querySelector("[data-hxres]").innerHTML=sres(it,q.value)}}
+});
 RT.header=function(){return HDhtml(window.HD,{li:!!window.PV_LI})};
 
 /* ---------- editor ---------- */
@@ -2789,7 +2807,7 @@ function body(it,p,i){
   else if(k==="lang")h+='<div class="sgl">Display</div><div class="g3">'+sel(b+"show","Show",[["both","Flag and code"],["flag","Flag only"],["name","Flag and language name"]])+'</div>';
   else{
     h+='<div class="sgl">Icons '+FMTN+'</div><div class="g3">'+icf(b+"ic.c","Closed icon",0,"Shown while the dropdown is closed. Leave empty to use the default "+DEFI[k]+" icon.")+icf(b+"ic.o","Opened icon",0,"Shown while the dropdown is open. Falls back to the closed icon.")+'</div><div class="sgl">Dropdown</div><div class="g3">';
-    if(k==="search")h+=sel(b+"ph","Placeholder",keys(["header_search_placeholder"]),"Translation key shown in the empty search box")+sel(b+"scope","Search in",[["games","Games"],["all","Games and providers"]])+sel(b+"minc","Start searching after",[["1","1 character"],["2","2 characters"],["3","3 characters"]])+sel(b+"max","Results shown",[["3","3"],["6","6"],["9","9"],["12","12"]],"Most games listed in the dropdown")+sel(b+"mob","On mobile opens as",MOBP)+'</div>'+chk(b+"recent","Show recent searches","The player's last searches show before they type. Clicking one searches again.")+chk(b+"popular","Show popular games","Popular games show before the player types.");
+    if(k==="search")h+=sel(b+"view","Opens as",[["drop","Dropdown under the icon"],["pop","Pop-up in the middle of the screen"]])+sel(b+"ph","Placeholder",keys(["header_search_placeholder"]),"Translation key shown in the empty search box")+sel(b+"scope","Search in",[["games","Games"],["all","Games and providers"]])+sel(b+"minc","Start searching after",[["1","1 character"],["2","2 characters"],["3","3 characters"]])+sel(b+"max","Results shown",[["3","3"],["6","6"],["9","9"],["12","12"]],"Most games listed in the dropdown")+(it.view==="pop"?"":sel(b+"mob","On mobile opens as",MOBP))+'</div>'+chk(b+"recent","Show recent searches","The player's last searches show before they type. Clicking one searches again.")+chk(b+"popular","Show popular games","Popular games show before the player types.");
     else if(k==="bonus")h+=sel(b+"badge","Badge",[["count","Number of bonuses to claim"],["none","No badge"]],"Shown on the icon")+sel(b+"max","Bonuses listed",[["3","3"],["5","5"],["10","10"]])+inp(b+"all","View all link",0,"Leave empty to hide the link","/bonuses")+sel(b+"mob","On mobile opens as",MOBP)+'</div>'+chk(b+"tabs.active","Show Active tab","Bonuses the player has claimed.")+chk(b+"tabs.avail","Show Available tab","Bonuses the player can claim straight from the dropdown.")+er(b+"tabs")+chk(b+"prog","Show wagering progress","A progress bar shows how much is left to wager on each active bonus.",!it.tabs.active);
     else h+=sel(b+"badge","Badge",[["count","Unread count"],["dot","Dot"],["none","No badge"]],"Shown on the icon while there are unread notifications")+sel(b+"max","Notifications listed",[["3","3"],["5","5"],["10","10"]])+inp(b+"all","View all link",0,"Leave empty to hide the link","/notifications")+sel(b+"mob","On mobile opens as",MOBP)+'</div>'+chk(b+"markall","Show Mark all as read","A link at the top of the dropdown marks every notification as read.")+chk(b+"cats","Show category filters","All, Promotions and Account filters at the top of the list.");
   }
@@ -2797,18 +2815,17 @@ function body(it,p,i){
 }
 function acts(){var dt=dirty();return (dt?'<span class="pill w">Unsaved changes</span>':'')+'<span style="flex:1"></span>'+(dt?'<button class="btn sm" id="hdDisc">Discard</button>':'')+'<button class="hdadd" id="hdAdd">'+ic("plus")+'Add Item</button>'}
 function draw(){
-  var h='<div class="hded"><div class="seh"><button class="ib g" id="hdBack" aria-label="Back to widgets">'+ic("back")+'</button><b>Setup Header Widget</b><span id="hdAct" style="display:contents">'+acts()+'</span></div>';
-  h+='<div class="card hdpv" id="hdPv"></div>';
+  var h='<div class="sel2 hded"><div><div class="seh"><button class="ib g" id="hdBack" aria-label="Back to widgets">'+ic("back")+'</button><b>Setup Header Widget</b><span id="hdAct" style="display:contents">'+acts()+'</span></div>';
   POS.forEach(function(P){var p=P[0],a=D.items[p];
     h+='<div class="hdpos" data-pz="'+p+'"><svg class="ic" viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg>'+P[1]+'<span class="mut">'+a.length+' item'+(a.length===1?"":"s")+'</span></div>';
     a.forEach(function(it,i){h+='<div class="skr" data-ir="'+p+'.'+i+'"><span class="skn">'+(i+1)+'</span><div class="sk'+(it.on?"":" off")+'">'+head(it,p,i)+(ui[it.id]?body(it,p,i):'')+'</div></div>'});
     if(!a.length)h+='<div class="hdz" data-pz="'+p+'">No items. Drag an item here or use Add Item.</div>';
   });
-  h+='<div class="hdft"><button class="btn" id="hdCancel">Cancel</button><button class="btn p" id="hdSave"'+(dirty()?'':' disabled')+'>Save</button></div></div>';
+  h+='<div class="hdft"><button class="btn" id="hdCancel">Cancel</button><button class="btn p" id="hdSave"'+(dirty()?'':' disabled')+'>Save</button></div></div><aside class="spv"><div class="card hdpv" id="hdPv"></div></aside></div>';
   $("shd").innerHTML=h;drawPv();
 }
 function drawPv(){
-  var el=$("hdPv");if(!el)return;var mob=pmode==="m",RW=mob?375:1100,H=mob?560:400;el.classList.toggle("st",!mob&&!pvHide);
+  var el=$("hdPv");if(!el)return;var mob=pmode==="m",RW=mob?375:1100,H=mob?560:400;
   var h='<div class="spvh"><div class="seg"><button data-hm="d" class="'+(mob?"":"on")+'">'+ic("desk")+'Desktop</button><button data-hm="m" class="'+(mob?"on":"")+'">'+ic("phone")+'Mobile</button></div><div class="seg"><button data-hl="0" class="'+(pst.li?"":"on")+'">Logged out</button><button data-hl="1" class="'+(pst.li?"on":"")+'">Logged in</button></div><span style="flex:1"></span><button class="btn sm" id="hdRst" title="Close dropdowns and reset read notifications and claimed bonuses">'+ic("act")+'Reset preview</button><button class="btn sm" id="hdTg">'+ic(pvHide?"eye":"eyeoff")+(pvHide?"Show preview":"Hide preview")+'</button></div>';
   if(!pvHide){
     var o={};for(var k in pst)o[k]=pst[k];o.mob=mob;o.ed=true;
