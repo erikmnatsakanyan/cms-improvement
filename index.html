@@ -495,6 +495,7 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 .bwr.nw{animation:bwnw 1.4s ease-out}
 @keyframes bwnw{from{background:color-mix(in srgb,var(--ac,#e8452c) 34%,transparent)}}
 .bwov{position:absolute;inset:0;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:12px;z-index:5}
+.bwov:popover-open{position:fixed;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;overflow:auto}.bwov:popover-open .bwtc{margin:auto}
 .bwtc{width:100%;max-width:290px;background:#161110;border:1px solid #3a2d2a;border-radius:14px;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.6);color:#e6dfdb;font-size:12px}
 .bwtch{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .bwtch b{display:block;color:#fff;font-size:14px}
@@ -937,6 +938,7 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 <style>.hxov{position:absolute;top:0;left:0;right:0;height:100vh;min-height:620px;background:rgba(0,0,0,.65);z-index:30}
 .hxp.pop{top:52px;left:50%;right:auto;translate:-50% 0;width:620px;max-width:calc(100% - 24px);max-height:480px;z-index:31}.hxp.pop.pm{top:56px}.hxp.pop .hxpb{flex:1;min-height:0;overflow:auto}.hxp.pop{max-height:310px}#fsw .hxp.pop{max-height:520px}.hxp.pop .hxgg{grid-template-columns:repeat(6,minmax(0,1fr))}.hxp.pop .hxgt{aspect-ratio:3/4;height:auto;font-size:10px}.hxp.pop.pm .hxgg{grid-template-columns:repeat(3,minmax(0,1fr))}</style>
 <style>.hx:has(.hxp.side){z-index:40}#fsw .hx:has(.hxp.side){z-index:40}
+#fsw .hxov:popover-open{position:fixed;inset:0;width:100%;height:100%;min-height:0;max-width:none;max-height:none;margin:0;border:0;padding:0}#fsw .hxp.side:popover-open{position:fixed;inset:0 0 0 auto;height:100%;max-height:none;max-width:100%;margin:0;padding:0;border-width:0 0 0 1px;color:#e6dfdb}
 .hxp.side{top:0;right:0;left:auto;translate:none;width:400px;height:640px;max-height:none;margin:0;border-radius:0;border-width:0 0 0 1px;background:#110d0d;z-index:31}
 .pvc.mob .hxp.side{width:100%;border:0}.hxp.side.an{animation:hxside .2s ease-out}@keyframes hxside{from{transform:translateX(100%)}}@media(prefers-reduced-motion:reduce){.hxp.side.an{animation:none}}
 .hxsh{display:flex;align-items:center;gap:9px;padding:16px;border-bottom:1px solid #2a2220;flex:none}.hxsh>svg{color:var(--ac,#e8452c)}.hxsh b{color:#fff;font-size:14px}.hxsh span{border:1px solid var(--ac,#e8452c);color:var(--ac,#e8452c);border-radius:99px;padding:1px 9px;font-size:11px}.hxsh u{flex:1;text-decoration:none}.hxp .hxsh button{background:none;border:0;color:#8a817d;cursor:pointer;font-size:17px;padding:0 3px}
@@ -2179,6 +2181,8 @@ function openTip(bw,name){
   if(!li)h+='<p style="margin:0 0 12px;color:#bfb6b2">Sign in to send '+esc(name)+' a tip from your balance.</p><button type="button" class="bwsd" data-bwsign>Sign In</button>';
   else h+='<label>Tip amount</label><div class="bwam"><span>'+esc(bw.getAttribute("data-cur"))+'</span><input type="number" inputmode="decimal" step="0.01" min="'+mn+'" max="'+mx+'" value="'+(ch[0]||mn)+'" data-bwin aria-label="Tip amount"></div>'+(ch.length?'<div class="bwch">'+ch.map(function(n,j){return '<button type="button" data-bwc="'+n+'" class="'+(j?"":"on")+'">'+esc(fm(bw,n).replace(/\.00$/,""))+'</button>'}).join("")+'</div>':'<div style="height:8px"></div>')+'<p class="bwtn">Min '+fm(bw,mn)+' · Max '+fm(bw,mx)+' · Your balance '+fm(bw,BAL)+'</p><div class="bwte" data-bwerr></div><button type="button" class="bwsd" data-bwsend="'+esc(name)+'">Send tip</button>';
   o.innerHTML=h+'</div>';bw.appendChild(o);
+  /* top layer: the widget box can no longer cut the popup off */
+  if(o.showPopover){o.setAttribute("popover","manual");o.showPopover()}
 }
 function openProfile(bw,el){
   var n=el.getAttribute("data-bwu"),bot=el.hasAttribute("data-bot"),r=rng(hs(n)),o=document.createElement("div");o.className="pfov";
@@ -2856,7 +2860,9 @@ function fsPut(f){
   var hx=f.querySelector(".hx");if(!hx)return;var keepY=(f.querySelector(".hxp.side .hxpb")||{}).scrollTop||0;var st=fsState(f),o={};for(var k in st)o[k]=st[k];
   o.li=!!f.querySelector('[data-li="1"].on');o.mob=!!f.querySelector('[data-dv="m"].on');o.ed=true;
   var d=document.createElement("div");d.innerHTML=HDhtml(window.HD,o);hx.replaceWith(d.firstChild);st.anim=false;
-  var sp=f.querySelector(".hxp.side");if(sp){var fb=f.querySelector(".fsh .fb"),si=sp.closest(".si"),m=si&&/scale\(([\d.]+)\)/.exec(si.style.transform),ht=Math.round(fb.clientHeight/(m?+m[1]:1));fb.scrollTop=0;sp.style.height=ht+"px";sp.previousSibling.style.height=ht+"px";sp.previousSibling.style.minHeight="0";sp.querySelector(".hxpb").scrollTop=keepY}
+  var sp=f.querySelector(".hxp.side");if(sp){var fb=f.querySelector(".fsh .fb"),si=sp.closest(".si"),m=si&&/scale\(([\d.]+)\)/.exec(si.style.transform),ht=Math.round(fb.clientHeight/(m?+m[1]:1));fb.scrollTop=0;sp.style.height=ht+"px";sp.previousSibling.style.height=ht+"px";sp.previousSibling.style.minHeight="0";sp.querySelector(".hxpb").scrollTop=keepY;
+    /* desktop: pin the panel and its backdrop to the whole screen, however far the page is scrolled */
+    if(!o.mob&&sp.showPopover)[sp.previousSibling,sp].forEach(function(x){x.setAttribute("popover","manual");x.showPopover();x.style.height="";x.style.minHeight=""});sp.querySelector(".hxpb").scrollTop=keepY}
 }
 function fsFocus(f){var q=f.querySelector("[data-hxq]");if(q){q.focus({preventScroll:true});q.setSelectionRange(q.value.length,q.value.length)}}
 function fsMsg(f,tx){var hx=f.querySelector(".hx"),m=document.createElement("div");m.className="bwmsg";m.textContent=tx;hx.appendChild(m);setTimeout(function(){m.remove()},2400)}
