@@ -3524,7 +3524,7 @@ function side(){
   function sb(a){return '<div class="sbs">'+a.map(function(x){return '<div class="sb'+(x[2]?" on":"")+'"'+(x[1]?' data-go="'+x[1]+'"':'')+'>'+x[0]+'</div>'}).join("")+'</div>'}
   var h='<div class="logo"><b>'+ic("logo")+'</b><span class="tx">RIVONYX</span><button class="cb" id="colB" aria-label="Collapse menu">'+ic("chevl")+'</button></div>';
   h+=n("dash","Dashboard")+n("users","Users")+n("user","Players",1,"nt",nt,nt)+(nt?sb([["Player List"],["Custom Notifications","nt",1]]):"")+n("card","Payment Gateway",1)+n("wallet","Financial",1)+n("chart","B2C Reports",1);
-  h+=n("case","Partnership",1,"cw",cw,cw)+(cw?sb([["Partner Groups"],["Partners"],["Websites","cw",view==="cw"],["Bets & Winners","bw",view==="bw"],["Providers page","pv",view==="pv"],["Restriction Reasons"]]):"");
+  h+=n("case","Partnership",1,"cw",cw,cw)+(cw?sb([["Partner Groups"],["Partners"],["Websites","cw",view==="cw"],["Bets & Winners","bw",view==="bw"],["Restriction Reasons"]]):"");
   h+=n("box","Products",1)+n("act","Activity",1)+n("gift","Bonuses",1);
   h+=n("layout","CMS",1,"cont",cms,cms)+(cms?sb([["Website Content","cont",view==="cont"],["Website Configuration","cfg",view==="cfg"],["Website SEO","ph1",view==="ph"],["User Account","ph2"]]):"");
   h+=n("globe","Global",1)+n("exch","Exchanger",1)+n("chat","Transactional Notifications",1)+n("crm","CRM",1)+n("link","Affiliate",1);
@@ -3590,7 +3590,6 @@ function go(v,s){
   ["vcont","vcfg","vcw","vph","vnt","vbw","vpv"].forEach(function(i){$(i).style.display="none"});
   $({cont:"vcont",cfg:"vcfg",cw:"vcw",ph:"vph",nt:"vnt",bw:"vbw",pv:"vpv"}[view]).style.display="";
   side();hdr();tabs();bc();
-  if(view==="pv"){$("vpv").innerHTML=PVui();return}
   if(view==="cont"){
     $("sbn").style.display=sub==="bn"?"":"none";$("str").style.display=sub==="tr"?"":"none";$("scp").style.display=(sub==="bn"||sub==="tr")?"none":"";
     if(sub==="bn")M_bn();else if(sub==="tr")M_tr();else $("scp").innerHTML='<div class="card mut">'+CT.filter(function(c){return c[0]===sub})[0][1]+' uses the same list pattern as Banners and is not part of this prototype.</div>';
@@ -3649,14 +3648,13 @@ function sfRow(){
     else h+='<div class="spx" style="width:calc('+w+' - 8px)"><span style="opacity:.6">'+(it.pt!=="label"?'⌕ ':'')+(it.pt!=="icon"?esc((TK.filter(function(t){return t[0]===it.txt})[0]||["","Search"])[1]):'')+'</span></div>'});
   return '<div class="sprow">'+h+'</div>';
 }
-function botN(n){var b=window.PPD.bots,c=b.on&&b.sel[n];if(!c)return"";var lo=Math.max(0,+c.min||0),hi=Math.max(lo,+c.max||0),h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;var v=lo+h%(hi-lo+1);return v?' <em class="ppb">+'+v+' bots</em>':""}
 RT.search=function(){return sfRow()};
 RT.provpage=function(){
   var p=window.PPD,a=p.list.map(function(it){return PK(it.n)});
   function to(n){var it=p.list.filter(function(o){return o.n===n})[0];return it&&it.to?PGS.filter(function(g){return g.r===it.to})[0]||null:null}
   if(p.sort==="games")a.sort(function(x,y){return y[2]-x[2]});if(p.sort==="players")a.sort(function(x,y){return y[3]-x[3]});if(p.sort==="name")a.sort(function(x,y){return x[0]<y[0]?-1:1});
   var grid=p.style==="grid",go=p.click!=="none";
-  function info(x){return (p.games?'<span>'+x[2].toLocaleString("en-US")+' games</span>':'')+(p.players?'<span class="ppl"><u></u><i'+(p.live?' data-live="'+x[3]+'"':'')+'>'+x[3].toLocaleString("en-US")+'</i> playing'+botN(x[0])+'</span>':'')}
+  function info(x){return (p.games?'<span>'+x[2].toLocaleString("en-US")+' games</span>':'')+(p.players?'<span class="ppl"><u></u><i'+(p.live?' data-live="'+x[3]+'"':'')+'>'+x[3].toLocaleString("en-US")+'</i> playing</span>':'')}
   return tt(p.title||"Providers")+'<div class="ppwrap"><div class="ppg'+(grid?' lg':'')+'" style="--dc:'+p.dc+';--mc:'+p.mc+';--hv:'+esc(p.hover)+'">'+a.map(function(x){
     var open='<div class="ppc'+(go?' go" tabindex="0" role="link" data-prov="'+esc(x[0])+'" data-n="'+x[2]+(to(x[0])?'" data-to="'+esc(to(x[0]).t)+'" data-route="'+esc(to(x[0]).r):''):'')+'">',over=p.click==="games"?'<span class="ppv">'+(to(x[0])?'Open '+esc(to(x[0]).t):'View games')+' →</span>':'';
     if(grid)return open+(window.RGS_LOGOS[x[0]]?'<img src="'+esc(window.RGS_LOGOS[x[0]])+'" alt="'+esc(x[0])+'">':'<b class="ppw">'+esc(x[0])+'</b>')+info(x)+over+'</div>';
@@ -3703,23 +3701,22 @@ window.PPui=function(){
    +'<div class="ppsplit"><div><div class="card sfcard" style="padding:18px"><p class="mut" style="margin:0 0 14px">Shows the providers you add as cards on the Providers page. Put a Search Filter widget above it for search and filtering.</p><div class="g3">'
    +sel("title","Page heading",[["Providers","Providers"],["All providers","All providers"]],e("title"),1)+sel("style","Card style",[["grid","Logo grid"],["cards","Detail cards"]],e("style"),1)+(p.style==="grid"?"":sel("disp","Provider Display",[["logo","Provider Logo"],["icon","Provider Icon"]],e("disp"),1))+sel("sort","Sort providers by",[["order","Order in the list"],["name","Name"],["games","Most games"],["players","Most players now"]],e("sort"),1)
    +sel("dc","Cards per row on desktop",["3","4","5","6"],e("dc"),1)+sel("mc","Cards per row on mobile",["1","2","3"],e("mc"),1)+sel("click","When a card is clicked",[["games","Redirect, with “View games” on hover"],["hover","Redirect, hover effect only"],["none","Do nothing"]],e("click"),1)+(p.click!=="none"?'<div class="sfg"><label>Hover colour</label><input type="color" class="f" data-sp="hover" value="'+esc(p.hover)+'" aria-label="Hover colour" style="height:38px;padding:4px"></div>':'')+'</div>'
-   +(p.style==="grid"?'<p class="mut" style="margin:18px 0 0">Provider logos come from the RGS. A provider with no logo there shows its name.</p>':'')+plist(p)+('<div class="sgl" style="margin-top:18px">On each card</div>'+cb("games","Games count","How many games the provider has",p.games)+cb("players","Players now","How many players are playing that provider right now",p.players)+(p.players?cb("live","Live updates","The players number refreshes on its own",p.live):''))+'</div><div class="sinfo" style="margin:0 18px"><span>Bot live players are set in Partnership › Providers page. <a data-pvgo style="cursor:pointer;color:var(--ac2,#6c9cff)">Open setup</a></span></div></div><div class="ppside"><div class="ppbar"><b>Preview</b><span style="flex:1"></span><button type="button" class="btn sm" data-ppm="d">Desktop</button><button type="button" class="btn sm" data-ppm="m">Mobile</button></div><div id="ppPrev"></div></div></div></div>';
+   +(p.style==="grid"?'<p class="mut" style="margin:18px 0 0">Provider logos come from the RGS. A provider with no logo there shows its name.</p>':'')+plist(p)+('<div class="sgl" style="margin-top:18px">On each card</div>'+cb("games","Games count","How many games the provider has",p.games)+cb("players","Players now","How many players are playing that provider right now",p.players)+(p.players?cb("live","Live updates","The players number refreshes on its own",p.live):''))+'</div>'+ppBots(p)+'</div><div class="ppside"><div class="ppbar"><b>Preview</b><span style="flex:1"></span><button type="button" class="btn sm" data-ppm="d">Desktop</button><button type="button" class="btn sm" data-ppm="m">Mobile</button></div><div id="ppPrev"></div></div></div></div>';
 };
 /* ===== Partnership > Providers page ===== */
 var pvq="";
-window.PVui=function(){
-  var p=window.PPD,b=p.bots,names=PROV.map(function(x){return x[0]}),vis=names.filter(function(n){return !pvq||n.toLowerCase().indexOf(pvq.toLowerCase())>-1}),sl=Object.keys(b.sel),
-  h='<div data-v="pv"><div class="cn"><div class="h1"><b>Partnership <span style="color:var(--mu)">/</span> Providers page</b></div><p class="mut" style="margin:6px 0 16px">Bot players apply to every website. How the provider cards look is set on the widget in CMS › Website Configuration › Widgets.</p>'
-   +'<div class="card sfcard" style="margin-left:0;padding:18px"><b style="font-size:14px">Bot live players</b><p class="mut" style="margin:6px 0 0">Add bot players to the live count of the providers you choose. Cards show them separately, as “+N bots”, next to the real players.</p>'
-   +cb("bots.on","Add bot live players","Turn on to choose providers",b.on)+(p.players?"":'<p class="bwsec">“Players now” is off on the CMS widget, so visitors don’t see these numbers.</p>');
+function ppBots(p){
+  var b=p.bots,names=p.list.map(function(x){return x.n}),vis=names.filter(function(n){return !pvq||n.toLowerCase().indexOf(pvq.toLowerCase())>-1}),sl=names.filter(function(n){return b.sel[n]}),
+  h='<div id="ppBots" class="card sfcard" style="margin-left:0;padding:18px;margin-top:14px"><b style="font-size:14px">Bot live players</b><p class="mut" style="margin:6px 0 0">Bot ranges for the providers you choose. They aren’t shown on the cards; the playing number counts real players only.</p>'
+   +cb("bots.on","Add bot live players","Choose from the providers in this widget",b.on)+(p.players?"":'<p class="bwsec">“Players now” is off, so visitors don’t see these numbers.</p>');
   if(b.on){
     h+='<div style="display:flex;gap:10px;align-items:center;margin:14px 0 8px"><input class="f" id="pvq" placeholder="Search providers" value="'+esc(pvq)+'" style="max-width:260px"><label class="sck" style="margin:0"><input type="checkbox" data-pvall'+(vis.length&&vis.every(function(n){return b.sel[n]})?" checked":"")+'><span><b>Select all'+(pvq?" shown":"")+'</b></span></label><span class="mut">'+sl.length+' of '+names.length+' selected</span></div><div class="fdc">'
      +vis.map(function(n){return '<label><input type="checkbox" data-pvp="'+esc(n)+'"'+(b.sel[n]?" checked":"")+'><span>'+esc(n)+'</span></label>'}).join("")+'</div>';
     if(sl.length)h+='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><span>Same range for selected</span><input class="f" type="number" min="0" id="pvbmin" placeholder="From" aria-label="Bots from" style="max-width:100px"><input class="f" type="number" min="0" id="pvbmax" placeholder="To" aria-label="Bots to" style="max-width:100px"><button class="btn sm" data-pvbulk>Apply to '+sl.length+'</button></div>';
-    if(sl.length)h+='<table class="tb sft" style="margin-top:12px"><thead><tr><th>Provider</th><th>Real players now</th><th>Bots from</th><th>Bots to</th></tr></thead><tbody>'+names.filter(function(n){return b.sel[n]}).map(function(n){var c=b.sel[n],bad=!(+c.min>=0)||!(+c.max>=+c.min);return '<tr><td>'+esc(n)+'</td><td>'+PK(n)[3].toLocaleString("en-US")+'</td><td><input class="f'+(bad?" er":"")+'" type="number" min="0" data-pvr="'+esc(n)+':min" value="'+esc(c.min)+'" style="max-width:110px"></td><td><input class="f'+(bad?" er":"")+'" type="number" min="0" data-pvr="'+esc(n)+':max" value="'+esc(c.max)+'" style="max-width:110px">'+(bad?'<small class="er">Must be at least the first number</small>':'')+'</td></tr>'}).join("")+'</tbody></table>';
+    if(sl.length)h+='<table class="tb sft" style="margin-top:12px"><thead><tr><th>Provider</th><th>Real players now</th><th>Bots from</th><th>Bots to</th></tr></thead><tbody>'+names.filter(function(n){return b.sel[n]}).map(function(n){var c=b.sel[n],bad=!(+c.min>=0)||!(+c.max>=+c.min);return '<tr><td>'+esc(n)+'</td><td>'+PK(n)[3].toLocaleString("en-US")+'</td><td><input class="f'+(bad?" er":"")+'" type="number" min="0" data-pvr="'+esc(n)+':min" value="'+esc(c.min)+'" style="max-width:76px"></td><td><input class="f'+(bad?" er":"")+'" type="number" min="0" data-pvr="'+esc(n)+':max" value="'+esc(c.max)+'" style="max-width:76px">'+(bad?'<small class="er">Must be at least the first number</small>':'')+'</td></tr>'}).join("")+'</tbody></table>';
   }
-  return h+'</div><div class="tha" style="margin-top:14px"><span class="mut">Bots always show with a label. They are never mixed into the real count.</span><span style="flex:1"></span><button class="btn p" data-pvs>Save</button></div></div></div>';
-};
+  return h+'</div>';
+}
 /* ===== Pages tab ===== */
 var PGS=[["Home","/","Same Tab","23/11/2026 13:52:33",1,1],["Live Casino","/live-casino","Same Tab","11/12/2026 11:46:37",1],["Casino","/casino","Same Tab","11/12/2026 11:46:50",1],["Crash Games","/crash-games","Same Tab","11/12/2026 11:47:05",1],["Providers","/providers","Same Tab","22/12/2026 10:05:12",1],["Login","/login","Modal","11/12/2026 11:54:49",1],["Registration","/registration","Modal","11/12/2026 11:56:31",1],["Promotions","/promotions","Same Tab","11/12/2026 11:59:51",1],["About Company","/about-tahminla","Same Tab","15/12/2026 09:43:31",1],["Responsible Gaming","/responsible-gaming","Same Tab","15/12/2026 09:43:35",1],["Cookies Policy","/cookies-policy","Same Tab","15/12/2026 09:43:39",1],["Contact Us","/contact-us","Same Tab","15/12/2026 09:43:47",1],["Privacy Policy","/privacy-policy","Same Tab","15/12/2026 09:43:27",1],["Rules","/rules","Same Tab","15/12/2026 09:43:50",1],["Terms And Conditions","/terms-and-conditions","Same Tab","15/12/2026 09:43:54",1]].map(function(r){return {t:r[0],r:r[1],m:r[2],u:r[3],on:r[4]!==0,home:!!r[5]}});
 var pq="",psk="",pdir=1,pcr=false,pmenu=null;
@@ -3734,17 +3731,17 @@ window.PAGESui=function(){
    +(pcr?'<div style="display:flex;gap:10px;padding:0 14px 14px;align-items:flex-start"><input class="f" id="pgt" placeholder="Title" style="max-width:240px"><input class="f" id="pgr" placeholder="/route" style="max-width:240px"><button class="btn p" data-pcs>Create</button><button class="btn" data-pcx>Cancel</button><small class="er" id="pge"></small></div>':'')
    +'<div style="overflow:auto"><table class="tb"><thead><tr>'+th("t","Title")+th("r","Route")+th("m","Open Mode")+th("u","Updated At")+th("on","Status")+'<th style="text-align:center">Actions</th></tr></thead><tbody id="pgb">'+ptable()+'</tbody></table></div><div style="padding:12px 14px;color:var(--mu);text-align:right">'+PGS.length+' pages · 30 per page</div></div>';
 };
-/* ===== Providers page events ===== */
-var pvr=document.getElementById("vpv");
-function pvd(){pvr.innerHTML=PVui()}
-pvr.addEventListener("change",function(e){var t=e.target,p=t.getAttribute("data-sp"),b=window.PPD.bots;
-  if(p){var o=window.PPD,k=p.split(".");if(k.length>1)o[k[0]][k[1]]=t.checked;else o[p]=t.type==="checkbox"?t.checked:t.value;pvd();return}
-  if(t.hasAttribute("data-pvall")){PROV.map(function(x){return x[0]}).filter(function(n){return !pvq||n.toLowerCase().indexOf(pvq.toLowerCase())>-1}).forEach(function(n){if(t.checked){if(!b.sel[n])b.sel[n]={min:"20",max:"80"}}else delete b.sel[n]});pvd();return}
-  var n=t.getAttribute("data-pvp");if(n!==null){if(t.checked)b.sel[n]=b.sel[n]||{min:"20",max:"80"};else delete b.sel[n];pvd();return}
-  n=t.getAttribute("data-pvr");if(n){var q=n.split(":");b.sel[q[0]][q[1]]=t.value;pvd()}
+/* ===== bot player events (widget editor) ===== */
+function ppd(){document.getElementById("sgp").innerHTML=PPui()}
+document.addEventListener("change",function(e){var t=e.target;if(!t.closest||!t.closest("#ppBots"))return;var b=window.PPD.bots,n;
+  if(t.hasAttribute("data-pvall")){window.PPD.list.map(function(x){return x.n}).filter(function(n){return !pvq||n.toLowerCase().indexOf(pvq.toLowerCase())>-1}).forEach(function(n){if(t.checked){if(!b.sel[n])b.sel[n]={min:"20",max:"80"}}else delete b.sel[n]});ppd();return}
+  n=t.getAttribute("data-pvp");if(n!==null){if(t.checked)b.sel[n]=b.sel[n]||{min:"20",max:"80"};else delete b.sel[n];ppd();return}
+  n=t.getAttribute("data-pvr");if(n){var q=n.split(":");b.sel[q[0]][q[1]]=t.value;ppd()}
 });
-pvr.addEventListener("input",function(e){if(e.target.id==="pvq"){pvq=e.target.value;var x=e.target,st=x.selectionStart;pvd();var y=document.getElementById("pvq");y.focus();y.setSelectionRange(st,st)}});
-pvr.addEventListener("click",function(e){if(e.target.closest("[data-pvbulk]")){var lo=document.getElementById("pvbmin").value,hi=document.getElementById("pvbmax").value;if(lo===""||hi===""||+lo<0||+hi<+lo){toast("Enter From and To, with To at least From");return}Object.keys(PPD.bots.sel).forEach(function(n){PPD.bots.sel[n]={min:lo,max:hi}});pvd();return}if(e.target.closest("[data-pvs]")){var bad=Object.keys(PPD.bots.sel).some(function(n){var c=PPD.bots.sel[n];return !(+c.min>=0)||!(+c.max>=+c.min)});if(PPD.bots.on&&!Object.keys(PPD.bots.sel).length){toast("Choose at least one provider for the bot players");return}if(bad){toast("Fix the bot ranges to save");return}toast("Saved. It reaches the website with the next Publish.")}});
+document.addEventListener("input",function(e){if(e.target.id==="pvq"){pvq=e.target.value;var st=e.target.selectionStart;ppd();var y=document.getElementById("pvq");y.focus();y.setSelectionRange(st,st)}});
+document.addEventListener("click",function(e){if(!e.target.closest("[data-pvbulk]"))return;var lo=document.getElementById("pvbmin").value,hi=document.getElementById("pvbmax").value;
+  if(lo===""||hi===""||+lo<0||+hi<+lo){toast("Enter From and To, with To at least From");return}
+  window.PPD.list.forEach(function(x){if(window.PPD.bots.sel[x.n])window.PPD.bots.sel[x.n]={min:lo,max:hi}});ppd()});
 /* ===== events ===== */
 var root=document.getElementById("sgp"); 
 function redraw(){var v=root.firstElementChild&&root.firstElementChild.dataset.v;root.innerHTML=v==="sf"?SFui():v==="pp"?PPui():PAGESui();if(window.PVrefresh)window.PVrefresh()}
@@ -3773,8 +3770,7 @@ root.addEventListener("click",function(e){
   if(x=c("data-pp")){var q=x.getAttribute("data-pp").split(/:(.+)/);SFD.items[q[0]].provs.push(q[1]);redraw();return}
   if(x=c("data-sr")){var q=x.getAttribute("data-sr").split(":");SFD.items[q[0]].provs.splice(+q[1],1);sfSel={};redraw();return}
   if(x=c("data-sbd")){var i=+x.getAttribute("data-sbd"),s=sfSel[i]||[];SFD.items[i].provs=SFD.items[i].provs.filter(function(_,j){return s.indexOf(j)<0});sfSel={};redraw();return}
-  if(c("data-ps")){toast("Saved. It reaches the website with the next Publish.");return}
-  if(c("data-pvgo")){window.ED2=null;GO("pv");return}
+  if(c("data-ps")){var bt=window.PPD.bots,sel=window.PPD.list.filter(function(x){return bt.sel[x.n]});if(bt.on&&!sel.length){toast("Choose at least one provider for the bot players");return}if(bt.on&&sel.some(function(x){var v=bt.sel[x.n];return !(+v.min>=0)||!(+v.max>=+v.min)})){toast("Fix the bot ranges to save");return}toast("Saved. It reaches the website with the next Publish.");return}
   if(c("data-ss")){var bad=SFD.items.some(function(it){return it.k==="filter"?!(it.ph&&it.size&&it.disp):!(it.pt&&it.size&&it.icon!==undefined&&(it.pt==="icon"||it.txt)&&(it.pt==="label"||it.icon))});if(bad){toast("Fill in the required fields to save");return}toast("Saved. It reaches the website with the next Publish.");return}
   if(x=c("data-pk")){var k=x.getAttribute("data-pk");if(psk===k)pdir=-pdir;else{psk=k;pdir=1}redraw();return}
   if(c("data-pc")){pcr=true;redraw();return}
