@@ -1341,6 +1341,13 @@ window.M_tr=draw;
 </script>
 
 <script>
+var SK={h:["Headings",{modern:["Modern","'Montserrat',sans-serif","normal"],sporty:["Sporty","'Kanit',sans-serif","italic"],strong:["Strong","'Inter',sans-serif","normal"],tall:["Tall","'Oswald',sans-serif","normal"],wide:["Wide","'Unbounded',sans-serif","normal"],classic:["Classic","'Playfair Display',serif","normal"]}],c:["Corners",{sharp:["Sharp",0],soft:["Soft",10],round:["Round",22]}],b:["Buttons",{filled:["Filled"],gradient:["Gradient"],outline:["Outline"]}],g:["Game cards",{tall:["Tall","3/4",4],square:["Square","1/1",3],wide:["Wide","16/10",2]}]};
+function btnCss(b){return b==="outline"?"background:transparent!important;border:2px solid var(--ac,var(--pr))!important":b==="gradient"?"background:linear-gradient(100deg,color-mix(in srgb,var(--ac,var(--pr)) 60%,#000),var(--ac,var(--pr)))!important;border:0!important":"background:var(--ac,var(--pr))!important;border:0!important"}
+function skinUI(v){return '<div class="card" style="margin-bottom:14px"><b>Fonts and shapes</b>'+Object.keys(SK).map(function(k){return '<div style="margin-top:12px">'+SK[k][0]+'</div><div class="sko">'+Object.keys(SK[k][1]).map(function(n){var o=SK[k][1][n],d=k==="h"?'<span class="aa" style="font-family:'+o[1]+';font-style:'+o[2]+';font-weight:800">Aa</span>':k==="c"?'<span class="cn" style="border-radius:'+o[1]+'px"></span>':k==="b"?'<span style="padding:5px 14px;color:#fff;border-radius:'+SK.c[1][v.c][1]+'px;'+btnCss(n)+'">Deposit</span>':'<span class="gc">'+Array(o[2]+1).join('<i style="width:'+(n==="tall"?14:n==="square"?20:34)+'px;aspect-ratio:'+o[1]+'"></i>')+'</span>';return '<button type="button" data-sk="'+k+':'+n+'" aria-pressed="'+(v[k]===n)+'" class="'+(v[k]===n?"on":"")+'">'+d+'<b>'+o[0]+'</b></button>'}).join("")+'</div>'}).join("")+'</div>'}
+function skinCss(v){var e=document.getElementById("skinCss");if(!e){e=document.createElement("style");e.id="skinCss";document.body.appendChild(e)}var h=SK.h[1][v.h],r=SK.c[1][v.c][1];
+e.textContent=".pvt,.ppw,.prc{font-family:"+h[1]+"!important;font-style:"+h[2]+"}.ppc,.pvtile,.ppgm,.crc,.prc,.hxbtn{border-radius:"+r+"px!important}.pvtile,.crc,.ppgm{aspect-ratio:"+SK.g[1][v.g][1]+"!important;min-height:0!important}.hxbtn{"+btnCss(v.b)+"}"}
+</script>
+<script>
 /* ===== Configuration: Widgets (per page) + preview ===== */
 (function(){
 var ACC=["#e8452c","#d9822b","#7a4fd6","#1f9aa8","#2e8b57"];
@@ -1433,7 +1440,7 @@ $("pts").addEventListener("click",function(e){var b=e.target.closest("[data-pg]"
 $("pl").onclick=function(){$("pts").scrollLeft-=200};$("pr2").onclick=function(){$("pts").scrollLeft+=200};
 $("wl").addEventListener("click",function(e){
   var rp=e.target.closest("[data-rp]");if(rp){replayIntro(rp.getAttribute("data-rp"));return}
-  var ed=e.target.closest("[data-ed]");if(ed){if(ed.getAttribute("data-ed")==="cr"){openCr(ed.getAttribute("data-eid"),ed.getAttribute("data-en"),ed.getAttribute("data-et"));return}if(ed.getAttribute("data-ed")==="header")openHd();else if(ed.getAttribute("data-ed")==="banner")openBn(ed.getAttribute("data-eid"),ed.getAttribute("data-en"));else if(ed.getAttribute("data-ed")==="bets")openBw(ed.getAttribute("data-eid"),ed.getAttribute("data-en"));else if(ed.getAttribute("data-ed")==="intro")openIn();else if(ed.getAttribute("data-ed")==="mobile")openMb();else if(ed.getAttribute("data-ed")==="search"||ed.getAttribute("data-ed")==="provpage")openEd2(ed.getAttribute("data-ed"));else openSb();return}
+  var ed=e.target.closest("[data-ed]");if(ed){if(ed.getAttribute("data-ed")==="cr"){openCr(ed.getAttribute("data-eid"),ed.getAttribute("data-en"),ed.getAttribute("data-et"));return}if(ed.getAttribute("data-ed")==="header")openHd();else if(ed.getAttribute("data-ed")==="banner")openBn(ed.getAttribute("data-eid"),ed.getAttribute("data-en"));else if(ed.getAttribute("data-ed")==="bets")openBw(ed.getAttribute("data-eid"),ed.getAttribute("data-en"));else if(ed.getAttribute("data-ed")==="intro")openIn();else if(ed.getAttribute("data-ed")==="mobile")openMb();else if(ed.getAttribute("data-ed")==="search"||ed.getAttribute("data-ed")==="provpage"||ed.getAttribute("data-ed")==="product")openEd2(ed.getAttribute("data-ed"));else openSb();return}
   var sw=e.target.closest("[data-sw]");
   if(sw){var id=sw.getAttribute("data-sw"),x=items().filter(function(y){return y.id===id})[0];x.on=!x.on;drawList();drawPrev(id);return}
   var kb=e.target.closest("[data-kb]");
@@ -1442,7 +1449,7 @@ $("wl").addEventListener("click",function(e){
     el.onclick=function(ev){var a=ev.target.closest("[data-a]");if(!a)return;closePop();var k=a.getAttribute("data-a");
       if(k==="pv"){if(!pvOn)setPv(true);drawPrev(id2);setTimeout(function(){hv(id2)},0)}
       else if(k==="rp")replayIntro(id2);
-      else if(k==="ed"){if(x2.t==="header")openHd();else if(x2.t==="sidebar")openSb();else if(x2.t==="mobile")openMb();else if(x2.t==="bets")openBw(x2.id,x2.n);else if(x2.t==="banner")openBn(x2.id,x2.n);else if(x2.t==="intro")openIn();else if(x2.t==="search"||x2.t==="provpage")openEd2(x2.t);else if(x2.t==="game"||x2.t==="promotion"||x2.t==="collection")openCr(x2.id,x2.n,x2.t);else toast("Edit widget (prototype)")}
+      else if(k==="ed"){if(x2.t==="header")openHd();else if(x2.t==="sidebar")openSb();else if(x2.t==="mobile")openMb();else if(x2.t==="bets")openBw(x2.id,x2.n);else if(x2.t==="banner")openBn(x2.id,x2.n);else if(x2.t==="intro")openIn();else if(x2.t==="search"||x2.t==="provpage"||x2.t==="product")openEd2(x2.t);else if(x2.t==="game"||x2.t==="promotion"||x2.t==="collection")openCr(x2.id,x2.n,x2.t);else toast("Edit widget (prototype)")}
       else{ST.pages[cur]=items().filter(function(y){return y.id!==id2});all();toast("Removed (not published yet)")}};
   }
 });
@@ -1576,7 +1583,7 @@ FAM=[["primary","Primary (Brand)",null,"Buttons, links and inputs."],["secondary
 BASE={},TH,SAVED,fam="primary",bmsg="";
 FAM.forEach(function(f){BASE[f[0]]={b:f[2]||ST.accent,o:{}}});
 function cp2(o){return JSON.parse(JSON.stringify(o))}
-TH=cp2(BASE);SAVED=cp2(BASE);
+BASE.skin={h:"modern",c:"soft",b:"filled",g:"tall"};TH=cp2(BASE);SAVED=cp2(BASE);skinCss(SAVED.skin);
 function ok(h){return /^#[0-9a-f]{6}$/i.test(h)}
 function hex(a){return "#"+a.map(function(v){return ("0"+Math.round(v).toString(16)).slice(-2)}).join("")}
 function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
@@ -1590,7 +1597,7 @@ function bad(k){var a=[];if(k!=="opacity")for(var i=1;i<STP.length;i++)if(lum(va
 function changed(k){return JSON.stringify(TH[k])!==JSON.stringify(BASE[k])}
 window.M_br=function(){
   var f=FAM.filter(function(x){return x[0]===fam})[0],b=bad(fam),n=Object.keys(TH[fam].o).length,dirty=JSON.stringify(TH)!==JSON.stringify(SAVED);
-  var h='<div class="thi"><div><b>Import a theme</b><span>A theme JSON file replaces the colors below. Nothing is saved until Save.</span></div><label class="btn sm p">Import from file<input type="file" id="thF" accept=".json,.theme" hidden></label><button class="btn sm" data-th="exp">Export JSON</button></div><div class="thw"><div class="thl">';
+  var h=skinUI(TH.skin)+'<div class="thi"><div><b>Import a theme</b><span>A theme JSON file replaces the colors below. Nothing is saved until Save.</span></div><label class="btn sm p">Import from file<input type="file" id="thF" accept=".json,.theme" hidden></label><button class="btn sm" data-th="exp">Export JSON</button></div><div class="thw"><div class="thl">';
   FAM.forEach(function(x){h+='<button type="button" data-fam="'+x[0]+'" class="'+(x[0]===fam?"on":"")+'"><i style="background:'+TH[x[0]].b+'"></i><b>'+x[1]+'</b>'+(bad(x[0]).length?'<em>check steps</em>':'')+(changed(x[0])?'<small>custom</small>':'')+'<span>'+x[3]+'</span></button>'});
   h+='</div><div class="card"><b>'+f[1]+' · step 50</b><div class="thc"><input type="color" data-base value="'+TH[fam].b+'" aria-label="Base color"><input class="f" data-base value="'+TH[fam].b+'" maxlength="7"></div><div class="thr">'+STP.map(function(s,i){return '<i style="background:'+val(fam,i)+'"></i>'}).join("")+'</div><p class="mut">The other 15 steps are built from this color. Change a step below only to fine-tune it.</p>';
   if(n)h+='<button class="btn sm" data-th="regen">Regenerate '+n+' hand-set steps</button>';
@@ -1600,19 +1607,20 @@ window.M_br=function(){
   $("sbr").innerHTML=h;bmsg="";
 };
 $("sbr").addEventListener("click",function(e){
+  var sk=e.target.closest("[data-sk]");if(sk){var kv=sk.getAttribute("data-sk").split(":");TH.skin[kv[0]]=kv[1];M_br();return}
   var c=e.target.closest("[data-fam]");if(c){fam=c.getAttribute("data-fam");M_br();return}
   c=e.target.closest("[data-th]");if(!c)return;var a=c.getAttribute("data-th");
   if(a==="regen")TH[fam].o={};
   if(a==="reset")TH=cp2(BASE);
   if(a==="cancel")TH=cp2(SAVED);
-  if(a==="save"){SAVED=cp2(TH);ST.accent=val("primary",7);drawChips()}
+  if(a==="save"){SAVED=cp2(TH);ST.accent=val("primary",7);skinCss(SAVED.skin);drawChips()}
   if(a==="exp"){var l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(TH,null,2)],{type:"application/json"}));l.download="theme.json";l.click();return}
   M_br();
 });
 $("sbr").addEventListener("change",function(e){
   var t=e.target,v=t.value.trim().toLowerCase();
   if(t.id==="thF"){var r=new FileReader();r.onload=function(){
-      try{var j=JSON.parse(r.result),next=cp2(BASE),hit=0;FAM.forEach(function(f){var x=j[f[0]];if(!x||!ok(x.b))return;hit++;next[f[0]].b=x.b;STP.forEach(function(s){var c=x.o&&x.o[s];if(/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(c))next[f[0]].o[s]=c})});if(!hit)throw 0;TH=next;bmsg="Theme imported. Press Save to keep it."}
+      try{var j=JSON.parse(r.result),next=cp2(BASE),hit=0;FAM.forEach(function(f){var x=j[f[0]];if(!x||!ok(x.b))return;hit++;next[f[0]].b=x.b;STP.forEach(function(s){var c=x.o&&x.o[s];if(/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(c))next[f[0]].o[s]=c})});if(j.skin)Object.keys(SK).forEach(function(k){if(SK[k][1][j.skin[k]])next.skin[k]=j.skin[k]});if(!hit&&!j.skin)throw 0;TH=next;bmsg="Theme imported. Press Save to keep it."}
       catch(x){bmsg="That file is not a theme this screen can read."}M_br()};if(t.files[0])r.readAsText(t.files[0]);return}
   if(t.hasAttribute("data-base")){if(ok(v))TH[fam].b=v;M_br()}
   else if(t.hasAttribute("data-step")){var s=t.getAttribute("data-step");if(!v)delete TH[fam].o[s];else if(/^#[0-9a-f]{6}([0-9a-f]{2})?$/.test(v))TH[fam].o[s]=v;M_br()}
@@ -3765,7 +3773,7 @@ function go(v,s){
   }else if(view==="cfg"){
     var he=gsub==="widgets"&&hdEdit,ne=gsub==="widgets"&&bnEdit&&!he,be=gsub==="widgets"&&bwEdit&&!he&&!ne,se=gsub==="widgets"&&sbEdit&&!be&&!he&&!ne,me=gsub==="widgets"&&mbEdit&&!se&&!be&&!he&&!ne,ie=gsub==="br";if(gsub!=="widgets")window.ED2=null;var ee=!!window.ED2&&!he&&!ne&&!be&&!se&&!me;
     $("swg").style.display=gsub==="widgets"&&!se&&!me&&!be&&!he&&!ne&&!ee?"":"none";$("smb").style.display=me?"":"none";$("sin").style.display=ie?"":"none";$("shd").style.display=he?"":"none";$("ssb").style.display=se?"":"none";$("sbw").style.display=be?"":"none";$("sbnw").style.display=ne?"":"none";$("wgw").classList.toggle("se",se||me||be||he||ne||ie||ee);$("sbr").style.display=gsub==="br"?"":"none";$("sgp").style.display=((gsub==="widgets"&&!ee)||gsub==="br")?"none":"";
-    if(he)M_hd();else if(ne)M_bnw();else if(be)M_bw();else if(se)M_sb();else if(me)M_mb();else if(ee)$("sgp").innerHTML=window.ED2==="search"?SFui():PPui();else if(gsub==="widgets")wgDraw();else if(gsub==="pages")$("sgp").innerHTML=PAGESui();else if(gsub==="br"){M_br();M_in()}else $("sgp").innerHTML='<div class="card mut">'+GT.filter(function(c){return c[0]===gsub})[0][1]+' is not part of this prototype.</div>';
+    if(he)M_hd();else if(ne)M_bnw();else if(be)M_bw();else if(se)M_sb();else if(me)M_mb();else if(ee)$("sgp").innerHTML=window.ED2==="search"?SFui():window.ED2==="product"?PRui():PPui();else if(gsub==="widgets")wgDraw();else if(gsub==="pages")$("sgp").innerHTML=PAGESui();else if(gsub==="br"){M_br();M_in()}else $("sgp").innerHTML='<div class="card mut">'+GT.filter(function(c){return c[0]===gsub})[0][1]+' is not part of this prototype.</div>';
   }else if(view==="cw")M_cw();else if(view==="nt")M_nt();else if(view==="bw")M_bwp();
 }
 $("ctabs").onclick=function(e){var b=e.target.closest("[data-c]");if(b)go("cont",b.getAttribute("data-c"))};
@@ -3804,7 +3812,7 @@ window.SFD={items:[
  {id:nid(),k:"filter",ph:"all_providers",size:"100%",disp:"logo",search:true,provs:["Amusnet","Pragmatic Play","Pragmatic Live"]},
  {id:nid(),k:"search",pt:"both",size:"100%",txt:"search_providers",icon:"search_icon"}]};
 window.RGS_LOGOS={}; /* provider name -> logo URL, filled from the RGS provider feed */
-window.PPD={style:"grid",hover:"#e8452c",bots:{on:false,sel:{}},title:"Providers",disp:"logo",games:true,players:true,live:true,sort:"name",dc:"6",mc:"2",click:"games"};
+window.PPD={style:"tiles",hover:"#e8452c",bots:{on:false,sel:{}},title:"Providers",disp:"logo",games:true,players:false,live:true,sort:"name",dc:"6",mc:"2",click:"games"};
 window.PPD.sort="order";window.PPD.list=PROV.map(function(x){return {n:x[0],to:""}});
 function ini(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2).toUpperCase()}
 function mark(p,mode,z){z=z||34;var c=p[4];var src=mode!=="icon"&&window.RGS_LOGOS&&window.RGS_LOGOS[p[0]];if(src)return '<img src="'+esc(src)+'" alt="'+esc(p[0])+'" style="height:'+z+'px;max-width:100%">';
@@ -3822,10 +3830,11 @@ RT.provpage=function(){
   var p=window.PPD,a=p.list.map(function(it){return PK(it.n)});
   function to(n){var it=p.list.filter(function(o){return o.n===n})[0];return it&&it.to?PGS.filter(function(g){return g.r===it.to})[0]||null:null}
   if(p.sort==="games")a.sort(function(x,y){return y[2]-x[2]});if(p.sort==="players")a.sort(function(x,y){return y[3]-x[3]});if(p.sort==="name")a.sort(function(x,y){return x[0]<y[0]?-1:1});
-  var grid=p.style==="grid",go=p.click!=="none";
+  var tl=p.style==="tiles",grid=p.style==="grid",go=p.click!=="none";
   function info(x){return (p.games?'<span>'+x[2].toLocaleString("en-US")+' games</span>':'')+(p.players?'<span class="ppl"><u></u><i'+(p.live?' data-live="'+x[3]+'"':'')+'>'+x[3].toLocaleString("en-US")+'</i> playing</span>':'')}
-  return tt(p.title||"Providers")+'<div class="ppwrap"><div class="ppg'+(grid?' lg':'')+'" style="--dc:'+p.dc+';--mc:'+p.mc+';--hv:'+esc(p.hover)+'">'+a.map(function(x){
+  return tt(p.title||"Providers")+'<div class="ppwrap"><div class="ppg'+(grid?' lg':tl?' tl':'')+'" style="--dc:'+p.dc+';--mc:'+p.mc+';--hv:'+esc(p.hover)+'">'+a.map(function(x){
     var open='<div class="ppc'+(go?' go" tabindex="0" role="link" data-prov="'+esc(x[0])+'" data-n="'+x[2]+(to(x[0])?'" data-to="'+esc(to(x[0]).t)+'" data-route="'+esc(to(x[0]).r):''):'')+'">',over=p.click==="games"?'<span class="ppv">'+(to(x[0])?'Open '+esc(to(x[0]).t):'View games')+' →</span>':'';
+    if(tl){var L=window.RGS_LOGOS[x[0]];return open+'<div class="ppt">'+(L?'<img src="'+esc(L)+'" alt="'+esc(x[0])+'">':'<b class="ppw">'+esc(x[0])+'</b>')+(p.players?info({2:x[2],3:x[3]}).replace(/<span>[^<]*games<\/span>/,""):'')+'</div>'+(p.games?'<div class="ppf">'+x[2].toLocaleString("en-US")+' Games</div>':'')+over+'</div>'}
     if(grid)return open+(window.RGS_LOGOS[x[0]]?'<img src="'+esc(window.RGS_LOGOS[x[0]])+'" alt="'+esc(x[0])+'">':'<b class="ppw">'+esc(x[0])+'</b>')+info(x)+over+'</div>';
     return open+over+mark(x,p.disp,p.disp==="icon"?40:30)+'<b>'+esc(x[0])+'</b>'+info(x)+'</div>'}).join("")+'</div></div>';
 };
@@ -3861,16 +3870,16 @@ function plist(p){
   var rest=PROV.filter(function(x){return !p.list.some(function(o){return o.n===x[0]})});
   var h='<div class="sgl" style="margin-top:18px">Providers</div><button type="button" class="btn p sm" data-pladd style="margin:0 0 8px">＋ Add Provider</button>';
   if(window.plPick)h+='<div class="sfpick">'+(rest.length?'<div class="fdc">'+rest.map(function(x){return '<label><input type="checkbox" data-plpick value="'+esc(x[0])+'"><span>'+esc(x[0])+'</span></label>'}).join("")+'</div><button type="button" class="btn sm p" data-plok>Add selected</button> <button type="button" class="btn sm" data-plall>Add all</button> ':'<span class="mut">All providers are added. </span>')+'<button type="button" class="btn sm" data-plx>Close</button></div>';
-  return h+'<table class="tb sft"><thead><tr><th>Provider</th><th>Redirects to</th><th></th></tr></thead><tbody>'+(p.list.length?p.list.map(function(it,i){
-    return '<tr draggable="true" data-plrow="'+i+'"><td><span class="dgh">≡</span> '+esc(it.n)+'</td><td><select class="f" data-plto="'+i+'" aria-label="Page for '+esc(it.n)+'"'+(p.click==="none"?" disabled":"")+'><option value="">Provider’s games</option>'+PGS.filter(function(g){return g.m==="Same Tab"&&g.r!=="/providers"}).map(function(g){return '<option value="'+esc(g.r)+'"'+(g.r===it.to?" selected":"")+'>'+esc(g.t)+'</option>'}).join("")+'</select></td><td><button type="button" class="ib g" data-pldel="'+i+'" aria-label="Remove '+esc(it.n)+'">🗑</button></td></tr>'}).join(""):'<tr><td colspan="3" class="mut">No providers yet. Press Add Provider.</td></tr>')+'</tbody></table>';
+  return h+'<table class="tb sft"><thead><tr><th>Provider</th><th>Logo</th><th>Redirects to</th><th></th></tr></thead><tbody>'+(p.list.length?p.list.map(function(it,i){
+    return '<tr draggable="true" data-plrow="'+i+'"><td><span class="dgh">≡</span> '+esc(it.n)+'</td><td><label class="btn sm">'+(window.RGS_LOGOS[it.n]?'Replace':'Upload')+'<input type="file" accept="image/png,image/svg+xml,image/webp" data-pllogo="'+esc(it.n)+'" hidden></label></td><td><select class="f" data-plto="'+i+'" aria-label="Page for '+esc(it.n)+'"'+(p.click==="none"?" disabled":"")+'><option value="">Provider’s games</option>'+PGS.filter(function(g){return g.m==="Same Tab"&&g.r!=="/providers"}).map(function(g){return '<option value="'+esc(g.r)+'"'+(g.r===it.to?" selected":"")+'>'+esc(g.t)+'</option>'}).join("")+'</select></td><td><button type="button" class="ib g" data-pldel="'+i+'" aria-label="Remove '+esc(it.n)+'">🗑</button></td></tr>'}).join(""):'<tr><td colspan="4" class="mut">No providers yet. Press Add Provider.</td></tr>')+'</tbody></table>';
 }
 window.PPui=function(){
   var p=window.PPD,e=function(k){return p[k]};
   return '<div data-v="pp">'+head("Setup Provider Showing Page Widget",'<button class="btn sm p" data-ps>Save</button>')
    +'<div class="ppsplit"><div><div class="card sfcard" style="padding:18px"><p class="mut" style="margin:0 0 14px">Shows the providers you add as cards on the Providers page. Put a Search Filter widget above it for search and filtering.</p><div class="g3">'
-   +sel("title","Page heading",[["Providers","Providers"],["All providers","All providers"]],e("title"),1)+sel("style","Card style",[["grid","Logo grid"],["cards","Detail cards"]],e("style"),1)+(p.style==="grid"?"":sel("disp","Provider Display",[["logo","Provider Logo"],["icon","Provider Icon"]],e("disp"),1))+sel("sort","Sort providers by",[["order","Order in the list"],["name","Name"],["games","Most games"],["players","Most players now"]],e("sort"),1)
+   +sel("title","Page heading",[["Providers","Providers"],["All providers","All providers"]],e("title"),1)+sel("style","Card style",[["tiles","Logo with games bar"],["grid","Logo grid"],["cards","Detail cards"]],e("style"),1)+(p.style!=="cards"?"":sel("disp","Provider Display",[["logo","Provider Logo"],["icon","Provider Icon"]],e("disp"),1))+sel("sort","Sort providers by",[["order","Order in the list"],["name","Name"],["games","Most games"],["players","Most players now"]],e("sort"),1)
    +sel("dc","Cards per row on desktop",["3","4","5","6"],e("dc"),1)+sel("mc","Cards per row on mobile",["1","2","3"],e("mc"),1)+sel("click","When a card is clicked",[["games","Redirect, with “View games” on hover"],["hover","Redirect, hover effect only"],["none","Do nothing"]],e("click"),1)+(p.click!=="none"?'<div class="sfg"><label>Hover colour</label><input type="color" class="f" data-sp="hover" value="'+esc(p.hover)+'" aria-label="Hover colour" style="height:38px;padding:4px"></div>':'')+'</div>'
-   +(p.style==="grid"?'<p class="mut" style="margin:18px 0 0">Provider logos come from the RGS. A provider with no logo there shows its name.</p>':'')+plist(p)+('<div class="sgl" style="margin-top:18px">On each card</div>'+cb("games","Games count","How many games the provider has",p.games)+cb("players","Players now","How many players are playing that provider right now",p.players)+(p.players?cb("live","Live updates","The players number refreshes on its own",p.live):''))+'</div>'+ppBots(p)+'</div><div class="ppside"><div class="ppbar"><b>Preview</b><span style="flex:1"></span><button type="button" class="btn sm" data-ppm="d">Desktop</button><button type="button" class="btn sm" data-ppm="m">Mobile</button></div><div id="ppPrev"></div></div></div></div>';
+   +(p.style!=="cards"?'<p class="mut" style="margin:18px 0 0">Provider logos come from the RGS. A provider with no logo there shows its name.</p>':'')+plist(p)+('<div class="sgl" style="margin-top:18px">On each card</div>'+cb("games","Games count","How many games the provider has",p.games)+cb("players","Players now","How many players are playing that provider right now",p.players)+(p.players?cb("live","Live updates","The players number refreshes on its own",p.live):''))+'</div>'+ppBots(p)+'</div><div class="ppside"><div class="ppbar"><b>Preview</b><span style="flex:1"></span><button type="button" class="btn sm" data-ppm="d">Desktop</button><button type="button" class="btn sm" data-ppm="m">Mobile</button></div><div id="ppPrev"></div></div></div></div>';
 };
 /* ===== Partnership > Providers page ===== */
 var pvq="";
@@ -3953,6 +3962,45 @@ root.addEventListener("click",function(e){
   if(c("data-pe")){pmenu=null;toast("Open Widgets and pick this page in the tabs to edit its widgets");redraw();return}
   if(pmenu!==null&&!t.closest(".pgm")){pmenu=null;redraw()}
 });
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Kanit:ital,wght@1,800&family=Inter:wght@900&family=Oswald:wght@700&family=Unbounded:wght@700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<style>.ppg.tl{gap:12px;padding:0 12px}.ppg.tl .ppc{padding:0;gap:0;background:#1d2030;border:1px solid #1d2030;overflow:hidden;align-items:stretch}.ppt{aspect-ratio:1.95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:#fff}.ppt img{max-width:78%;max-height:62%;object-fit:contain}.ppt .ppw{font-size:15px;text-transform:uppercase;text-align:center}.ppf{background:#2b3047;color:#fff;text-align:center;font-weight:700;font-size:13px;padding:9px 4px}.ppg.tl .ppv{top:6px;bottom:auto;right:0;left:0}.mob .ppg.tl .ppw,.mob .ppf{font-size:11px}
+.sko{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 14px}.sko button{background:none;border:1px solid var(--ln);border-radius:10px;color:inherit;padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}.sko button.on{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 14%,transparent)}.sko .aa{font-size:22px}.sko .cn{width:56px;height:30px;border:2px solid currentColor}.sko .gc{display:flex;gap:4px;height:32px;align-items:center}.sko .gc i{background:currentColor;opacity:.6;border-radius:2px}
+.prr{display:flex;gap:10px;overflow-x:auto;scroll-behavior:smooth;padding:4px 16px}.prc{flex:0 0 calc(25% - 8px);min-width:130px;aspect-ratio:1.9;background:linear-gradient(120deg,#1a0d0d,#8c2f22) center/cover;display:flex;align-items:center;padding:10px;font-weight:800;text-transform:uppercase}</style>
+<script>
+(function(){
+var P={vis:"Always",title:"product_widget_title",show:true,auto:true,speed:"2000",items:["/casino","/live-casino","/crash-games","/crash-games/instant-games","/live-casino/teen-patti"].map(function(u){return {slug:u,color:"#D5D5DA",lang:"en",langs:["en"],t:{},img:{}}})},saved=JSON.stringify(P);
+var LN={en:"EN (main)",es:"ES",hi:"HI"};
+function a(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function nm(x){return x.t[x.lang]||x.t.en||x.slug.split("/").pop().replace(/-/g," ")}
+function cards(){return (P.show?tt(P.title==="product_widget_title"?"Products":P.title):"")+'<div class="prr" data-auto="'+(P.auto?a(P.speed):"")+'">'+P.items.map(function(x){var i=x.img[x.lang]||x.img.en;return '<div class="prc" style="color:'+a(x.color)+(i?";background-image:url("+i+")":"")+'">'+(i&&!x.t[x.lang]?"":a(nm(x)))+'</div>'}).join("")+'</div>'}
+RT.product=cards;
+function f(l,k,v,extra){return '<div class="sfg"><label>'+l+'</label><input class="f" data-pr="'+k+'" value="'+a(v)+'" '+(extra||"")+'></div>'}
+window.PRui=function(){return '<div data-v="pr"><div class="sfh"><button class="ib g" data-sb aria-label="Back">←</button><b>Setup Product Widget</b></div><div class="card" style="padding:16px"><div class="sgl">General settings</div><div class="g3"><div class="sfg"><label>Visibility<i class="rq">*</i></label><select class="f" data-pr="vis">'+["Always","Logged in","Logged out"].map(function(o){return '<option'+(o===P.vis?" selected":"")+'>'+o+'</option>'}).join("")+'</select></div>'+f("Title","title",P.title)+'<label class="sck"><input type="checkbox" data-pr="show"'+(P.show?" checked":"")+'><span><b>Title Visibility</b></span></label><label class="sck"><input type="checkbox" data-pr="auto"'+(P.auto?" checked":"")+'><span><b>Autoslide</b><small>Activate auto-slide</small></span></label><div>'+f("Slide Speed (ms)","speed",P.speed,'type="number" min="500"')+'<small class="mut">Recommended slide speed range is 4000–5000ms</small></div></div></div>'
++'<button class="btn sm p" data-pra="add" style="margin:14px 0 4px">＋ Add Product</button><p class="mut" style="margin:0 0 10px">At least 4 products must be added to continue.</p>'
++P.items.map(function(x,n){var k="items."+n+".";return '<div class="card" style="padding:14px;margin-bottom:10px" draggable="true" data-prd="'+n+'"><div style="display:flex"><b>≡ Product '+(n+1)+'</b><span style="flex:1"></span><button class="ib g" data-pra="del:'+n+'" aria-label="Delete product">🗑</button></div><div class="g3">'+f('Slug<i class="rq">*</i>',k+"slug",x.slug)+f("Text Color",k+"color",x.color)+'<div class="sfg"><label>Picker</label><input type="color" class="f" data-pr="'+k+'color" value="'+a(x.color)+'" style="height:38px"></div></div><div style="margin:8px 0">'+x.langs.map(function(l){return '<button class="btn sm'+(l===x.lang?" p":"")+'" data-pra="lang:'+n+':'+l+'">'+LN[l]+'</button> '}).join("")+(x.langs.length<3?'<button class="btn sm" data-pra="new:'+n+'">＋ New</button>':'')+'</div><div class="g3">'+f("Title",k+"t."+x.lang,x.t[x.lang],'placeholder="Enter title"')+'<div class="sfg"><label>Background Image<i class="rq">*</i></label><label class="btn sm">Upload Background<input type="file" accept="image/png,image/gif" data-primg="'+n+'" hidden></label> '+(x.img[x.lang]?'<img src="'+x.img[x.lang]+'" alt="" style="height:28px">':'')+'<small class="mut" style="display:block">PNG, GIF, aspect ratio 1.9:1 (max 1MB)</small></div><button class="btn sm" data-pra="del:'+n+'">Delete</button></div></div>'}).join("")
++'<div class="card" style="padding:12px"><b>Preview</b>'+cards()+'</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" data-pra="cancel">Cancel</button><button class="btn p" data-pra="save">Save</button></div></div>'};
+var root=document.getElementById("sgp");
+function re(){root.innerHTML=PRui()}
+root.addEventListener("change",function(e){var t=e.target,k=t.getAttribute("data-pr"),n=t.getAttribute("data-primg");
+ if(k){var q=k.split("."),o=P;while(q.length>1)o=o[q.shift()];o[q[0]]=t.type==="checkbox"?t.checked:t.value;re()}
+ if(n!==null&&t.files[0]){if(!/png|gif/.test(t.files[0].type)||t.files[0].size>1048576){toast("Use a PNG or GIF up to 1MB");return}var r=new FileReader();r.onload=function(){P.items[n].img[P.items[n].lang]=r.result;re()};r.readAsDataURL(t.files[0])}});
+root.addEventListener("click",function(e){var b=e.target.closest("[data-pra]");if(!b)return;var q=b.getAttribute("data-pra").split(":"),x=P.items[q[1]];
+ if(q[0]==="add")P.items.push({slug:"",color:"#D5D5DA",lang:"en",langs:["en"],t:{},img:{}});
+ if(q[0]==="del")P.items.splice(+q[1],1);
+ if(q[0]==="lang")x.lang=q[2];
+ if(q[0]==="new"){x.lang=["es","hi"].filter(function(l){return x.langs.indexOf(l)<0})[0];x.langs.push(x.lang)}
+ if(q[0]==="cancel")P=JSON.parse(saved);
+ if(q[0]==="save"){if(P.items.length<4||P.items.some(function(i){return !i.slug})){toast("Add at least 4 products, each with a slug");return}saved=JSON.stringify(P);toast("Saved. It reaches the website with the next Publish.")}
+ re()});
+var from=null;
+root.addEventListener("dragstart",function(e){var c=e.target.closest&&e.target.closest("[data-prd]");from=c?+c.getAttribute("data-prd"):null});
+root.addEventListener("dragover",function(e){if(from!==null&&e.target.closest("[data-prd]"))e.preventDefault()});
+root.addEventListener("drop",function(e){var c=e.target.closest("[data-prd]");if(from===null||!c)return;e.preventDefault();var m=P.items.splice(from,1)[0];P.items.splice(+c.getAttribute("data-prd"),0,m);from=null;re()});
+document.addEventListener("change",function(e){var n=e.target.getAttribute&&e.target.getAttribute("data-pllogo");if(n&&e.target.files[0]){var r=new FileReader();r.onload=function(){RGS_LOGOS[n]=r.result;plDraw()};r.readAsDataURL(e.target.files[0])}});
+setInterval(function(){var now=Date.now();document.querySelectorAll(".prr[data-auto]").forEach(function(r){var ms=+r.getAttribute("data-auto");if(!ms)return;if(!r._n)r._n=now+ms;else if(now>=r._n){r._n=now+ms;r.scrollLeft=r.scrollLeft+r.clientWidth>=r.scrollWidth-4?0:r.scrollLeft+r.firstChild.offsetWidth+10}})},250);
+if(window.wgDraw)wgDraw();
 })();
 </script>
 </body>
