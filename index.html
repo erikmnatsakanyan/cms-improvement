@@ -952,8 +952,7 @@ label.l .ic{width:12px;height:12px;color:var(--mu);vertical-align:-2px;margin-le
 .hxsart{position:relative;height:110px;flex:none;border-radius:10px;overflow:hidden;background:linear-gradient(115deg,#1d1010,color-mix(in srgb,var(--ac,#e8452c) 70%,#1d1010));display:flex;align-items:center;padding:0 14px}.hxsart b{color:#fff;font-size:15px;max-width:58%}.hxsart i{position:absolute;right:-12px;top:10px;width:110px;height:110px;border-radius:50%;background:repeating-conic-gradient(#e0ac3c 0 15deg,#3a1a12 15deg 30deg);border:8px solid #2a1712}
 .hxsam{display:flex;justify-content:space-between;align-items:center;border:1px solid #8a6420;background:#22180d;border-radius:10px;padding:9px 14px}.hxsam small{display:block;color:#f0b24a;font-weight:700}.hxsam b{color:#fff;font-size:15px}.hxsam span{border:1px solid #8a6420;color:#f0b24a;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700}
 .hxsbt{display:flex;gap:10px}.hxp .hxsgo,.hxp .hxsgh{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;padding:8px 13px;font-weight:700;cursor:pointer}.hxp .hxsgo{flex:1;background:#ee9630;border:0;color:#1d1005}.hxp .hxsgo:disabled{opacity:.55;cursor:default}.hxp .hxsgh{background:none;border:1px solid #4a3a36;color:#e6dfdb}.hxp .hxsgo svg,.hxp .hxsgh svg{width:14px;height:14px}
-.hxp .hxshd{align-self:flex-end;display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:#bfb6b2;cursor:pointer}.hxshd .hxcv{transform:rotate(180deg)}.hxshd.shut .hxcv{transform:none}.hxp .hxscta{background:none;border:0;border-top:1px solid #2a2220;padding:10px 0 0;text-align:left;color:var(--ac,#e8452c);font-weight:700;cursor:pointer}.hxrow[disabled]{opacity:.45;cursor:not-allowed}
-</style>
+.hxp .hxshd{align-self:flex-end;display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:#bfb6b2;cursor:pointer}.hxshd .hxcv{transform:rotate(180deg)}.hxshd.shut .hxcv{transform:none}.hxp .hxscta{background:none;border:0;border-top:1px solid #2a2220;padding:10px 0 0;text-align:left;color:var(--ac,#e8452c);font-weight:700;cursor:pointer}</style>
 <div id="vcfg" style="display:none"><div class="wgw" id="wgw">
 <div class="tabs" id="gtabs"></div>
 <div id="swg">
@@ -2721,7 +2720,7 @@ var DEFS={
  acct:{show:"avatar",menu:{profile:true,wallet:true,history:true,bonuses:true}},
  bal:{cur:"USD",bonus:true,hide:true,multi:true,wal:{USD:true,EUR:true,INR:true,TRY:true}},
  lang:{show:"both"},
- search:{view:"drop",ic:{c:L("search"),o:null},ph:"header_search_placeholder",scope:"all",recent:true,popular:true,minc:"3",max:"6",debounce:"300",page:"20",auto:true,fresh:true,based:true,personal:true,fallback:true,fuzzy:"2",region:"disable",geo:"AM",mob:"full"},
+ search:{view:"drop",ic:{c:L("search"),o:null},ph:"header_search_placeholder",scope:"all",recent:true,popular:true,minc:"2",max:"6",mob:"full"},
  bonus:{view:"drop",ic:{c:L("gift"),o:null},badge:"count",tabs:{active:true,avail:true},prog:true,max:"5",all:"/bonuses",mob:"drop"},
  notif:{view:"drop",ic:{c:L("bell"),o:null},badge:"count",markall:true,cats:true,max:"5",all:"/notifications",mob:"drop"}};
 function mk(k,o){var x={id:nid(),k:k,on:true,dev:"all",vis:LOGIN[k]?"in":"always"},d=clone(DEFS[k]),p;for(p in d)x[p]=d[p];for(p in o||{})x[p]=o[p];return x}
@@ -2754,57 +2753,26 @@ function trig(it,o,op){
 function xb(){return '<button type="button" class="hxx" data-hxx aria-label="Close">×</button>'}
 function ph(t,extra,o){return '<div class="hxph"><b>'+esc(t)+'</b>'+(extra||'')+(o.mob?xb():'')+'</div>'}
 function hl(s,q){var i=s.toLowerCase().indexOf(q);return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))}
-/* Search: sample index. In production the search API (e.g. Elasticsearch) returns this. */
-var HXLI=false,HXT,HXIT,FAVS=["Gates of Olympus"],PLAYED=["Sweet Bonanza","Lightning Roulette"];
-var SG=(function(){var a=HG.map(function(x,i){return {x:x,c:900-i*40}});
-function add(p,list){list.split("|").forEach(function(n){var h=a.length*47%360;a.push({x:[n,p,n.slice(0,2).toUpperCase(),"hsl("+h+",70%,55%)","hsl("+h+",60%,22%)"],c:a.length*137%800})})}
-add("Pragmatic Play","Gates of Olympus 1000|Gates of Olympus Super Scatter");add("Hacksaw","Chaos Crew|Le Bandit|RIP City");
-add("Evolution","Blackjack|Infinite Blackjack|Lightning Blackjack|Free Bet Blackjack|Speed Blackjack|Auto Roulette|Speed Roulette|American Roulette");
-add("BGaming","Book of Cats|"+"Ra|Gold|Sun|Kings|Wolves|Ice|Fire|Stars|Gems|Luck|Myths|Tides|Sands|Storms|Dragons|Pearls|Owls|Tigers|Ravens|Suns|Moons".split("|").map(function(w){return "Book of "+w}).join("|"));
-a.forEach(function(g){var n=g.x[0];g.isNew=/Super Scatter|RIP City|Speed/.test(n);g.off=/Crazy Time|Le Bandit|Free Bet/.test(n)?["TR","IN"]:[]});return a})();
-function hx_norm(t){return t.toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/ou/g,"u").replace(/([a-z])\1+/g,"$1").replace(/([a-z]{3})e\b/g,"$1")}
-function hx_dist(a,b){var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];for(j=1;j<=b.length;j++){d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1])):j;if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}}return d[a.length][b.length]}
-function hx_fuzzy(q,text,max){var w=hx_norm(text).split(" ");return hx_norm(q).split(" ").every(function(p){var m=Math.min(+max,p.length<4?0:p.length<6?1:2);return w.some(function(x){return hx_dist(p,x)<=m||hx_dist(p,x.slice(0,p.length))<=m})})}
-function hx_blocked(it,g){return g.off.indexOf(it.geo||"AM")>-1}
-function hx_visible(it,a){return it.region==="hide"?a.filter(function(g){return !hx_blocked(it,g)}):a}
-function hx_byClicks(a){return a.slice().sort(function(x,y){return y.c-x.c})}
-function hx_tiles(it,title,a,N){a=a.filter(function(g){return !hx_blocked(it,g)}).slice(0,N);return a.length?'<div class="hxsl">'+title+'</div><div class="hxgg">'+a.map(function(g){var x=g.x;return '<button type="button" class="hxgt" style="--g1:'+x[3]+';--g2:'+x[4]+'" data-hxgo="Launches '+esc(x[0])+'">'+esc(x[0])+'</button>'}).join("")+'</div>':""}
-function hx_chips(title,a){return '<div class="hxsl">'+title+'</div><div class="hxchs">'+a.map(function(r){return '<button type="button" data-hxset="'+esc(r)+'">'+esc(r)+'</button>'}).join("")+'</div>'}
-function hx_forYou(){var seen=PLAYED.concat(FAVS),mine=SG.filter(function(g){return seen.indexOf(g.x[0])>-1});
-return SG.filter(function(g){return seen.indexOf(g.x[0])<0}).map(function(g){var sc=0;mine.forEach(function(m){if(m.x[1]===g.x[1])sc+=FAVS.indexOf(m.x[0])>-1?3:1});return {g:g,sc:sc}}).filter(function(o){return o.sc}).sort(function(a,b){return b.sc-a.sc||b.g.c-a.g.c}).map(function(o){return o.g})}
-function sres(it,q,n){
-  HXIT=it;
-  var s=(q||"").trim().toLowerCase(),mc=+it.minc||3,N=+it.max||6,P=+it.page||20,h="",all=it.scope==="all",fz=it.fuzzy||"2";
+function sres(it,q){
+  var s=(q||"").trim().toLowerCase(),mc=+it.minc||1,N=+it.max||6,h="";
   if(s.length<mc){
     if(s.length)h+='<p class="hxhint">Type at least '+mc+' characters to search.</p>';
-    if(it.recent&&RECENT.length)h+=hx_chips("Recent searches",RECENT);
-    if(it.personal!==false&&HXLI)h+=hx_tiles(it,"Recommended for you",hx_forYou(),N);
-    if(it.based!==false&&RECENT.length){var r=RECENT[0].toLowerCase(),hit=SG.filter(function(g){return (g.x[0]+" "+g.x[1]).toLowerCase().indexOf(r)>-1})[0];if(hit)h+=hx_tiles(it,"Because you searched "+esc(RECENT[0]),hx_byClicks(SG.filter(function(g){return g!==hit&&g.x[1]===hit.x[1]})),N)}
-    if(it.fresh!==false)h+=hx_tiles(it,"New releases",hx_byClicks(SG.filter(function(g){return g.isNew})),N);
-    if(it.popular)h+=hx_tiles(it,"Popular games",hx_byClicks(SG),N);
-    return h||'<p class="hxhint">Start typing to search.</p>';
+    if(it.recent)h+='<div class="hxsl">Recent searches</div><div class="hxchs">'+RECENT.map(function(r){return '<button type="button" data-hxset="'+esc(r)+'">'+svgp("M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9")+esc(r)+'</button>'}).join("")+'</div>';
+    if(it.popular)h+='<div class="hxsl">Popular games</div><div class="hxgg">'+HG.slice(0,N).map(function(g){return '<button type="button" class="hxgt" style="--g1:'+g[3]+';--g2:'+g[4]+'" data-hxgo="Launches '+esc(g[0])+'">'+esc(g[0])+'</button>'}).join("")+'</div>';
+    return h||'<p class="hxhint">Start typing to search '+(it.scope==="all"?"games and providers":"games")+'.</p>';
   }
-  function tier(g){var t=g.x[0].toLowerCase();return t===s?0:t.indexOf(s)===0?1:t.indexOf(s)>-1?2:all&&g.x[1].toLowerCase().indexOf(s)>-1?3:9}
-  var list=SG.filter(function(g){return tier(g)<9}),typo=false;
-  if(!list.length&&fz!=="0"){list=SG.filter(function(g){return hx_fuzzy(s,g.x[0],fz)||all&&hx_fuzzy(s,g.x[1],fz)});typo=list.length>0}
-  list=hx_visible(it,list).sort(function(a,b){return hx_blocked(it,a)-hx_blocked(it,b)||tier(a)-tier(b)||b.c-a.c});
-  if(!list.length)return '<div class="hxe"><b>No results for “'+esc(q.trim())+'”</b><span>Check the spelling or try another search.</span></div>'+(it.fallback!==false?hx_tiles(it,"Popular games",hx_byClicks(SG),N):"");
-  if(typo)h+='<p class="hxhint">Showing close matches for “'+esc(q.trim())+'”.</p>';
-  else if(it.auto!==false){var sug=hx_byClicks(list.filter(function(g){return tier(g)<3&&!hx_blocked(it,g)})).slice(0,4).map(function(g){return g.x[0]});if(sug.length)h+=hx_chips("Suggestions",sug)}
-  if(all){var pv={};list.forEach(function(g){var p=g.x[1];if(p.toLowerCase().indexOf(s)>-1||typo&&hx_fuzzy(s,p,fz))pv[p]=1});Object.keys(pv).forEach(function(p){var c=hx_visible(it,SG.filter(function(g){return g.x[1]===p})).length;h+='<div class="hxsl">Provider</div><button type="button" class="hxrow" data-hxgo="Opens the '+esc(p)+' page"><span class="hxth pv">'+esc(p[0])+'</span><span><b>'+hl(p,s)+'</b><small>'+c+' games</small></span></button>'})}
-  var lim=n||P;
-  return h+'<div class="hxsl">Games ('+list.length+')</div>'+list.slice(0,lim).map(function(g){var x=g.x,b=hx_blocked(it,g);return '<button type="button" class="hxrow" '+(b?'disabled':'data-hxgo="Launches '+esc(x[0])+'"')+'><span class="hxth" style="--g1:'+x[3]+';--g2:'+x[4]+'">'+esc(x[2])+'</span><span><b>'+hl(x[0],s)+'</b><small>'+(b?"Not available in your country":hl(x[1],s))+'</small></span></button>'}).join("")+(list.length>lim?'<button type="button" class="hxlk" data-hxmore="'+(lim+P)+'">Load more</button>':"");
+  var g=HG.filter(function(x){return x[0].toLowerCase().indexOf(s)>-1}),pv=[],seen={};
+  if(it.scope==="all"){HG.forEach(function(x){if(x[1].toLowerCase().indexOf(s)>-1&&!seen[x[1]]){seen[x[1]]=1;pv.push(x[1])}});HG.forEach(function(x){if(seen[x[1]]&&g.indexOf(x)<0)g.push(x)})}
+  g=g.slice(0,N);
+  if(!g.length)return '<div class="hxe"><b>No results for “'+esc(q.trim())+'”</b><span>Check the spelling or try another '+(it.scope==="all"?"game or provider":"game")+'.</span></div>';
+  if(pv.length)h+='<div class="hxsl">Providers</div>'+pv.map(function(p){var n=HG.filter(function(x){return x[1]===p}).length;return '<button type="button" class="hxrow" data-hxgo="Opens the '+esc(p)+' page"><span class="hxth pv">'+esc(p.charAt(0))+'</span><span><b>'+hl(p,s)+'</b><small>'+n+' games</small></span></button>'}).join("");
+  return h+'<div class="hxsl">Games</div>'+g.map(function(x){return '<button type="button" class="hxrow" data-hxgo="Launches '+esc(x[0])+'"><span class="hxth" style="--g1:'+x[3]+';--g2:'+x[4]+'">'+x[2]+'</span><span><b>'+hl(x[0],s)+'</b><small>'+(it.scope==="all"?hl(x[1],s):esc(x[1]))+'</small></span></button>'}).join("");
 }
-function hxMore(box){var b=box&&box.querySelector("[data-hxmore]"),p=box&&box.closest(".hxp");if(!b||!p)return;var i=p.querySelector("[data-hxq]"),it=HXIT,y=box.scrollTop;if(it){box.innerHTML=sres(it,i.value,+b.getAttribute("data-hxmore"));box.scrollTop=y}}
-function hxType(it,box,q){clearTimeout(HXT);HXT=setTimeout(function(){box.innerHTML=sres(it,q);box.scrollTop=0},it.debounce===undefined?300:+it.debounce)}
-document.addEventListener("scroll",function(e){var t=e.target;if(!t.querySelector)return;var box=t.matches("[data-hxres]")?t:t.querySelector("[data-hxres]");if(box&&t.scrollTop+t.clientHeight>=t.scrollHeight-60)hxMore(box)},true);
-document.addEventListener("click",function(e){var m=e.target.closest("[data-hxmore]");if(m){e.stopPropagation();hxMore(m.closest("[data-hxres]"));return}
-  var g=e.target.closest('.hxp-search [data-hxgo^="Launches"]');if(g){var i=g.closest(".hxp").querySelector("[data-hxq]"),v=i&&i.value.trim();if(v&&v.length>2){var k=RECENT.indexOf(v);if(k>-1)RECENT.splice(k,1);RECENT.unshift(v);RECENT.length=Math.min(RECENT.length,5)}}},true);
 function foot(it){return it.all?'<div class="hxpf"><button type="button" class="hxlk" data-hxgo="Opens '+esc(it.all)+'">'+esc(lt("header_view_all"))+'</button></div>':''}
 function popH(it,o){
   var k=it.k,h="";
   if(k==="search"){var pp=it.view==="pop",fs=!pp&&o.mob&&it.mob==="full";
-    return (pp?'<div class="hxph"><b>'+esc(lt("header_search_title"))+'</b>'+xb()+'</div>':'')+(fs?ph(lt("header_search_title"),"",o):'')+'<div class="hxsi">'+svgp(ICONS.search)+'<input data-hxq="'+it.id+'" placeholder="'+esc(lt(it.ph))+'" value="'+esc(o.q)+'" aria-label="Search" autocomplete="off">'+(o.mob&&!fs&&!pp?xb():'')+'</div><div class="hxpb" data-hxres>'+(HXLI=o.li,sres(it,o.q))+'</div>'}
+    return (pp?'<div class="hxph"><b>'+esc(lt("header_search_title"))+'</b>'+xb()+'</div>':'')+(fs?ph(lt("header_search_title"),"",o):'')+'<div class="hxsi">'+svgp(ICONS.search)+'<input data-hxq="'+it.id+'" placeholder="'+esc(lt(it.ph))+'" value="'+esc(o.q)+'" aria-label="Search" autocomplete="off">'+(o.mob&&!fs&&!pp?xb():'')+'</div><div class="hxpb" data-hxres>'+sres(it,o.q)+'</div>'}
   if(k==="bonus"){
     var tabs=[];if(it.tabs.active)tabs.push("active");if(it.tabs.avail)tabs.push("avail");
     var cur=tabs.indexOf(o.btab)>-1?o.btab:tabs[0],av=avail(o),N=+it.max||5;
@@ -2937,7 +2905,7 @@ document.addEventListener("click",function(e){
 document.addEventListener("input",function(e){
   var f=e.target.closest&&e.target.closest("#fsw");if(f&&e.target.hasAttribute("data-hxsq")){fsState(f).sq=e.target.value;window.HDfind(e.target);return}
   if(!f||!e.target.hasAttribute("data-hxq"))return;
-  var it=fsItem(e.target.getAttribute("data-hxq")),r=e.target.closest(".hxp").querySelector("[data-hxres]");fsState(f).q=e.target.value;if(it&&r)hxType(it,r,e.target.value);
+  var it=fsItem(e.target.getAttribute("data-hxq")),r=e.target.closest(".hxp").querySelector("[data-hxres]");fsState(f).q=e.target.value;if(it&&r)r.innerHTML=sres(it,e.target.value);
 });
 RT.header=function(){return HDhtml(window.HD,{li:!!window.PV_LI})};
 
@@ -2987,7 +2955,7 @@ function body(it,p,i){
   else if(k==="lang")h+='<div class="sgl">Display</div><div class="g3">'+sel(b+"show","Show",[["both","Flag and code"],["flag","Flag only"],["name","Flag and language name"]])+'</div>';
   else{
     h+='<div class="sgl">Icons '+FMTN+'</div><div class="g3">'+icf(b+"ic.c","Closed icon",0,"Shown while the dropdown is closed. Leave empty to use the default "+DEFI[k]+" icon.")+icf(b+"ic.o","Opened icon",0,"Shown while the dropdown is open. Falls back to the closed icon.")+'</div><div class="sgl">Dropdown</div><div class="g3">';
-    if(k==="search")h+=sel(b+"view","Opens as",[["drop","Dropdown under the icon"],["pop","Pop-up in the middle of the screen"]])+sel(b+"ph","Placeholder",keys(["header_search_placeholder"]),"Translation key shown in the empty search box")+sel(b+"scope","Search in",[["games","Games"],["all","Games and providers"]])+sel(b+"minc","Start searching after",[["1","1 character"],["2","2 characters"],["3","3 characters"]])+sel(b+"max","Games per suggestion row",[["3","3"],["6","6"],["9","9"],["12","12"]])+sel(b+"debounce","Search delay (debounce)",[["200","200 ms"],["300","300 ms"],["500","500 ms"]])+sel(b+"page","Results per scroll",[["10","10"],["20","20"],["30","30"]])+sel(b+"fuzzy","Typo tolerance",[["0","Off"],["1","1 letter"],["2","Up to 2 letters"]])+sel(b+"region","Games blocked in player’s country",[["disable","Show as unavailable"],["hide","Hide"]])+sel(b+"geo","Preview as player in",[["AM","Armenia"],["TR","Türkiye"],["IN","India"]],"For preview only. The live site uses the player’s location.")+(it.view==="pop"?"":sel(b+"mob","On mobile opens as",MOBP))+'</div>'+chk(b+"recent","Show recent searches","The player's last searches show before they type. Clicking one searches again.")+chk(b+"popular","Show popular games","Popular games show before the player types.")+chk(b+"fresh","Show new releases","Before the player types.")+chk(b+"based","Suggest from previous searches","Games related to the last search.")+chk(b+"personal","Personalised suggestions","Logged-in players only. Uses played games and favourites.")+chk(b+"auto","Autocomplete","Suggests matching titles while typing.")+chk(b+"fallback","Popular games when nothing is found","Shown under the no results message.");
+    if(k==="search")h+=sel(b+"view","Opens as",[["drop","Dropdown under the icon"],["pop","Pop-up in the middle of the screen"]])+sel(b+"ph","Placeholder",keys(["header_search_placeholder"]),"Translation key shown in the empty search box")+sel(b+"scope","Search in",[["games","Games"],["all","Games and providers"]])+sel(b+"minc","Start searching after",[["1","1 character"],["2","2 characters"],["3","3 characters"]])+sel(b+"max","Results shown",[["3","3"],["6","6"],["9","9"],["12","12"]],"Most games listed in the dropdown")+(it.view==="pop"?"":sel(b+"mob","On mobile opens as",MOBP))+'</div>'+chk(b+"recent","Show recent searches","The player's last searches show before they type. Clicking one searches again.")+chk(b+"popular","Show popular games","Popular games show before the player types.");
     else if(k==="bonus")h+=sel(b+"view","Opens as",[["drop","Dropdown under the icon"],["side","Right side panel"]],"Right side panel is a full-height drawer with search and detailed cards. On mobile it fills the screen.")+sel(b+"badge","Badge",[["count","Number of bonuses to claim"],["none","No badge"]],"Shown on the icon")+sel(b+"max","Bonuses listed",[["3","3"],["5","5"],["10","10"]])+inp(b+"all","View all link",0,"Leave empty to hide the link","/bonuses")+(it.view==="side"?"":sel(b+"mob","On mobile opens as",MOBP))+'</div>'+chk(b+"tabs.active","Show Active tab","Bonuses the player has claimed.")+chk(b+"tabs.avail","Show Available tab","Bonuses the player can claim straight from the dropdown.")+er(b+"tabs")+chk(b+"prog","Show wagering progress","A progress bar shows how much is left to wager on each active bonus.",!it.tabs.active);
     else h+=sel(b+"view","Opens as",[["drop","Dropdown under the icon"],["side","Right side panel"]],"Right side panel is a full-height drawer with search and detailed cards. On mobile it fills the screen.")+sel(b+"badge","Badge",[["count","Unread count"],["dot","Dot"],["none","No badge"]],"Shown on the icon while there are unread notifications")+sel(b+"max","Notifications listed",[["3","3"],["5","5"],["10","10"]])+inp(b+"all","View all link",0,"Leave empty to hide the link","/notifications")+(it.view==="side"?"":sel(b+"mob","On mobile opens as",MOBP))+'</div>'+chk(b+"markall","Show Mark all as read","A link at the top of the dropdown marks every notification as read.")+chk(b+"cats","Show category filters","All, Promotions and Account filters at the top of the list.");
   }
@@ -3121,7 +3089,7 @@ R.addEventListener("change",function(e){
 R.addEventListener("input",function(e){
   var t=e.target;
   if(t.hasAttribute("data-hxsq")){pst.sq=t.value;window.HDfind(t);return}
-  if(t.hasAttribute("data-hxq")){pst.q=t.value;var it=find(t.getAttribute("data-hxq")),r=t.closest(".hxp").querySelector("[data-hxres]");if(it&&r)hxType(it,r,pst.q);return}
+  if(t.hasAttribute("data-hxq")){pst.q=t.value;var it=find(t.getAttribute("data-hxq")),r=t.closest(".hxp").querySelector("[data-hxres]");if(it&&r)r.innerHTML=sres(it,pst.q);return}
   var p=t.getAttribute("data-p");if(!p||t.tagName!=="INPUT"||t.type==="checkbox")return;
   set(p,t.value);if(errs[p]){delete errs[p];t.classList.remove("bad");var n=t.nextElementSibling;if(n&&n.classList.contains("er"))n.remove()}
   $("hdAct").innerHTML=acts();$("hdSave").disabled=!dirty();drawPv();
