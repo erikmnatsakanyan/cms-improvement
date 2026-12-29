@@ -1600,6 +1600,7 @@ var brOn=true,brMob=false;
 function brDraw(){var el=$("brPrev");if(!el||!el.offsetWidth)return;var was=ST.accent;ST.accent=val("primary",7);skinCss(TH.skin,"#brPrev");
   try{PVM(el,brMob?"m":"d",SITE({mob:brMob,items:ST.pages.Home,sv:SV.pages.Home,hl:false,accent:ST.accent}),true)}finally{ST.accent=was}}
 window.addEventListener("resize",brDraw);
+window.CMSbrand=function(v){var n=cp2(BASE);Object.keys(v).forEach(function(k){n[k]=k==="skin"?Object.assign({},n.skin,v.skin):v[k]});TH=n;SAVED=cp2(n);ST.accent=val("primary",7);skinCss(SAVED.skin);drawChips();if($("brPrev"))M_br()};
 $("sbr").addEventListener("change",function(e){if(e.target.hasAttribute("data-skt")){TH.skin.t=e.target.value;M_br()}});
 window.M_br=function(){
   var f=FAM.filter(function(x){return x[0]===fam})[0],b=bad(fam),n=Object.keys(TH[fam].o).length,dirty=JSON.stringify(TH)!==JSON.stringify(SAVED);
@@ -1622,7 +1623,7 @@ $("sbr").addEventListener("click",function(e){
   if(a==="regen")TH[fam].o={};
   if(a==="reset")TH=cp2(BASE);
   if(a==="cancel")TH=cp2(SAVED);
-  if(a==="save"){SAVED=cp2(TH);ST.accent=val("primary",7);skinCss(SAVED.skin);drawChips()}
+  if(a==="save"){SAVED=cp2(TH);ST.accent=val("primary",7);skinCss(SAVED.skin);drawChips();CMS.save("brand",SAVED)}
   if(a==="exp"){var l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(TH,null,2)],{type:"application/json"}));l.download="theme.json";l.click();return}
   M_br();
 });
@@ -3957,7 +3958,7 @@ root.addEventListener("click",function(e){
   if(x=c("data-pp")){var q=x.getAttribute("data-pp").split(/:(.+)/);SFD.items[q[0]].provs.push(q[1]);redraw();return}
   if(x=c("data-sr")){var q=x.getAttribute("data-sr").split(":");SFD.items[q[0]].provs.splice(+q[1],1);sfSel={};redraw();return}
   if(x=c("data-sbd")){var i=+x.getAttribute("data-sbd"),s=sfSel[i]||[];SFD.items[i].provs=SFD.items[i].provs.filter(function(_,j){return s.indexOf(j)<0});sfSel={};redraw();return}
-  if(c("data-ps")){var bt=window.PPD.bots,sel=window.PPD.list.filter(function(x){return bt.sel[x.n]});if(bt.on&&!sel.length){toast("Choose at least one provider for the bot players");return}if(bt.on&&sel.some(function(x){var v=bt.sel[x.n];return !(+v.min>=0)||!(+v.max>=+v.min)})){toast("Fix the bot ranges to save");return}toast("Saved. It reaches the website with the next Publish.");return}
+  if(c("data-ps")){var bt=window.PPD.bots,sel=window.PPD.list.filter(function(x){return bt.sel[x.n]});if(bt.on&&!sel.length){toast("Choose at least one provider for the bot players");return}if(bt.on&&sel.some(function(x){var v=bt.sel[x.n];return !(+v.min>=0)||!(+v.max>=+v.min)})){toast("Fix the bot ranges to save");return}CMS.save("providers",{ppd:window.PPD,logos:window.RGS_LOGOS});return}
   if(c("data-ss")){var bad=SFD.items.some(function(it){return it.k==="filter"?!(it.ph&&it.size&&it.disp):!(it.pt&&it.size&&it.icon!==undefined&&(it.pt==="icon"||it.txt)&&(it.pt==="label"||it.icon))});if(bad){toast("Fill in the required fields to save");return}toast("Saved. It reaches the website with the next Publish.");return}
   if(x=c("data-pk")){var k=x.getAttribute("data-pk");if(psk===k)pdir=-pdir;else{psk=k;pdir=1}redraw();return}
   if(c("data-pc")){pcr=true;redraw();return}
@@ -3996,6 +3997,7 @@ window.PRui=function(){return '<div data-v="pr"><div class="sfh"><button class="
 +P.items.map(function(x,n){var k="items."+n+".";return '<div class="card" style="padding:14px;margin-bottom:10px" draggable="true" data-prd="'+n+'"><div style="display:flex"><b>≡ Product '+(n+1)+'</b><span style="flex:1"></span><button class="ib g" data-pra="del:'+n+'" aria-label="Delete product">🗑</button></div><div class="g3">'+f('Slug<i class="rq">*</i>',k+"slug",x.slug)+f("Text Color",k+"color",x.color)+'<div class="sfg"><label>Picker</label><input type="color" class="f" data-pr="'+k+'color" value="'+a(x.color)+'" style="height:38px"></div></div><div style="margin:8px 0">'+x.langs.map(function(l){return '<button class="btn sm'+(l===x.lang?" p":"")+'" data-pra="lang:'+n+':'+l+'">'+LN[l]+'</button> '}).join("")+(x.langs.length<3?'<button class="btn sm" data-pra="new:'+n+'">＋ New</button>':'')+'</div><div class="g3">'+f("Title",k+"t."+x.lang,x.t[x.lang],'placeholder="Enter title"')+'<label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" data-pr="'+k+'showT"'+(x.showT===false?"":" checked")+'>Show title</label></div><div class="sfg"><label>Background Images<i class="rq">*</i></label><div class="pup">'+Object.keys(CS).map(function(k){var c=CS[k],u=x.img[x.lang+"|"+k];return '<div><b>'+c[0]+'</b><small class="mut">'+c[3]+' px</small>'+(u?'<img src="'+u+'" alt="" style="aspect-ratio:'+c[1]+'">':'<span style="aspect-ratio:'+c[1]+'"></span>')+'<label class="btn sm">'+(u?'Replace':'Upload')+'<input type="file" accept="image/png,image/gif" data-primg="'+n+':'+k+'" hidden></label></div>'}).join("")+'</div><small class="mut">PNG or GIF, max 1MB each. A GIF plays on hover.</small></div><div style="text-align:right"><button class="btn sm" data-pra="del:'+n+'">Delete</button></div></div>'}).join("")
 +'<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" data-pra="cancel">Cancel</button><button class="btn p" data-pra="save">Save</button></div></div><div class="ppside"><div class="card" style="padding:12px 0"><b style="padding:0 16px">Preview</b>'+cards()+'</div></div></div></div>'};
 var root=document.getElementById("sgp");
+window.CMSprod=function(v){P=v;saved=JSON.stringify(v);if(root.querySelector("[data-v=pr]"))re()};
 function re(){root.innerHTML=PRui()}
 root.addEventListener("change",function(e){var t=e.target,k=t.getAttribute("data-pr"),n=t.getAttribute("data-primg");
  if(k){var q=k.split("."),o=P;while(q.length>1)o=o[q.shift()];o[q[0]]=t.type==="checkbox"?t.checked:t.value;re()}
@@ -4009,7 +4011,7 @@ root.addEventListener("click",function(e){var b=e.target.closest("[data-pra]");i
  if(q[0]==="lang")x.lang=q[2];
  if(q[0]==="new"){x.lang=["es","hi"].filter(function(l){return x.langs.indexOf(l)<0})[0];x.langs.push(x.lang)}
  if(q[0]==="cancel")P=JSON.parse(saved);
- if(q[0]==="save"){if(P.items.length<4||P.items.some(function(i){return !i.slug})){toast("Add at least 4 products, each with a slug");return}saved=JSON.stringify(P);toast("Saved. It reaches the website with the next Publish.")}
+ if(q[0]==="save"){if(P.items.length<4||P.items.some(function(i){return !i.slug})){toast("Add at least 4 products, each with a slug");return}saved=JSON.stringify(P);CMS.save("product",P).then(function(v){if(v){P=v;saved=JSON.stringify(v);if(root.querySelector("[data-v=pr]"))re()}})}
  re()});
 var from=null;
 root.addEventListener("dragstart",function(e){var c=e.target.closest&&e.target.closest("[data-prd]");from=c?+c.getAttribute("data-prd"):null});
@@ -4018,6 +4020,43 @@ root.addEventListener("drop",function(e){var c=e.target.closest("[data-prd]");if
 document.addEventListener("change",function(e){var n=e.target.getAttribute&&e.target.getAttribute("data-pllogo");if(n&&e.target.files[0]){var r=new FileReader();r.onload=function(){RGS_LOGOS[n]=r.result;plDraw()};r.readAsDataURL(e.target.files[0])}});
 setInterval(function(){var now=Date.now();document.querySelectorAll(".prr[data-auto]").forEach(function(r){var ms=+r.getAttribute("data-auto");if(!ms||r.matches(":hover"))return;if(!r._n)r._n=now+ms;else if(now>=r._n){r._n=now+ms;r.scrollLeft=r.scrollLeft+r.clientWidth>=r.scrollWidth-4?0:r.scrollLeft+r.firstChild.offsetWidth+10}})},250);
 if(window.wgDraw)wgDraw();
+})();
+</script>
+<style>#dbb{position:fixed;right:14px;bottom:14px;z-index:9999}#dbm{position:fixed;inset:0;z-index:10000;background:#0009;display:none;align-items:center;justify-content:center}#dbm>div{background:#1b2033;color:#fff;padding:18px;border-radius:12px;width:280px;display:flex;flex-direction:column;gap:10px}</style>
+<button type="button" class="btn p" id="dbb">Sign in to save</button>
+<div id="dbm"><div role="dialog" aria-label="Admin sign in"><b>Admin sign in</b><input class="f" id="dbe" type="email" placeholder="Email" autocomplete="username"><input class="f" id="dbp" type="password" placeholder="Password" autocomplete="current-password"><small id="dbx"></small><button type="button" class="btn p" id="dbgo">Sign in</button><button type="button" class="btn" id="dbno">Cancel</button></div></div>
+<script>
+(function(){
+var URL_="https://etyosbyyyfmoyusghjgd.supabase.co",KEY="sb_publishable_paK1xRD5rQbTQBkJYchbcQ_I0rCpsL3",token=null;
+try{token=sessionStorage.getItem("cmsToken")}catch(e){}
+var $=function(i){return document.getElementById(i)};
+function btn(){$("dbb").textContent=token?"Signed in · Sign out":"Sign in to save"}
+function setToken(t){token=t;try{t?sessionStorage.setItem("cmsToken",t):sessionStorage.removeItem("cmsToken")}catch(e){}btn()}
+function api(path,o){o=o||{};var h=Object.assign({apikey:KEY},o.headers);if(token&&o.auth!==false)h.Authorization="Bearer "+token;o.headers=h;
+  return fetch(URL_+path,o).then(function(r){if(r.ok)return r;return r.text().then(function(t){if(r.status===401||/jwt|token.*expired/i.test(t)){setToken(null);throw new Error("Session ended, sign in again")}throw new Error(t.slice(0,140)||r.status)})})}
+// replace data: images with Storage URLs before saving
+function upload(d){return fetch(d).then(function(r){return r.blob()}).then(function(b){return b.arrayBuffer().then(function(buf){return crypto.subtle.digest("SHA-256",buf)}).then(function(h){
+  var n=Array.from(new Uint8Array(h)).map(function(x){return ("0"+x.toString(16)).slice(-2)}).join("")+"."+b.type.split("/")[1].split("+")[0];
+  return api("/storage/v1/object/cms-media/"+n,{method:"POST",headers:{"Content-Type":b.type,"x-upsert":"true"},body:b}).then(function(){return URL_+"/storage/v1/object/public/cms-media/"+n})})})}
+function walk(v){if(typeof v==="string")return v.indexOf("data:image/")===0?upload(v):Promise.resolve(v);
+  if(!v||typeof v!=="object")return Promise.resolve(v);var out=Array.isArray(v)?[]:{};
+  return Object.keys(v).reduce(function(p,k){return p.then(function(){return walk(v[k]).then(function(x){out[k]=x})})},Promise.resolve()).then(function(){return out})}
+window.CMS={save:function(key,value){
+  if(!token){toast("Not saved to the database. Sign in, then press Save again.");$("dbm").style.display="flex";return Promise.resolve(null)}
+  toast("Saving…");var copy=JSON.parse(JSON.stringify(value));
+  return walk(copy).then(function(v){return api("/rest/v1/cms_settings?on_conflict=key",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({key:key,value:v,updated_at:new Date().toISOString()})}).then(function(){toast("Saved to the database");return v})})
+  .catch(function(e){toast("Save failed: "+e.message);return null})}};
+function load(){api("/rest/v1/cms_settings?select=key,value",{auth:false}).then(function(r){return r.json()}).then(function(rows){rows.forEach(function(x){
+  if(x.key==="brand")CMSbrand(x.value);
+  if(x.key==="product")CMSprod(x.value);
+  if(x.key==="providers"){Object.assign(window.PPD,x.value.ppd);Object.assign(window.RGS_LOGOS,x.value.logos)}});if(window.wgDraw)wgDraw()})
+  .catch(function(e){console.error(e);toast("Could not load saved settings")})}
+$("dbb").onclick=function(){if(token){setToken(null);return}$("dbm").style.display="flex"};
+$("dbno").onclick=function(){$("dbm").style.display="none"};
+$("dbgo").onclick=function(){$("dbx").textContent="Signing in…";api("/auth/v1/token?grant_type=password",{method:"POST",auth:false,headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("dbe").value.trim(),password:$("dbp").value})})
+  .then(function(r){return r.json()}).then(function(j){setToken(j.access_token);$("dbp").value="";$("dbx").textContent="";$("dbm").style.display="none";toast("Signed in")})
+  .catch(function(){$("dbx").textContent="Sign in failed. Check the email and password."})};
+btn();load();
 })();
 </script>
 </body>
